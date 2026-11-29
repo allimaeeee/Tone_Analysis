@@ -1,1 +1,5 @@
+pandas
+nltk
+certifi
 spacy
+pymupdf
