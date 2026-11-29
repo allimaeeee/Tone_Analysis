@@ -1,10 +1,8 @@
 import re
 import string
 from pathlib import Path
-
 import pandas as pd
 import spacy
-
 import pymupdf
 
 books = {
@@ -26,13 +24,6 @@ def get_text(pdf):
     pages = [page.get_text() for page in doc]
     #Each book is currently a list of pages
     return pages
-
-THG_Book = get_text("C:/Users/anushkabhandarkar/Documents/News Sentiment Analysis/Tone_Analysis/books/The_Hunger_Games.pdf")
-CF_Book = get_text("C:/Users/anushkabhandarkar/Documents/News Sentiment Analysis/Tone_Analysis/books/Catching_Fire.pdf")
-MJ_Book = get_text("C:/Users/anushkabhandarkar/Documents/News Sentiment Analysis/Tone_Analysis/books/Mockingjay.pdf")
-
-THG_Movie = get_text("C:/Users/anushkabhandarkar/Documents/News Sentiment Analysis/Tone_Analysis/scripts/The_Hunger_Games_Movie.pdf")
-CF_Movie = get_text("C:/Users/anushkabhandarkar/Documents/News Sentiment Analysis/Tone_Analysis/scripts/Catching_Fire_Movie.pdf")
 
 def get_source(pdf):
     """From the pdf if book, then source = book else movie """
@@ -255,6 +246,11 @@ def build_dataset(sources=SOURCES):
 
 if __name__ == "__main__":
     df = build_dataset()
+    THG_Book = get_text("books/The_Hunger_Games.pdf")
+    CF_Book = get_text("books/Catching_Fire.pdf")
+    MJ_Book = get_text("books/Mockingjay.pdf")
+    THG_Movie = get_text("scripts/The_Hunger_Games_Movie.pdf")
+    CF_Movie = get_text("scripts/Catching_Fire_Movie.pdf")
     Path("data").mkdir(exist_ok=True)
     df.to_csv("data/sentences.csv", index=False)
     print(df.groupby(["book_title", "source", "type"]).size())

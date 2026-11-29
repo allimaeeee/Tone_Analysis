@@ -5,13 +5,9 @@
 
 """NEXT TIME:"""
 """
-1. Get pre-process text working and complete for amazon_cells_labeled.txt, imdb_labelled.txt, and yelp_labelled.txt
-2. Remove "score" from yelp_labelled.txt (testing set)
-- Save copy so we can validate
-3. Implement sentiment_analysis.py word_table (mirrors Naive Bayes setup), predict, and evaluate functions
-https://www.geeksforgeeks.org/python/twitter-sentiment-analysis-using-python/#google_vignette 
-
-https://www.geeksforgeeks.org/machine-learning/what-is-sentiment-analysis/
-
-https://www.geeksforgeeks.org/python/sentiment-analysis-with-an-recurrent-neural-networks-rnn/
+1. Take a look at sentiment_analysis.py
+2. Looking at sentiment_analysis.py (and previous articles), create a mini slide-show/diagram that walks me through how sentiment analysis models work. Include parameters and how they affect the overall results and training. 
+3. Think about metrics we want to prioritize for emotions (recall, precision, accuracy). What will be most beneficial to optimize and why? 
+4. Write out psuedo-code (based on sentiment_analysis.py) that reflects how we should approach the next step and why
+5. Push to origin by Saturday so Allison can review
 """
