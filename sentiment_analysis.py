@@ -280,3 +280,32 @@ if __name__ == "__main__":
         print(f"  {k:<9} {metrics[k]:.3f}")
     print(f"  confusion: TP={metrics['tp']} TN={metrics['tn']} "
           f"FP={metrics['fp']} FN={metrics['fn']}")
+
+""" Metrics to focus on:
+    - accuracy: overall fraction of sentences correctly classified
+    - precision: when we say "positive", how often are we right?
+    - recall: of all truly positive sentences, how many did we find?
+
+    The model is trained on Amazon + IMDB reviews, then tested on Yelp reviews.
+    If you want to see how well it generalizes to a domain it has never seen,
+    look at the test set metrics. If you want to see how well it fits the
+    training data, evaluate train_df instead of test_df.
+
+    1. Have a gold dataset, which we already have
+    2. Score the Baseline: set a number that the model must beat
+    3. Adjust cutoffs for confidence score to see how it affects precision/recall
+    for cutoff in [0.3,0.4,0.5,0.6,0.7]:
+        keep labes where confidence score is above cutoff
+        evaluate the model on the remaining sentences
+
+    4. If baseline test is weak, train the model on pretrained DistillBERT or BERT, then evaluate on the test set. 
+        calculate loss and see where Macro_F1_Dev stops improvin
+    5. Compare methods on untouched test set
+
+    Metrics to focus on:
+        - macro F1 and see watch per class recall for non neutral emotions
+        - Don't optimize accuracy
+        - We store confidence_score so precision can be brought back later.
+
+
+ """
