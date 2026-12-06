@@ -3,3 +3,5 @@ nltk
 certifi
 spacy
 pymupdf
+torch
+transformers
