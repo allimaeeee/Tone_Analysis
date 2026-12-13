@@ -1,5 +1,4 @@
 import math
-import random
 import re
 import ssl
 from collections import Counter
@@ -7,6 +6,8 @@ from pathlib import Path
 
 import nltk
 import pandas as pd
+
+SEED = 42
 
 
 # macOS python.org builds often lack root certs, which breaks nltk.download.
@@ -244,107 +245,102 @@ def evaluate(testing_df, model, threshold=0.5):
         else:
             fn += 1
 
-    return compute_metrics(tp, tn, fp, fn)
-
-
-def compute_metrics(tp, tn, fp, fn):
-    """Turn confusion counts into metrics, including per-class recall and macro F1."""
     total = tp + tn + fp + fn
-    # F1 = 2TP / (2TP + FP + FN); for the negative class TN plays the role of TP.
-    f1_pos = 2 * tp / (2 * tp + fp + fn) if tp else 0.0
-    f1_neg = 2 * tn / (2 * tn + fp + fn) if tn else 0.0
     return {
-        "macro_f1": (f1_pos + f1_neg) / 2,
-        "recall_neg": tn / (tn + fp) if (tn + fp) else 0.0,
         "accuracy": (tp + tn) / total if total else 0.0,
         "precision": tp / (tp + fp) if (tp + fp) else 0.0,
         "recall": tp / (tp + fn) if (tp + fn) else 0.0,
         "tp": tp, "tn": tn, "fp": fp, "fn": fn,
     }
 
-
 """
-SPLITTING, TUNING, CONFIDENCE CUTOFFS
-Settings are chosen with train/dev only. Yelp is the final test.
+SHARED HELPERS
+Used by bert_sentiment.py so the Naive Bayes baseline and DistilBERT are
+trained and scored on identical splits with identical metrics.
 """
 
-SEED = 42
-ALPHAS = (0.25, 0.5, 1.0, 2.0, 5.0)
-MIN_COUNTS = (1, 2, 3)
-CUTOFFS = (0.5, 0.6, 0.7, 0.8, 0.9)
 
-
-def stratified_folds(df, k, seed=SEED):
-    """Split row labels into k folds, balanced by source and score."""
-    rng = random.Random(seed)
-    folds = [[] for _ in range(k)]
-    for _, group in df.groupby(["source", "score"]):
-        index = list(group.index)
-        rng.shuffle(index)
-        for i, row in enumerate(index):
-            folds[i % k].append(row)
-    return folds
-
-
-def load_splits():
-    """Return (train, dev, test): 80/20 of amazon + imdb, and all of yelp."""
+def load_splits(dev_fraction=0.15):
+    """Return (train_df, dev_df, test_df), each with columns: text, score.
+    Amazon + IMDB are pooled, then a random slice becomes the dev set.
+    Yelp stays the untouched test set (a domain the model never trains on)."""
     pool = pd.concat(
-        [load_dataset(DATA_DIR / f"{name}.txt").assign(source=name)
-         for name in ("amazon_cells_labelled", "imdb_labelled")],
+        [load_dataset(DATA_DIR / "amazon_cells_labelled.txt"),
+         load_dataset(DATA_DIR / "imdb_labelled.txt")],
         ignore_index=True,
     )
-    dev_index = stratified_folds(pool, 5)[0]
-    test = load_dataset(DATA_DIR / "yelp_labelled.txt")
-    return pool.drop(dev_index), pool.loc[dev_index], test
+    dev_df = pool.sample(frac=dev_fraction, random_state=SEED)
+    train_df = pool.drop(dev_df.index)
+    test_df = load_dataset(DATA_DIR / "yelp_labelled.txt")
+    return (train_df.reset_index(drop=True),
+            dev_df.reset_index(drop=True),
+            test_df)
 
 
-def tune(train_df, k=5):
-    """
-    Cross-validate every setting on train_df.
-    Returns a list of (mean macro F1, settings), best first.
-    """
-    folds = stratified_folds(train_df, k)
-    results = []
-    for stop_name, stopwords in (("nltk", default_stopwords()), ("none", set())):
-        for alpha in ALPHAS:
-            for min_count in MIN_COUNTS:
-                scores = []
-                for fold in folds:
-                    _, model = build_word_table(train_df.drop(fold), alpha,
-                                                min_count, stopwords)
-                    scores.append(evaluate(train_df.loc[fold], model)["macro_f1"])
-                results.append((sum(scores) / k,
-                                {"alpha": alpha, "min_count": min_count,
-                                 "stopwords": stop_name}))
-    return sorted(results, key=lambda r: r[0], reverse=True)
+def _f1(precision, recall):
+    return 2 * precision * recall / (precision + recall) if (precision + recall) else 0.0
 
 
-def cutoff_report(truths, probabilities, cutoffs=CUTOFFS):
-    """
-    For each cutoff, keep only sentences whose confidence max(p, 1 - p)
-    reaches it, and score those. coverage = share of sentences kept.
-    """
-    rows = []
-    for cutoff in cutoffs:
-        counts = Counter(
-            (int(p >= 0.5), truth)  # (predicted, actual)
-            for truth, p in zip(truths, probabilities)
-            if max(p, 1 - p) >= cutoff
-        )
-        metrics = compute_metrics(counts[1, 1], counts[0, 0],
-                                  counts[1, 0], counts[0, 1])
-        rows.append({"cutoff": cutoff,
-                     "coverage": sum(counts.values()) / len(truths),
-                     "macro_f1": metrics["macro_f1"],
-                     "recall_pos": metrics["recall"],
-                     "recall_neg": metrics["recall_neg"]})
-    return pd.DataFrame(rows)
+def compute_metrics(tp, tn, fp, fn):
+    """Metrics from confusion-matrix counts (positive class = 1).
+    macro_f1 averages the F1 of the positive AND negative class, so both count equally."""
+    total = tp + tn + fp + fn
+    pos_precision = tp / (tp + fp) if (tp + fp) else 0.0
+    pos_recall = tp / (tp + fn) if (tp + fn) else 0.0
+    neg_precision = tn / (tn + fn) if (tn + fn) else 0.0
+    neg_recall = tn / (tn + fp) if (tn + fp) else 0.0
+    f1_pos = _f1(pos_precision, pos_recall)
+    f1_neg = _f1(neg_precision, neg_recall)
+    return {
+        "accuracy": (tp + tn) / total if total else 0.0,
+        "precision": pos_precision,
+        "recall": pos_recall,
+        "neg_recall": neg_recall,
+        "f1": f1_pos,
+        "macro_f1": (f1_pos + f1_neg) / 2,
+        "tp": tp, "tn": tn, "fp": fp, "fn": fn,
+    }
 
 
 def format_metrics(metrics):
-    return (f"macro F1 {metrics['macro_f1']:.3f} | accuracy {metrics['accuracy']:.3f} | "
-            f"recall pos {metrics['recall']:.3f} neg {metrics['recall_neg']:.3f}")
+    """One printable line for a metrics dict."""
+    return (f"acc {metrics['accuracy']:.3f} | prec {metrics['precision']:.3f} | "
+            f"recall {metrics['recall']:.3f} | macro F1 {metrics['macro_f1']:.3f} | "
+            f"TP={metrics['tp']} TN={metrics['tn']} FP={metrics['fp']} FN={metrics['fn']}")
 
+
+def cutoff_report(true_labels, probabilities, cutoffs=(0.5, 0.6, 0.7, 0.8, 0.9)):
+    """Abstain on sentences the model isn't confident about, then score the rest.
+    probabilities = P(positive) per sentence. Confidence = max(p, 1 - p), which is
+    always >= 0.5 for a two-class model, so cutoffs below 0.5 would keep everything.
+    'coverage' is the fraction of sentences that still get a label."""
+    rows = []
+    for cutoff in cutoffs:
+        tp = tn = fp = fn = kept = 0
+        for truth, p in zip(true_labels, probabilities):
+            if max(p, 1 - p) < cutoff:
+                continue  # not confident enough: no label
+            kept += 1
+            label = 1 if p >= 0.5 else 0
+            truth = int(truth)
+            if label == 1 and truth == 1:
+                tp += 1
+            elif label == 0 and truth == 0:
+                tn += 1
+            elif label == 1 and truth == 0:
+                fp += 1
+            else:
+                fn += 1
+        m = compute_metrics(tp, tn, fp, fn)
+        rows.append({
+            "cutoff": cutoff,
+            "coverage": kept / len(true_labels) if len(true_labels) else 0.0,
+            "accuracy": m["accuracy"],
+            "precision": m["precision"],
+            "recall": m["recall"],
+            "macro_f1": m["macro_f1"],
+        })
+    return pd.DataFrame(rows)
 
 """
 WORD + SENTIMENT --> EMOTION
@@ -354,24 +350,92 @@ WORD + SENTIMENT --> EMOTION
 
 
 if __name__ == "__main__":
-    train_df, dev_df, test_df = load_splits()
-    print(f"train: {len(train_df)} | dev: {len(dev_df)} | test: {len(test_df)}")
+    # 2 training sets, 1 test set
+    train_df = pd.concat(
+        [load_dataset(DATA_DIR / "amazon_cells_labelled.txt"),
+         load_dataset(DATA_DIR / "imdb_labelled.txt")],
+        ignore_index=True,
+    )
+    test_df = load_dataset(DATA_DIR / "yelp_labelled.txt")
+    print(f"train: {len(train_df)} sentences | test: {len(test_df)} sentences")
 
-    results = tune(train_df)
-    best_score, best = results[0]
-    print("\nTop settings (5-fold CV on train):")
-    for score, settings in results[:5]:
-        print(f"  {score:.3f}  {settings}")
-
-    stopwords = default_stopwords() if best["stopwords"] == "nltk" else set()
-    table, model = build_word_table(train_df, best["alpha"], best["min_count"], stopwords)
+    table, model = build_word_table(train_df, alpha=1.0, min_count=1)
     print(f"\nvocabulary size: {len(table)}")
+    print("\nMost positive words:\n", table.head(10)[["pos_count", "neg_count", "log_odds"]])
+    print("\nMost negative words:\n", table.tail(10)[["pos_count", "neg_count", "log_odds"]])
 
-    print("\ndev: ", format_metrics(evaluate(dev_df, model)))
-    probabilities = [predict(preprocess_text(t, stopwords), model)[1]
-                     for t in dev_df["text"]]
-    print("\nConfidence cutoffs (dev):")
-    print(cutoff_report(list(dev_df["score"]), probabilities)
-          .to_string(index=False, float_format="%.3f"))
+    metrics = evaluate(test_df, model)
+    print("\nTest results on yelp_labelled.txt")
+    for k in ("accuracy", "precision", "recall"):
+        print(f"  {k:<9} {metrics[k]:.3f}")
+    print(f"  confusion: TP={metrics['tp']} TN={metrics['tn']} "
+          f"FP={metrics['fp']} FN={metrics['fn']}")
 
-    print("\ntest:", format_metrics(evaluate(test_df, model)))
+""" Metrics to focus on:
+    - accuracy: overall fraction of sentences correctly classified
+    - precision: when we say "positive", how often are we right?
+    - recall: of all truly positive sentences, how many did we find?
+
+    The model is trained on Amazon + IMDB reviews, then tested on Yelp reviews.
+    If you want to see how well it generalizes to a domain it has never seen,
+    look at the test set metrics. If you want to see how well it fits the
+    training data, evaluate train_df instead of test_df.
+
+    1. Have a gold dataset, which we already have
+    2. Score the Baseline: set a number that the model must beat
+    3. Adjust cutoffs for confidence score to see how it affects precision/recall
+    for cutoff in [0.3,0.4,0.5,0.6,0.7]:
+        keep labes where confidence score is above cutoff
+        evaluate the model on the remaining sentences
+
+    4. If baseline test is weak, train the model on pretrained DistillBERT or BERT, then evaluate on the test set. 
+        calculate loss and see where Macro_F1_Dev stops improving
+    5. Compare methods on untouched test set
+
+    Metrics to focus on:
+        - macro F1 and see watch per class recall for non neutral emotions
+        - Don't optimize accuracy
+        - We store confidence_score so precision can be brought back later.
+
+
+ """
+
+# 0. FIX THE LABEL SET  (why: a model can only predict classes it was trained on)
+EMOTIONS = [joy, sadness, anger, fear, disgust, surprise, neutral]
+    # same 7 as the DistilRoBERTa model, so the two can be compared directly
+
+"""
+# 1. GET EMOTION-LABELED DATA  (why: amazon/imdb/yelp only have 1/0, so "fear" can't be learned from them)
+train = a public emotion dataset (e.g. GoEmotions, mapped down to EMOTIONS)
+        + the dev half of our hand-labeled Hunger Games gold set
+test  = the other half of the gold set        # test on the domain we care about
+
+# 2. GENERALIZE build_word_table()  (two classes -> K classes)
+for each emotion e:
+    n[e] = number of training sentences labeled e
+    count[e][w] = number of those sentences containing word w   # still once per sentence
+    log_P[e][w] = log((count[e][w] + alpha) / (n[e] + 2*alpha))
+    prior[e]    = log(n[e] / total_sentences)
+keep the same knobs: alpha, min_count, stopwords (and keep the negations)
+
+# 3. GENERALIZE predict()
+for each emotion e:
+    score[e] = prior[e] + sum of log_P[e][w] for each known word w in the sentence
+probs      = softmax(score)               # K probabilities that sum to 1
+label      = argmax(probs)
+confidence = max(probs)
+if confidence < cutoff: label = "uncertain"   # the "categorize as its own" idea
+
+# 4. INTENSITY  (why: Naive Bayes confidence is NOT emotional strength)
+intensity = |VADER compound| of the sentence         # what annotate() already does
+            # or the arousal score from the NRC-VAD word list, averaged over words
+
+# 5. EVALUATE  (generalize compute_metrics from TP/TN/FP/FN to a K x K confusion matrix)
+for each emotion e:  precision, recall, F1 using "e vs. everything else"
+macro_F1 = average of the K F1 scores
+report per-class recall + the confusion matrix
+cutoff_report: sweep cutoffs 0.3 ... 0.7 (these now mean something, since chance is 1/7, not 1/2)
+
+# 6. COMPARE  (same gold test set, same metrics)
+Naive Bayes K-class  vs.  pretrained DistilRoBERTa  vs.  fine-tuned DistilBERT
+"""
