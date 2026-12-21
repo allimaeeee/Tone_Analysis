@@ -72,14 +72,14 @@ def get_pov_character(pdf):
 ## 2D List. Each page has every sentence on that page
 ## [[sentence]] book[0] = page book[0][0] = sentence
 ## re.sub()
+BASE_DIR = Path(__file__).resolve().parent
 
 SOURCES = [
-    # maybe a skip pages function to skip the first few pages of each book and movie script?
-    {"path": "books/The_Hunger_Games.pdf", "book_title": "The Hunger Games", "source": "book"},
-    {"path": "books/Catching_Fire.pdf", "book_title": "Catching Fire", "source": "book"},
-    {"path": "books/Mockingjay.pdf", "book_title": "Mockingjay", "source": "book"},
-    {"path": "scripts/The_Hunger_Games_Movie.pdf", "book_title": "The Hunger Games", "source": "movie"},
-    {"path": "scripts/Catching_Fire_Movie.pdf", "book_title": "Catching Fire", "source": "movie"},
+    {"path": BASE_DIR / "books" / "The_Hunger_Games.pdf", "book_title": "The Hunger Games", "source": "book"},
+    {"path": BASE_DIR / "books" / "Catching_Fire.pdf", "book_title": "Catching Fire", "source": "book"},
+    {"path": BASE_DIR / "books" / "Mockingjay.pdf", "book_title": "Mockingjay", "source": "book"},
+    {"path": BASE_DIR / "scripts" / "The_Hunger_Games_Movie.pdf", "book_title": "The Hunger Games", "source": "movie"},
+    {"path": BASE_DIR / "scripts" / "Catching_Fire_Movie.pdf", "book_title": "Catching Fire", "source": "movie"},
 ]
 
 nlp = spacy.load("en_core_web_sm", disable=["ner", "lemmatizer"])  # only need sentence boundaries
@@ -234,24 +234,23 @@ def parse_script(pages, cfg):
 
 def build_dataset(sources=SOURCES):
     frames = []
+    loaded_pages = {}
     for cfg in sources:
-        pages = get_text(cfg["path"])[cfg.get("skip_pages", 0):]  # uses YOUR get_text
+        path = Path(cfg["path"])
+        pages = get_text(path)[cfg.get("skip_pages", 0):]
+        loaded_pages[(cfg["book_title"], cfg["source"])] = pages
         parser = parse_book if cfg["source"] == "book" else parse_script
         frames.append(pd.DataFrame(parser(pages, cfg)))
     df = pd.concat(frames, ignore_index=True)
     df["sequence_num"] = df.groupby(["book_title", "source"]).cumcount() + 1
     df.insert(0, "sentence_id", range(1, len(df) + 1))
-    return df
+    return df, loaded_pages
 
 
 if __name__ == "__main__":
-    df = build_dataset()
-    THG_Book = get_text("books/The_Hunger_Games.pdf")
-    CF_Book = get_text("books/Catching_Fire.pdf")
-    MJ_Book = get_text("books/Mockingjay.pdf")
-    THG_Movie = get_text("scripts/The_Hunger_Games_Movie.pdf")
-    CF_Movie = get_text("scripts/Catching_Fire_Movie.pdf")
-    Path("data").mkdir(exist_ok=True)
-    df.to_csv("data/sentences.csv", index=False)
+    df, loaded_pages = build_dataset()
+    out_dir = BASE_DIR / "data"
+    out_dir.mkdir(exist_ok=True)
+    df.to_csv(out_dir / "sentences.csv", index=False)
     print(df.groupby(["book_title", "source", "type"]).size())
     print(df.groupby(["book_title", "source"])["chapter_num"].nunique())
