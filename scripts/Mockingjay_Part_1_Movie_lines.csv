@@ -1,0 +1,1266 @@
+﻿pdf_page,line,speaker,speaker_from,could_also_be,voice,text
+1,1,Katniss,script,,,(WHISPERING) Start simple. Start with what you know is true. My name is Katniss Everdeen. My home is District 12. I was in the Hunger Games. I escaped. (CRYING) Peeta… Peeta was left behind.
+1,2,,,,,(METAL CREAKING)
+1,3,,,,,(GASPS)
+1,4,Medic,unnamed,,,Miss Everdeen?
+1,5,Medic,unnamed,,,You can’t be in here.
+1,6,Katniss,context,,,I had a nightmare. Just five more minutes.
+1,7,Medic,unnamed,,,You need to sleep. We can help you sleep.
+1,8,Katniss,context,,,Just five more minutes.
+2,9,Katniss,context,,,(SOFTLY) No.
+2,10,,,,,(FOOTSTEPS APPROACHING)
+2,11,Katniss,context,,,"No, please, don’t. It’s just five more…"
+2,12,Katniss,context,,,Don’t touch me! Don’t! No! No! Get off of me!
+2,13,,,,,(DISTANT CRYING)
+2,14,,,,,(CRYING CONTINUES)
+2,15,Katniss,context,,,Finnick.
+2,16,Finnick,context,,,"I wanted to go back for Peeta and Johanna, but I, uh…"
+2,17,Finnick,context,,,I couldn’t move.
+3,18,Finnick,context,,,"They have Annie, too. They took her."
+3,19,Finnick,context,,,"She’s, uh… (SNIFFLING)"
+3,20,Finnick,context,,,She’s in the Capitol.
+3,21,Finnick,script,,,"I wish she was dead. I wish they were all dead and we were, too."
+3,22,Boggs,context,,,Miss Everdeen.
+3,23,Boggs,context,,,"Colonel Boggs, District 13’s head of security."
+3,24,Boggs,context,,,"I know you’ve been discharged, but President Coin’s requested to meet with you first."
+3,25,Katniss,context,,,Is there any news?
+3,26,Boggs,script,,,I’m just here to escort you.
+4,27,Katniss,context,,,We were always told there was nothing left of 13.
+4,28,Boggs,script,,,"Capitol bombed the surface to rubble. But we’re military, so we learned to survive down here. Preparing, training. The war never stopped for us."
+4,29,Plutarch,script,,,There she is.
+4,30,Plutarch,context,,,Our Girl on Fire.
+4,31,Plutarch,context,,,"Madam President, may I present you with The Mockingjay."
+4,32,President Coin,context,,,What an honor it is to meet you.
+4,33,President Coin,context,,,You’re a courageous young woman.
+4,34,President Coin,context,,,I know how disorienting this must be.
+5,35,President Coin,context,,,And I can’t imagine what it’s like to live through the atrocities of those Games.
+5,36,Plutarch,context,,,"Katniss, President Alma Coin."
+5,37,President Coin,context,,,Please know how welcome you are.
+5,38,President Coin,context,,,I hope you’ll find some comfort with us.
+5,39,President Coin,context,,,"We’ve known loss in 13, too."
+5,40,Plutarch,script,,,This is history. Right here at this table.
+5,41,President Coin,script,,,I apologize.
+5,42,President Coin,context,,,"I wish you had more time to recover, but unfortunately, we don’t have that luxury."
+5,43,President Coin,context,,,"Please, have a seat."
+6,44,President Coin,script,,,Are you aware of what’s happened? When you fired your arrow at the force field you electrified the nation. There have been riots and uprisings and strikes in seven districts. We believe that if we keep this energy going we can unify the districts against the Capitol.
+6,45,President Coin,context,,,"But if we don’t, if we let it dissipate, we could be waiting another 75 years for this opportunity."
+6,46,President Coin,context,,,Everyone in 13 is ready for this.
+6,47,Katniss,context,,,What about Peeta? Is he alive?
+6,48,Plutarch,unsure,Coin,,I don’t know. And I wish that I did.
+6,49,Plutarch,unsure,Coin,,But there’s no way for me to contact my operatives inside the Capitol.
+6,50,Beetee,script,,,The Capitol has always suppressed communication between the districts.
+7,51,Beetee,context,,,But I know their system very well.
+7,52,Beetee,context,,,I managed to break through.
+7,53,Beetee,context,,,All we need now is the perfect message.
+7,54,Plutarch,script,,,"Katniss, here’s what we need to do."
+7,55,Plutarch,context,,,We need to show them that The Mockingjay’s alive and well and willing to stand up and join this fight.
+7,56,Plutarch,context,,,‘Cause we need every district to stand up to this Capitol.
+7,57,Plutarch,context,,,The way you did.
+7,58,Plutarch,context,,,"So we’re gonna shoot a series of propaganda clips, propos, I like to call them, on The Mockingjay."
+8,59,Plutarch,context,,,Spreads the word that we’re gonna stoke the fire of this rebellion.
+8,60,Plutarch,context,,,The fire that The Mockingjay started.
+8,61,Katniss,context,,,(SOFTLY) You left him there.
+8,62,Katniss,context,,,You left Peeta in that arena to die.
+8,63,Plutarch,unsure,Coin,,"Katniss, there are so many…"
+8,64,Katniss,context,,,Peeta was the one who was supposed to live.
+8,65,President Coin,context,,,Miss Everdeen.
+8,66,President Coin,context,,,This revolution is about everyone.
+8,67,President Coin,context,,,It’s about all of us.
+9,68,President Coin,context,,,And we need a voice.
+9,69,Katniss,context,,,Then you should’ve saved Peeta.
+9,70,President Coin,script,,,Maybe you should have rescued the boy instead.
+9,71,Plutarch,unsure,Coin,,"Oh, no."
+9,72,Plutarch,script,,,"No, listen to me. No one else can do this but her."
+9,73,President Coin,script,,,This is not the girl you described.
+9,74,Plutarch,script,,,"Obviously, we need to make it personal. Remind her who the real enemy is."
+9,75,President Coin,script,,,She knows who the enemy is. That’s not the issue.
+10,76,Plutarch,script,,,Unless she’s forgotten. There’s explaining and there’s showing. Let her see what the Capitol did to 12.
+10,77,President Coin,script,,,She can’t handle it. The Games destroyed her.
+10,78,Plutarch,script,,,"This is the only choice you have. People don’t always show up the way you want them to, Madam President. But that anger, that anger-driven defiance, that’s what we want. And we can redirect it. We need to unite these people out there that have been doing nothing but killing each other in an arena for years. We have to have a lightning rod. They’ll follow her. She’s the face of the revolution. Let her see it. Let her go home."
+10,79,Plutarch,unsure,Coin,,Send her.
+10,80,,,,,(GATE BUZZING)
+10,81,Gale,script,,,I can’t believe you’re going through with this.
+10,82,Gale,context,,,You can say “no.”
+11,83,Katniss,context,,,I need to see it for myself.
+11,84,Gale,unsure,Boggs,,This way.
+11,85,Gale,script,,,"13 swept everything, top to bottom so you’d be safe."
+11,86,Gale,context,,,You sure you don’t want me to go with you?
+11,87,Katniss,script,,,Yeah. I’m sure.
+11,88,Gale,unsure,Boggs,,We’ll have our eyes on you from above.
+11,89,,,,,(CRUNCHING)
+11,90,,,,,(GASPS)
+11,91,,,,,(SHUDDERING)
+12,92,,,,,(CLATTERING)
+12,93,,,,,(GASPS)
+12,94,Katniss,context,,,Figures.
+12,95,,,,,(CAT GROWLING)
+12,96,Katniss,context,,,Hey!
+12,97,,,,,(CAT YOWLING)
+12,98,Katniss,context,,,Come on.
+12,99,,,,,(CAT HISSING)
+12,100,Katniss,context,,,Don’t you wanna see Prim?
+13,101,Katniss,context,,,There you go. You’re breakin’ my heart.
+13,102,,,,,(CAT YOWLING)
+13,103,Katniss,context,,,Shh.
+13,104,President Snow,context,,,Egeria!
+13,105,President Snow,context,,,We need to fix these lines.
+13,106,President Snow,context,,,I won’t say “rebels.”
+13,107,President Snow,context,,,These are senseless acts of defiance.
+13,108,President Snow,context,,,And I won’t legitimize them.
+13,109,President Snow,context,,,We’ll call them “criminals.”
+14,110,President Snow,unsure,"Egeria (she may be suggesting ""Radicals"")",,Mmm.
+14,111,President Snow,unsure,"Egeria (she may be suggesting ""Radicals"")",,“Radicals.”
+14,112,President Snow,unsure,"Egeria (she may be suggesting ""Radicals"")",,Hmm.
+14,113,President Snow,context,,,Otherwise we’re breaking my oldest rule.
+14,114,President Snow,context,,,Never let them see you bleed.
+14,115,President Snow,context,,,"Citizens, tonight I address all of Panem as one."
+14,116,President Snow,context,,,"Since the Dark Days, Panem has had an unprecedented era of peace."
+14,117,President Snow,context,,,It is a peace built upon cooperation.
+14,118,President Snow,context,,,And a respect for law and order.
+15,119,President Snow,context,,,"In the past weeks, you have heard of sporadic violence following the actions of a few radicals in the Quarter Quell."
+15,120,President Snow,context,,,"Those who choose this destructive path, your actions are based on a misunderstanding of how we have survived. Together."
+15,121,President Snow,context,,,It is a contract.
+15,122,President Snow,context,,,Each district supplies the Capitol. Like blood to a heart.
+15,123,President Snow,context,,,"In return, the Capitol provides order and security."
+15,124,,,,,(THUNDER RUMBLING)
+15,125,President Snow,context,,,To refuse work is to put the entire system in danger.
+15,126,President Snow,context,,,The Capitol is the beating heart of Panem.
+16,127,President Snow,context,,,Nothing can survive without a heart.
+16,128,President Snow,context,,,The criminals that kneel before you use symbols for the purpose of sedition.
+16,129,President Snow,script,,,Which is why all images of The Mockingjay are now forbidden. Possessing them will be considered treason. Punishable by death. Justice shall be served swiftly. Order shall be restored. To those who ignore the warnings of history… (GUNSHOTS) (PEOPLE SCREAMING) …prepare to pay the ultimate price.
+16,130,,,,,(INDISTINCT CONVERSATIONS)
+16,131,Katniss,unsure,Mrs. Everdeen,,It’s okay.
+16,132,Katniss,unsure,Mrs. Everdeen,,We’re okay.
+16,133,Katniss,unsure,Mrs. Everdeen,,We’re all here now.
+16,134,,,,,(CAT MEOWING)
+17,135,Prim,context,,,Buttercup!
+17,136,Katniss,script,,,I smuggled him in.
+17,137,Katniss,context,,,I got Dad.
+17,138,Katniss,context,,,And I got some of your herbs from the kitchen.
+17,139,Mrs. Everdeen,context,,,They have strict rules.
+17,140,Mrs. Everdeen,context,,,I don’t know what they’ll do if they find him here.
+17,141,,,,,(INDISTINCT CONVERSATIONS)
+17,142,Gale,unsure,"Mrs. Everdeen, Prim",,You should try to eat something.
+17,143,,,,,(FANFARE PLAYING ON TV)
+18,144,Caesar Flickerman,context,,,Hello. Good evening.
+18,145,Caesar Flickerman,context,,,And a big welcome to all in Panem.
+18,146,Caesar Flickerman,context,,,I’m Caesar Flickerman.
+18,147,Caesar Flickerman,context,,,"And whoever you are, whatever it is you’re doing, if you’re working, put down your work."
+18,148,Caesar Flickerman,context,,,"If you’re having dinner, stop having dinner."
+18,149,Caesar Flickerman,context,,,Because you are going to want to witness this tonight.
+18,150,Caesar Flickerman,context,,,There has been rampant speculation about what really happened in the Quarter Quell.
+18,151,Caesar Flickerman,context,,,And here to shed a little light on the subject for us is a very special guest.
+19,152,Caesar Flickerman,context,,,Please welcome Mr. Peeta Mellark.
+19,153,Caesar Flickerman,script,,,"Peeta, a lot of people feel as though they are in the dark."
+19,154,Peeta,script,,,"Yeah, I know how they feel."
+19,155,Caesar Flickerman,script,,,"(CHUCKLING) Now, so set the stage for us."
+19,156,Caesar Flickerman,context,,,Talk us through what really happened on that final and controversial night.
+19,157,Peeta,context,,,"Well, first off, you have to understand that when you’re in the Games you only get one wish. It’s very costly."
+19,158,Katniss,context,,,(WHISPERING) You’re alive.
+19,159,Caesar Flickerman,script,,,It costs your life.
+19,160,Peeta,context,,,I think it costs more than your life.
+20,161,Caesar Flickerman,context,,,How do you mean? What’s more than your life?
+20,162,Peeta,script,,,"I mean to murder innocent people, that costs everything that you are."
+20,163,Caesar Flickerman,script,,,Yes.
+20,164,Peeta,context,,,So you hold on to that one wish.
+20,165,Peeta,context,,,And that night my wish was to save Katniss.
+20,166,Caesar Flickerman,script,,,Yes.
+20,167,Peeta,script,,,I should’ve just run off with her earlier in the day like she’d wanted.
+20,168,Caesar Flickerman,context,,,But you didn’t.
+20,169,Caesar Flickerman,context,,,Why? Were you caught up in Beetee’s plan?
+21,170,Peeta,context,,,"No, I was caught up trying to play allies."
+21,171,Peeta,context,,,And then they separated us and that’s when I lost her.
+21,172,Peeta,context,,,And then the lightning hit and the whole force field around the arena just blew out.
+21,173,Caesar Flickerman,context,,,"Yes, but, Peeta, Katniss is the one who blew it out."
+21,174,Peeta,script,,,No.
+21,175,Caesar Flickerman,context,,,You saw the footage.
+21,176,Peeta,context,,,"No, she didn’t know what she was doing."
+21,177,Peeta,context,,,Neither of us knew there was a bigger plan going on. We had no idea.
+21,178,Caesar Flickerman,script,,,You had no idea?
+22,179,Peeta,context,,,No.
+22,180,Caesar Flickerman,context,,,"All right. Well, Peeta, there are many who find this suspicious to say the least."
+22,181,Peeta,unsure,Caesar,,Mmm-hmm.
+22,182,Caesar Flickerman,context,,,It seems as though she was part of a rebel plan.
+22,183,Peeta,context,,,Do you think it was part of her plan to be almost killed by Johanna?
+22,184,Peeta,context,,,Or part of the plan to be paralyzed by lightning?
+22,185,Peeta,context,,,"No, we were not part of any rebel plan. We had no idea what was going on."
+22,186,Caesar Flickerman,context,,,"All right. I believe you, Peeta Mellark. Thank you."
+22,187,Peeta,context,,,Yeah.
+23,188,Caesar Flickerman,context,,,And I was going to ask you to speak about the unrest but I think you might be too upset.
+23,189,Peeta,context,,,"No, I can."
+23,190,Caesar Flickerman,script,,,Are you sure?
+23,191,Peeta,context,,,"Yeah, absolutely."
+23,192,Caesar Flickerman,script,,,Thank you.
+23,193,,,,,(SIGHING)
+23,194,Peeta,context,,,I want everyone who’s watching to stop and to think about what a civil war could mean.
+23,195,Peeta,context,,,We almost went extinct once before.
+24,196,Peeta,context,,,And now our numbers are even fewer.
+24,197,District 13 Crowd,unnamed,,,He’s one of them.
+24,198,Peeta,context,,,Is this really what we wanna do?
+24,199,District 13 Crowd,unnamed,,,He’s a traitor.
+24,200,Peeta,script,,,Kill ourselves off?
+24,201,Peeta,context,,,Killing is not the answer.
+24,202,District 13 Crowd,unnamed,,,I can’t believe he’s doing this.
+24,203,Peeta,context,,,Everyone needs to lay down their weapons immediately.
+24,204,District 13 Crowd,unnamed,,,Traitor!
+25,205,,,,,(ALL CLAMORING)
+25,206,District 13 Crowd,unnamed,,,He’s not one of us!
+25,207,District 13 Crowd,unnamed,,,This is treason!
+25,208,Caesar Flickerman,context,,,Are you calling for a ceasefire?
+25,209,Peeta,context,,,Yeah. I am.
+25,210,District 13 Crowd,unnamed,,,You’re a puppet!
+25,211,District 13 Crowd,unnamed,,,Hang him!
+25,212,Peeta,script,,,I want everyone to stop the senseless violence.
+25,213,Peeta,context,,,This is not the path to change.
+26,214,District 13 Crowd,unnamed,,,Traitor!
+26,215,Peeta,context,,,It’s not the path to justice.
+26,216,,,,,(DOOR OPENING)
+26,217,,,,,(SIGHING)
+26,218,Katniss,context,,,There can’t be a ceasefire.
+26,219,Katniss,context,,,Not after everything Snow’s done.
+26,220,Gale,context,,,He could have done a lot of damage tonight.
+26,221,Gale,context,,,"Most districts, people are still too afraid to join."
+26,222,Gale,context,,,They need the courage.
+27,223,Katniss,context,,,Why do you think he said that?
+27,224,,,,,(SIGHING)
+27,225,Gale,context,,,I don’t know. Maybe he was forced.
+27,226,Katniss,unsure,Gale,,He didn’t look that bad.
+27,227,Gale,script,,,Maybe he made some kind of deal to protect you.
+27,228,Katniss,script,,,He’s still playing the game.
+27,229,,,,,(PANTING)
+27,230,Katniss,context,,,No! No! No!
+27,231,,,,,(SCREAMING)
+28,232,Katniss,context,,,I’m sorry. It’s just a nightmare.
+28,233,Peeta,context,,,"That’s okay. I get ’em, too."
+28,234,Katniss,context,,,"Peeta, will you stay with me?"
+28,235,Peeta,context,,,Yeah.
+28,236,Peeta,context,,,Always.
+28,237,Prim,script,,,(SOFTLY) Hey.
+28,238,Prim,context,,,Can’t sleep?
+28,239,Prim,context,,,Tell me what’s happening.
+28,240,Prim,context,,,I’m good at keeping secrets.
+29,241,Prim,context,,,Even from Mom.
+29,242,Katniss,context,,,No one hates the Capitol more than me.
+29,243,Katniss,context,,,"And I wanna help. But I just keep thinking, even if we win this war, what happens to Peeta?"
+29,244,Katniss,context,,,"I know he’s not safe there, but he’s definitely not safe here."
+29,245,Prim,script,,,"I don’t think you know how important you are to them. If you want something, you just have to ask. You could demand almost anything. They’d have to agree to it."
+29,246,Katniss,script,,,"I should wake you up more often, Little Duck."
+29,247,Katniss,context,,,Get some sleep now.
+29,248,Prim,context,,,"You, too."
+30,249,Katniss,script,,,Thank you for agreeing to meet with me.
+30,250,Katniss,context,,,I’ve decided I’ll be your Mockingjay.
+30,251,Katniss,context,,,But I have some conditions.
+30,252,Katniss,context,,,"Peeta and the other Tributes, Johanna Mason and Annie Cresta, will be rescued at the earliest opportunity."
+30,253,Katniss,context,,,"If and when Peeta is liberated, he will receive a full and unconditional pardon."
+30,254,Katniss,context,,,No punishment will be inflicted.
+30,255,Katniss,context,,,And the same goes for the other Tributes.
+30,256,President Coin,script,,,No.
+31,257,Katniss,script,,,It’s not their fault you abandoned them in the arena. They’re doing and saying whatever they can to survive.
+31,258,President Coin,script,,,Individuals don’t make demands in 13. There will be a tribunal. And a fair judgment. Thank you.
+31,259,Katniss,script,,,The Victors will be granted immunity. And you will announce that in front of the entire population of 13. You will hold yourself and your government responsible or you will find another Mockingjay.
+31,260,Plutarch,script,,,"That’s it. That’s her. Right there. Isn’t that who I promised you? She wears the costume. Gunfire in the background. A hint of smoke. Our Mockingjay. Madam President, we’re losing ground, because the people are losing heart. This is worth the risk. She’s worth the risk. Pardons, tribunals. Power of the people. It can all be the bedrock of the new Panem, but, in wartime I think even the noblest of causes can be bent a little bit. Right?"
+31,261,President Coin,script,,,Do you have any other conditions?
+31,262,Katniss,script,,,My sister gets to keep her cat.
+32,263,Effie,script,,,Go away.
+32,264,,,,,(EFFIE SIGHING)
+32,265,Effie,context,,,Is it visiting hours again?
+32,266,Plutarch,context,,,"Miss Trinket, you see this door."
+32,267,Plutarch,context,,,It opens. From the inside.
+32,268,Plutarch,context,,,"I’ve told you, these are the standard living quarters. Same as everyone."
+32,269,Plutarch,context,,,You’re not a prisoner. You’re free to join the rest of 13.
+32,270,Effie,context,,,Not looking like this. Thank you very much.
+32,271,Plutarch,context,,,"We have a bigger issue than wardrobe, Miss Trinket."
+33,272,Plutarch,script,,,Katniss has agreed to be The Mockingjay.
+33,273,Effie,script,,,(SIGHING) That poor thing.
+33,274,Plutarch,script,,,And your Girl on Fire is burnt out.
+33,275,Plutarch,context,,,I need you to join this team now.
+33,276,Plutarch,context,,,I need someone she trusts.
+33,277,Effie,context,,,What about Haymitch?
+33,278,Plutarch,context,,,He’s drying out in some facility a mile down.
+33,279,Effie,script,,,Aiding rebels is not really my forte.
+33,280,Plutarch,context,,,"Miss Trinket, your days in the Capitol are over, no matter what happens here."
+34,281,Plutarch,context,,,"If you wanna play a prisoner of war, fine."
+34,282,Plutarch,context,,,Stay here and rot.
+34,283,Plutarch,context,,,I’ll find someone else to be The Mockingjay’s escort.
+34,284,Effie,context,,,Who?
+34,285,Plutarch,context,,,(SCOFFS) Anyone can be replaced.
+34,286,Effie,context,,,Not your Mockingjay.
+34,287,Effie,context,,,There isn’t a soul in this dungeon who knows the first thing about Katniss.
+34,288,Effie,script,,,You honestly believe one of these cave dwellers is going to take my place? No.
+34,289,President Coin,context,,,Good afternoon.
+35,290,President Coin,context,,,Thank you for interrupting your schedules.
+35,291,President Coin,context,,,They have already been adjusted to compensate for the delay.
+35,292,Katniss,unsure,Effie,,I hardly ever see children around here.
+35,293,President Coin,context,,,"Please, check in with your unit supervisors when you resume work."
+35,294,Gale,unsure,"Prim, Haymitch",,A lot of them were lost in an epidemic a few years ago.
+35,295,President Coin,context,,,I have an announcement for the citizens of 13.
+35,296,Gale,unsure,"Prim, Haymitch",,"Coin lost her family, too."
+35,297,Gale,unsure,"Prim, Haymitch",,Daughter and a husband.
+35,298,President Coin,context,,,And our welcome guests from 12.
+36,299,President Coin,context,,,Katniss Everdeen has consented to be the face of our cause to help unite the districts against the Capitol.
+36,300,President Coin,context,,,"In exchange, I have promised several concessions."
+36,301,President Coin,context,,,"First, we’ll assess all opportunities for the extraction of the Victors held hostage in the Capitol."
+36,302,President Coin,context,,,Peeta Mellark…
+36,303,,,,,(CLAMORING)
+36,304,President Coin,context,,,Johanna Mason…
+36,305,Katniss,context,,,"Finnick, I made the deal for Annie, too."
+36,306,President Coin,context,,,…and Annie Cresta.
+37,307,President Coin,context,,,"Once freed, they will be granted full pardon for any and all crimes committed against the rebel cause."
+37,308,,,,,(ALL SHOUTING DISAGREEMENT)
+37,309,Finnick,unsure,"Haymitch, Gale",,Good.
+37,310,Finnick,unsure,"Haymitch, Gale",,"That’s good, Katniss."
+37,311,President Coin,context,,,If Katniss Everdeen fails to fulfill her duties the deal will be off.
+37,312,President Coin,context,,,Thank you for your attention.
+37,313,President Coin,context,,,"Please, resume your daily schedules."
+37,314,Plutarch,script,,,Madam President.
+37,315,Plutarch,context,,,Effie Trinket.
+38,316,President Coin,context,,,Welcome to 13.
+38,317,Plutarch,script,,,"Madam President, may I say you are so very concise."
+38,318,Effie,script,,,Mmm.
+38,319,President Coin,context,,,You believe that there’s more to be said?
+38,320,Plutarch,script,,,May I speak freely?
+38,321,President Coin,script,,,You don’t appear to do anything else.
+38,322,Plutarch,context,,,I’m only talking about salesmanship.
+38,323,Plutarch,script,,,"The thing with revolutions, they’re a tender flame. They need to be nurtured with a little kindling and warmth. Bit of oxygen."
+38,324,President Coin,unsure,Plutarch,,Oxygen.
+39,325,Plutarch,unsure,Coin,,One sure way to put it out is to smother it.
+39,326,President Coin,unsure,Plutarch,,Or to use up all the air in the room.
+39,327,President Coin,unsure,Plutarch,,Excuse me.
+39,328,Effie,script,,,You know what could use a revolution? That hair.
+39,329,Katniss,script,,,Effie?
+39,330,Effie,context,,,Oh!
+39,331,Katniss,context,,,What are you doing here?
+39,332,Effie,script,,,I’m a political refugee.
+39,333,Katniss,script,,,Plutarch rescued you?
+40,334,Effie,script,,,"Rescued, yes, that’s what he calls it. You and I were both in the dark. Now I’m condemned to this life of jumpsuits."
+40,335,Effie,context,,,It is wonderful to see you again.
+40,336,Effie,context,,,Can you believe this place?
+40,337,Effie,context,,,I miss coffee.
+40,338,Effie,context,,,I never knew anyplace could be so strict.
+40,339,Effie,context,,,"I mean, I thought at least in the higher ranks there’d be some side action."
+40,340,Effie,context,,,I miss my wigs.
+40,341,Effie,context,,,"Luckily, I remembered that this was all the rage when I was coming up."
+40,342,Effie,context,,,"You know, everything old can be made new again."
+41,343,Effie,context,,,Like democracy.
+41,344,Effie,context,,,Which brings me to this.
+41,345,,,,,(CLEARING THROAT)
+41,346,Katniss,script,,,Cinna.
+41,347,Katniss,context,,,"He’s dead, isn’t he?"
+41,348,Effie,context,,,"Yes, dear."
+41,349,Effie,context,,,He made Plutarch promise not to show you this until you’d decided to be The Mockingjay on your own.
+41,350,Effie,context,,,He knew the risks. As we all do.
+41,351,Effie,context,,,He believed in this revolution.
+42,352,Effie,context,,,He believed in you.
+42,353,Katniss,context,,,They’re beautiful.
+42,354,Katniss,unsure,Effie,,They have it.
+42,355,Effie,unsure,Katniss,,They have the Mockingjay outfit.
+42,356,Effie,script,,,There’s not much of a prep team here in 13 but we will make you the best-dressed rebel in history.
+42,357,Plutarch,unsure,Effie,,Okay.
+42,358,Plutarch,unsure,Effie,,Bring up the lights.
+42,359,,,,,(COMPUTER BEEPING)
+42,360,,,,,(EXHALING)
+43,361,Effie,context,,,Cinna’s final touch.
+43,362,Effie,script,,,"Everyone’s either gonna wanna kiss you, kill you, or be you."
+43,363,Plutarch,script,,,(OVER SPEAKER) Perfect.
+43,364,Plutarch,context,,,Absolutely perfect.
+43,365,Plutarch,context,,,Okay. Let’s bring up the setting.
+43,366,Katniss,unsure,Effie,,Huh.
+43,367,Plutarch,context,,,Little Wind.
+43,368,Plutarch,context,,,"Okay, Katniss, we’re gonna start you down on one knee."
+43,369,Plutarch,context,,,Okay.
+44,370,Plutarch,context,,,"And as you rise up, you’re gonna hold your flag in the air and deliver your line."
+44,371,Plutarch,context,,,And remember you’ve just stormed the outskirts of the Capitol arm-in-arm with your brothers and sisters.
+44,372,Katniss,context,,,Okay.
+44,373,Plutarch,context,,,Whenever you’re ready.
+44,374,,,,,(SIGHING)
+44,375,Katniss,context,,,"People of Panem, we fight, we dare, we…"
+44,376,Plutarch,context,,,Does she know the line?
+44,377,Katniss,context,,,I know it. I got it. I’m sorry.
+45,378,Plutarch,context,,,"Okay, All right."
+45,379,Plutarch,context,,,Let’s do it again.
+45,380,Effie,unsure,Plutarch,,She’s warming up.
+45,381,Plutarch,context,,,All right. With energy. Go.
+45,382,Katniss,context,,,"People of Panem, we fight!"
+45,383,Katniss,context,,,We dare to end this hunger for justice!
+45,384,Plutarch,context,,,You’ve just been in battle!
+45,385,Plutarch,context,,,I’m sorry. Excuse my outburst.
+45,386,Plutarch,context,,,You’ve just been in battle.
+46,387,Plutarch,context,,,Let’s try it again.
+46,388,Plutarch,context,,,Whenever you’re ready.
+46,389,Katniss,script,,,"People of Panem, we fight! We dare to end this hunger for justice."
+46,390,,,,,(GROANING)
+46,391,,,,,(SLOW CLAPPING)
+46,392,Haymitch,script,,,"And that, my friends, is how a revolution dies. Hello, Katniss. This how you greet an old friend?"
+46,393,Katniss,script,,,Maybe I don’t recognize you sober.
+46,394,Haymitch,script,,,I guess it looks as bad as it feels.
+46,395,,,,,(HEROIC MUSIC PLAYING)
+47,396,Katniss,context,,,"People of Panem, we fight!"
+47,397,Katniss,context,,,We dare! We end this hunger for justice!
+47,398,,,,,(PEOPLE CHEERING ON SCREEN)
+47,399,,,,,(CHEERING STOPS)
+47,400,,,,,(CLEARING THROAT)
+47,401,Haymitch,context,,,"Uh, Madam President, indulge me for a moment, if you would."
+47,402,Haymitch,context,,,Let’s everybody think of one incident where Katniss Everdeen genuinely moved you.
+47,403,Haymitch,context,,,Not where you were jealous of her hairstyle or her dress went up in flames or she made a halfway decent shot with an arrow.
+48,404,Haymitch,context,,,And not where Peeta made you like her.
+48,405,Haymitch,context,,,"No, I’d like you all to think of one moment where she made you feel something real."
+48,406,Effie,script,,,Oh.
+48,407,Effie,context,,,When she volunteered for her sister at the Reaping.
+48,408,Haymitch,script,,,Excellent example.
+48,409,Haymitch,context,,,Okay.
+48,410,Haymitch,context,,,I hope that wasn’t important.
+48,411,Haymitch,context,,,Uh… Okay. “Volunteer for sister.”
+48,412,Haymitch,context,,,Good. What else?
+49,413,Effie,context,,,Oh. When she sang that song for little Rue.
+49,414,Haymitch,script,,,"Oh, yeah. Who didn’t get choked up at that? You know, I like you better, Effie, without all that makeup."
+49,415,Effie,script,,,"Well, I like you better sober."
+49,416,Beetee,script,,,"When she chose Rue as an ally, as well."
+49,417,Effie,script,,,"Mmm, yes."
+49,418,Haymitch,script,,,"Now, what do all these have in common?"
+49,419,Gale,context,,,No one told her what to do.
+49,420,Beetee,script,,,"Unscripted, yes."
+49,421,Beetee,context,,,So maybe we should just leave her alone.
+50,422,Haymitch,unsure,Boggs (the book gives this to Dalton),,And wash her face.
+50,423,Haymitch,unsure,Boggs (the book gives this to Dalton),,She’s still a girl. You made her look 35.
+50,424,,,,,(EFFIE SCOFFS)
+50,425,Plutarch,script,,,The opportunities for spontaneity are obviously lacking below ground.
+50,426,Plutarch,context,,,So what you’re suggesting is we toss her into combat?
+50,427,President Coin,script,,,I can’t sanction putting an untrained civilian in battle just for effect.
+50,428,President Coin,context,,,This is not the Capitol.
+50,429,Haymitch,context,,,That is exactly what I’m suggesting. Put her in the field.
+51,430,President Coin,script,,,"No, we can’t protect her."
+51,431,Haymitch,script,,,It has to come from her.
+51,432,Haymitch,context,,,That’s what people respond to.
+51,433,Haymitch,context,,,You want a symbol for the revolution?
+51,434,Haymitch,context,,,"She cannot be coached into it. Trust me, I know."
+51,435,Plutarch,script,,,Maybe there’s someplace that’s less dangerous.
+51,436,Boggs,unsure,"Gale, Beetee",,District 8. They reported heavy bombing last week.
+51,437,Boggs,unsure,"Gale, Beetee",,There are no military targets left.
+51,438,President Coin,script,,,We can’t guarantee her safety.
+52,439,Katniss,script,,,You’ll never be able to guarantee my safety. I wanna go.
+52,440,President Coin,script,,,And if you’re killed?
+52,441,Katniss,script,,,Make sure you get it on camera.
+52,442,,,,,(CHUCKLING)
+52,443,Beetee,script,,,I’ve made you some surprises.
+52,444,Beetee,context,,,Maybe you wanna try one out.
+52,445,Beetee,context,,,"If you’re gonna be a part of Katniss’ propo team, you may as well look the part."
+52,446,Beetee,context,,,And this one is for you.
+52,447,Beetee,context,,,Plutarch wanted you to have a weapon for the sake of the propos but I couldn’t just make you a fashion accessory.
+53,448,Katniss,context,,,It’s beautiful.
+53,449,Beetee,script,,,And look here. Regular. Incendiary. Explosive arrows. All color-coded. And tell Finnick I’ve got a trident for him when he’s ready. Might just cheer him… Cheer him up. Uh… Let’s not fire the red ones in here.
+53,450,Katniss,context,,,You had all of this and you just left the districts to fend for themselves?
+53,451,Boggs,script,,,"It’s not that simple, Katniss. We barely survived."
+53,452,Boggs,context,,,We weren’t in any kind of shape to launch a counterattack.
+53,453,Boggs,context,,,"Yeah, we could’ve bombed the Capitol but they would’ve retaliated with at least twice the firepower."
+53,454,Boggs,context,,,Then what?
+53,455,Boggs,context,,,There would’ve been nobody left to claim victory.
+54,456,Katniss,context,,,Sounds like exactly what Peeta said and then you all called him a traitor.
+54,457,Boggs,context,,,"This way, soldier."
+54,458,Effie,script,,,You are camera-ready.
+54,459,Effie,context,,,Doesn’t your comrade look handsome?
+54,460,Gale,unsure,Boggs,,Let’s go.
+54,461,Effie,context,,,Come back safe.
+54,462,Plutarch,context,,,"Quick introductions, Katniss."
+54,463,Plutarch,context,,,These people have come a long way to support the cause.
+54,464,Plutarch,context,,,This is Cressida.
+55,465,Plutarch,context,,,In my opinion one of the best up-and-coming directors in the Capitol.
+55,466,Cressida,context,,,Until I up and left. Hey.
+55,467,Katniss,context,,,Hey.
+55,468,Plutarch,script,,,Let’s see what you can do.
+55,469,Plutarch,context,,,All right. Be careful.
+55,470,Cressida,context,,,"This is my assistant, Messalla."
+55,471,Messalla,context,,,It’s an honor to meet you.
+55,472,Cressida,context,,,"And your cameramen over there, Castor."
+55,473,Castor,context,,,Hello.
+56,474,Cressida,script,,,And Pollux.
+56,475,Boggs,unsure,Cressida,,Let’s get locked in.
+56,476,Katniss,context,,,You’re all from the Capitol?
+56,477,Katniss,unsure,Gale,,Plutarch got you out?
+56,478,Cressida,script,,,Don’t expect much chitchat from him.
+56,479,Cressida,context,,,He’s an Avox. Capitol cut his tongue out years ago.
+56,480,Cressida,context,,,"And, no, it wasn’t any sort of rescue, if that’s what you mean."
+56,481,Cressida,context,,,We all fled on our own.
+56,482,Cressida,context,,,For this.
+57,483,Cressida,context,,,For you.
+57,484,Boggs,script,,,This has gotta be fast. In and out.
+57,485,Boggs,context,,,Move out.
+57,486,Paylor,context,,,You’re alive then. We weren’t sure.
+57,487,Boggs,context,,,"Katniss, Commander Paylor, District 8."
+57,488,Boggs,context,,,"Katniss has been recovering, but she insisted on coming out and seein’ some of your wounded."
+57,489,Paylor,context,,,"Well, we’ve got plenty of those."
+57,490,Paylor,context,,,"We have a mass grave a few blocks west, but, I can’t spare the manpower to move them yet."
+58,491,Paylor,context,,,Hospital’s past that curtain.
+58,492,Paylor,context,,,"Any hope you can give them, it’s worth it."
+58,493,Paylor,context,,,The Capitol’s done everything they can to break us.
+58,494,Gale,context,,,Aren’t you worried about having all your wounded in one place?
+58,495,Paylor,script,,,I think it’s better than leaving them to die.
+58,496,Gale,script,,,That’s not what I meant.
+58,497,Paylor,script,,,"Well, that’s my only other option."
+58,498,Paylor,context,,,"You can come up with another, I’m all ears."
+58,499,Paylor,context,,,It’s right through here.
+59,500,,,,,(INDISTINCT CONVERSATIONS)
+59,501,Katniss,context,,,Don’t film me in there. I can’t help them.
+59,502,Boggs,context,,,Just let them see your face.
+59,503,Katniss,unsure,Gale,,Huh?
+59,504,Hospital Worker,unnamed,,,Excuse me.
+59,505,Hospital Worker,unnamed,,,Yeah. You all right?
+59,506,Hospital Worker,unnamed,,,"It’s okay. Here, it’s okay."
+59,507,Hospital Worker,unnamed,,,I’ve got you. It’s all right.
+59,508,,,,,(GROANING)
+60,509,,,,,(ALL MURMURING)
+60,510,Hospital Patient,unnamed,,,Katniss Everdeen?
+60,511,Hospital Patient,unnamed,,,What are you doing here?
+60,512,Katniss,context,,,I came to see you.
+60,513,Hospital Patient,unnamed,,,What about the baby?
+60,514,Katniss,context,,,I lost it.
+60,515,Hospital Patient,unnamed,,,"Are you fighting, Katniss?"
+60,516,Hospital Patient,unnamed,,,You here to fight with us?
+60,517,Katniss,script,,,I am. I will.
+61,518,President Snow,unsure,"Cressida, directing her cameramen",,Tighter.
+61,519,President Snow,unsure,"Cressida, directing her cameramen",,"Tighter, tighter."
+61,520,Antonius,context,,,"Sir, some cameras were damaged in the bombings, but we confirmed it’s her."
+61,521,President Snow,context,,,Zoom in.
+61,522,Antonius,script,,,She was visiting a makeshift hospital.
+61,523,Antonius,context,,,We’re not sure if she’s still there.
+61,524,President Snow,context,,,Hmm.
+61,525,Antonius,context,,,We can scramble hovercraft from the border of 11.
+61,526,Antonius,context,,,We may be able to target her.
+62,527,President Snow,context,,,Hmm.
+62,528,President Snow,context,,,Kill the wounded.
+62,529,Egeria,context,,,Sir…
+62,530,President Snow,context,,,"You wrote that speech yourself, Egeria."
+62,531,President Snow,context,,,Any association with the Mockingjay symbol is forbidden.
+62,532,President Snow,context,,,Everyone inside that hospital has committed treason.
+62,533,President Snow,context,,,Show them what it costs to be friends with Katniss Everdeen.
+62,534,Gale,script,,,Your mom’s gonna be proud of you when she sees the footage.
+62,535,Katniss,unsure,Gale,,Will this play in the districts?
+63,536,Cressida,context,,,It’ll be tattooed on their eyes.
+63,537,,,,,(BEEPING)
+63,538,Boggs,script,,,There’s a problem.
+63,539,Gale,script,,,What kinda problem?
+63,540,Boggs,context,,,Incoming bombers from the north.
+63,541,Boggs,context,,,We need to find cover now.
+63,542,Paylor,script,,,There’s a bunker in there.
+63,543,,,,,(SIREN WAILING)
+63,544,Paylor,unsure,Boggs,,Straight ahead and down the stairs.
+64,545,,,,,(MACHINE GUNS FIRING)
+64,546,Gale,script,,,Katniss!
+64,547,Gale,context,,,Katniss!
+64,548,Boggs,script,,,Everdeen! Everdeen!
+64,549,Boggs,context,,,"Gale, back away from the wall!"
+64,550,,,,,(HOVERCRAFT PASSING)
+64,551,,,,,(BREATHING HEAVILY)
+64,552,Boggs,script,,,(MUFFLED) You okay?
+64,553,,,,,(RUMBLING)
+65,554,Gale,unsure,"Boggs, Katniss",,Move!
+65,555,Gale,unsure,Katniss,,They’re going after something to the south.
+65,556,Katniss,unsure,Gale,,That’s towards the hospital.
+65,557,Gale,unsure,Boggs,,They’re circling back around. Come on!
+65,558,,,,,(GUNFIRE CONTINUING)
+65,559,,,,,(EXPLOSIONS)
+65,560,,,,,(EXPLOSION)
+65,561,Katniss,script,,,That’s the hospital.
+65,562,Katniss,context,,,They’re targeting the hospital.
+66,563,,,,,(GASPING)
+66,564,Katniss,script,,,Help them!
+66,565,Katniss,context,,,Help them! Get them out!
+66,566,Cressida,script,,,Katniss?
+66,567,Cressida,context,,,"Katniss, can you tell everyone what you’re seeing right now?"
+66,568,Cressida,context,,,"Katniss, what do you wanna say?"
+66,569,Katniss,script,,,"I want the rebels to know that I’m alive. That I’m in District 8 where the Capitol just bombed a hospital filled with unarmed men, women and children. And there will be no survivors. If you think for one second that the Capitol will ever treat us fairly you are lying to yourselves. Because we know who they are and what they do. This is what they do! And we must fight back. I have a message for President Snow. You can torture us and bomb us and burn our districts to the ground. But do you see that? Fire is catching. And if we burn, you burn with us!"
+67,570,Katniss,script,,,(OVER SPEAKER) We know who they are and what they do.
+67,571,Katniss,context,,,This is what they do!
+67,572,Katniss,context,,,And we must fight back.
+67,573,Katniss,context,,,You can torture us and bomb us and burn our districts to the ground.
+67,574,President Coin,context,,,Plutarch’s faith in you wasn’t misplaced.
+67,575,Katniss,context,,,But do you see that?
+67,576,Katniss,context,,,Thank you.
+67,577,Katniss,context,,,Fire is catching.
+67,578,President Coin,context,,,Come up with me for the beginning.
+68,579,Katniss,context,,,"And if we burn, you burn with us!"
+68,580,,,,,(ALL CHEERING)
+68,581,President Coin,context,,,There is no progress without compromise.
+68,582,President Coin,context,,,No victory without sacrifice.
+68,583,President Coin,context,,,But I stand here with The Mockingjay to announce that our moment has arrived.
+68,584,,,,,(ALL CHEERING)
+68,585,President Coin,context,,,Beetee has increased our use of the airwaves tenfold.
+68,586,President Coin,context,,,We will broadcast this message to all the districts tonight.
+68,587,President Coin,context,,,The Mockingjay’s words inspiring everyone to join the rebellion.
+69,588,President Coin,context,,,"Together, we will become an alliance to be reckoned with."
+69,589,,,,,(ALL CHEERING)
+69,590,All,script,,,(CHANTING) Hoorah! Hoorah! Hoorah!
+69,591,Finnick,script,,,"You don’t like hearing a fight song at a funeral, huh?"
+69,592,Katniss,unsure,Finnick,,"The more people on our side, the closer we are to Peeta and Annie."
+69,593,Finnick,unsure,Katniss,,Yeah.
+69,594,Capitol Announcer,unnamed,,ON SPEAKER,(OVER SPEAKER) By order of President Snow daily production quotas have been increased.
+69,595,Capitol Announcer,unnamed,,ON SPEAKER,All work shifts will be extended by an extra two hours.
+69,596,Capitol Announcer,unnamed,,ON SPEAKER,Failure to meet these quotas will not be tolerated.
+70,597,Capitol Announcer,unnamed,,ON SPEAKER,By order of President Snow daily production quotas have been increased.
+70,598,,,,,(WHISTLING)
+70,599,,,,,(ALL SHOUTING)
+70,600,,,,,(GUNS FIRING)
+70,601,District Workers,unnamed,,,"If we burn, you burn with us!"
+70,602,District Workers,unnamed,,,Yeah!
+70,603,,,,,(ALL CHEERING)
+70,604,District Workers,unnamed,,,Whoo!
+70,605,District Workers,unnamed,,,Yeah!
+71,606,,,,,(DOOR OPENING)
+71,607,Gale,context,,,I got good news.
+71,608,Katniss,context,,,What?
+71,609,Gale,context,,,Coin agreed to let us hunt above ground.
+71,610,Katniss,script,,,He’s not even afraid of us.
+71,611,Gale,context,,,It’s ’cause they’ve never been hunted before.
+71,612,Katniss,unsure,Gale,,It’s almost not fair.
+71,613,,,,,(WATER RUSHING)
+71,614,,,,,(DEVICE RINGING)
+72,615,Gale,script,,,They want us back.
+72,616,,,,,(GATE BUZZING)
+72,617,Gale,unsure,a guard,,They asked us to head for Command.
+72,618,Katniss,unsure,Gale,,All right. I gotta drop these off.
+72,619,Caesar Flickerman,script,,,(ON TV) She was arguably our favorite Tribute.
+72,620,Caesar Flickerman,context,,,"And I think that’s what we all find most astonishing, is that this girl was adored in the Capitol."
+72,621,Caesar Flickerman,context,,,"And I think for you, Peeta, it must be particularly painful."
+72,622,Peeta,context,,,"I wish I could give this rose to you, Katniss."
+72,623,Katniss,context,,,He’s changed so much already. What are they doing to him?
+73,624,Caesar Flickerman,script,,,A sweet gesture for a girl who has inspired such violence.
+73,625,Caesar Flickerman,context,,,You must love her very much to be able to forgive her.
+73,626,Katniss,script,,,He’s shaking.
+73,627,Caesar Flickerman,context,,,I don’t think that I could.
+73,628,Caesar Flickerman,context,,,"Unless, of course, Peeta, you think that perhaps she’s being forced into saying things that she doesn’t even understand."
+73,629,Peeta,context,,,Yeah. That’s exactly what I think.
+73,630,Katniss,context,,,Even his voice is different.
+73,631,Peeta,script,,,I think they’re using her to whip up the rebels.
+73,632,Peeta,context,,,I doubt she even knows what’s happening.
+74,633,Peeta,context,,,And what’s really at stake.
+74,634,Caesar Flickerman,context,,,"Now, Peeta, I doubt that the rebels will ever let her see this."
+74,635,Caesar Flickerman,context,,,"But if they do, what would you say to her?"
+74,636,Caesar Flickerman,context,,,"To Katniss Everdeen, the once sweet Katniss Everdeen."
+74,637,Peeta,context,,,I would tell her to think for herself.
+74,638,Caesar Flickerman,script,,,Yes.
+74,639,Peeta,context,,,"Don’t be a fool, Katniss."
+74,640,Peeta,context,,,I know you never wanted the rebellion.
+74,641,Peeta,context,,,The things that you did in the Games were never intended to start all of this.
+75,642,Peeta,context,,,The rebels have made you into something that you’re not.
+75,643,Peeta,context,,,Something that could destroy all of us.
+75,644,Peeta,context,,,"So if you have any power or any say in what they do or how they use you, please, please, urge them to stop this war before it’s too late."
+75,645,Peeta,context,,,"And ask yourself, can you trust the people you’re working with?"
+75,646,Peeta,context,,,Do you know what they really want?
+75,647,President Coin,unsure,"Plutarch, Gale",,We need to respond.
+75,648,Caesar Flickerman,script,,,"Thank you, Peeta Mellark, for these revelations about the real Mockingjay."
+75,649,Katniss,context,,,Did you see what he looks like?
+76,650,Gale,context,,,I saw a coward.
+76,651,Katniss,context,,,You don’t have any idea what he’s going through.
+76,652,Gale,context,,,I don’t care. I would never say what he just said.
+76,653,Gale,context,,,Not if they tortured me. Not with a gun to my head.
+76,654,Katniss,context,,,That is the same Peeta that defended you at the whipping post.
+76,655,Gale,context,,,"No, it’s not. Now he’s only defending himself."
+76,656,,,,,(DEVICE RINGING)
+76,657,Gale,script,,,Coin’s called a meeting. We need to respond.
+76,658,Katniss,script,,,When did “we” become you and Coin?
+77,659,Gale,context,,,Everyone has a choice.
+77,660,Gale,context,,,How can he sit there in the Capitol and defend the people who destroyed his home and murdered his family?
+77,661,Katniss,context,,,He doesn’t know.
+77,662,Katniss,context,,,How could he?
+77,663,Katniss,context,,,Nobody’s seen what the Capitol did to 12.
+77,664,Katniss,context,,,I have to show them.
+77,665,Cressida,context,,,"So I wanna start with you in front of the Justice Building, okay?"
+77,666,Cressida,context,,,Bang. First shot.
+77,667,Cressida,context,,,"Katniss, tell us what happened here."
+78,668,Gale,script,,,We were all standin’ right here watchin’ the Games when you fired that arrow.
+78,669,Gale,context,,,The screens just went dark.
+78,670,Gale,context,,,Nobody had any idea what happened.
+78,671,Gale,context,,,Peacekeepers forced us back into our homes.
+78,672,Gale,context,,,"For maybe an hour, the town was just dead quiet."
+78,673,Gale,context,,,"Little past 9:00, we heard their trucks pullin’ out."
+78,674,Gale,context,,,All of them. Every single Peacekeeper.
+78,675,Gale,context,,,And I knew what that meant.
+79,676,Gale,context,,,"Me and a couple of guys from the mines, we started pulling people from their houses and tried to get ’em to the fence line but a lotta people were scared of the forest."
+79,677,Gale,context,,,So they headed up onto the road.
+79,678,Gale,unsure,Cressida,,Make a break for it that way.
+79,679,,,,,(SIGHING)
+79,680,Cressida,context,,,Stay with Gale.
+79,681,Gale,script,,,915 of us made it to the fence.
+79,682,Gale,context,,,Then we watched as bombers circled back towards the road.
+79,683,Gale,context,,,They firebombed them as they ran away.
+80,684,Gale,context,,,"915 outta 10,000."
+80,685,Gale,context,,,I should’ve grabbed people. I should’ve dragged ’em with me.
+80,686,Gale,context,,,Some of the kids I could’ve carried.
+80,687,Cressida,script,,,"You saved so many people, Gale."
+80,688,Cressida,context,,,"Without you, there would be no District 12."
+80,689,Cressida,context,,,Not even the memory of it.
+80,690,,,,,(SIGHING)
+80,691,Gale,script,,,This is where you kissed me.
+80,692,Katniss,script,,,I didn’t think you remembered that.
+81,693,Gale,script,,,I’d have to be dead to forget that. Maybe not even then. I knew you’d do that.
+81,694,Katniss,script,,,How? I didn’t.
+81,695,Gale,script,,,‘Cause I’m in pain. That’s the only way that I can get your attention.
+81,696,Gale,context,,,"Don’t worry, Katniss. It’ll pass."
+81,697,,,,,(BIRDS CHIRPING)
+81,698,Katniss,unsure,"Gale, Castor",,Hey.
+81,699,Katniss,unsure,Gale,,"Yeah, that’s a mockingjay."
+81,700,,,,,(WHISTLING MELODY)
+81,701,,,,,(MOCKINGJAYS REPEATING MELODY)
+82,702,Katniss,unsure,"Gale, Cressida",,"Well, now they’ll never shut up."
+82,703,Katniss,context,,,You want me to sing?
+82,704,Katniss,context,,,"Are you, are you comin’ to the tree?"
+82,705,Katniss,context,,,Where they strung up a man
+82,706,Katniss,context,,,They say who murdered three
+82,707,Katniss,context,,,Strange things did happen here
+82,708,Katniss,context,,,No stranger would it be
+82,709,Katniss,context,,,If we met at midnight in the hanging tree
+82,710,Katniss,context,,,"Are you, are you comin’ to the tree?"
+83,711,Katniss,context,,,Where a dead man called out for his love to flee
+83,712,Katniss,context,,,Strange things did happen here
+83,713,Katniss,context,,,No stranger would it be
+83,714,Katniss,context,,,If we met at midnight in the hanging tree
+83,715,Katniss,context,,,"Are you, are you comin’ to the tree?"
+83,716,Katniss,context,,,Where I told you to run so we’d both be free
+83,717,Katniss,context,,,Strange things did happen here
+83,718,Katniss,context,,,No stranger would it be
+83,719,Katniss,context,,,If we met at midnight in the hanging tree
+84,720,Katniss,context,,,"Are you, are you comin’ to the tree?"
+84,721,Katniss,context,,,Wear a necklace of hope side by side with me
+84,722,Plutarch,context,,,That line was originally “necklace of rope.”
+84,723,Plutarch,context,,,I had it changed to “necklace of hope.”
+84,724,Haymitch,unsure,Effie,,Wow. You are a true wordsmith.
+84,725,Plutarch,context,,,"Little on the nose, but, of course, so is war."
+84,726,President Coin,unsure,Haymitch,,Every district’s seeing this?
+84,727,Beetee,context,,,Yes. But not the Capitol.
+84,728,Beetee,context,,,I designed this signal defense system for them.
+85,729,Beetee,context,,,But I can’t find my way through it.
+85,730,Beetee,context,,,Guess I did my job too well.
+85,731,Beetee,context,,,"At the time, I was just thinking of the science of it all."
+85,732,President Coin,unsure,"Plutarch, Haymitch",,We’ll get through it.
+85,733,All,context,,,"(ALL SINGING) Are you, are you comin’ to the tree?"
+85,734,All,context,,,Where they strung up a man they say who murdered three
+85,735,All,context,,,Strange things did happen here
+85,736,All,context,,,No stranger would it be
+85,737,All,context,,,If we met at midnight in the hanging tree
+86,738,All,context,,,"Are you, are you comin’ to the tree?"
+86,739,All,context,,,Where a dead man called out for his love to flee
+86,740,All,context,,,Strange things did happen here
+86,741,All,context,,,No stranger would it be
+86,742,All,context,,,If we met at midnight in the hanging tree
+86,743,,,,,(PEOPLE SHOUTING)
+86,744,,,,,(GUNS FIRING)
+86,745,President Snow,script,,,Moves and countermoves.
+86,746,,,,,(INDISTINCT CONVERSATIONS)
+87,747,Boggs,unsure,"Gale, a soldier",,"Katniss, you’re wanted in Command."
+87,748,Peeta,script,,,"(ON TV) Tonight, we’ve received reports of derailed trains, of granaries on fire, and of a savage attack on the hydroelectric dam in District 5."
+87,749,Katniss,context,,,"(SOFTLY) Oh, what have they done to you?"
+87,750,Peeta,context,,,I’m begging for restraint and decency.
+87,751,Beetee,script,,,We interrupt your regularly scheduled horse manure to bring you…
+87,752,,,,,(KATNISS SINGING ON TV)
+87,753,Katniss,context,,,Comin’ to the tree?
+87,754,Plutarch,unsure,"Cressida, Beetee",,That’s it. That’s our footage.
+88,755,Plutarch,unsure,Haymitch,,Beetee’s in.
+88,756,Katniss,context,,,They say who murdered three
+88,757,Peeta,context,,,Katniss?
+88,758,Katniss,unsure,Haymitch,,He sees it. He sees our propo.
+88,759,Katniss,context,,,No stranger would it be…
+88,760,Peeta,context,,,"Katniss, are you there?"
+88,761,Katniss,context,,,Peeta.
+88,762,Peeta,context,,,Katniss?
+88,763,Caesar Flickerman,script,,,"Peeta, please continue."
+89,764,Caesar Flickerman,context,,,You were telling us about these savage attacks.
+89,765,Peeta,script,,,Yeah.
+89,766,Peeta,context,,,The attack on the dam was a callous and inhuman act of destruction…
+89,767,Katniss,context,,,Where a dead man called out for his love to flee
+89,768,Peeta,context,,,Think about it.
+89,769,Peeta,context,,,How will this end? What will be left?
+89,770,Peeta,context,,,No one can survive this.
+89,771,Peeta,context,,,No one is safe now.
+89,772,Peeta,context,,,Not here in the Capitol.
+90,773,Peeta,context,,,Not in any of the districts.
+90,774,Peeta,context,,,"They’re coming, Katniss."
+90,775,Peeta,context,,,They’re gonna kill everyone.
+90,776,Peeta,context,,,And in District 13 you’ll be dead by morning.
+90,777,Haymitch,unsure,Katniss,,He’s warning us. That was a warning.
+90,778,Katniss,unsure,"Coin, Plutarch",,"Yes, it was."
+90,779,Katniss,context,,,We have to get him out before they kill him.
+90,780,President Coin,script,,,Is there anything in the air?
+90,781,Command Officer,unnamed,,,"Nothing on Doppler, ma’am."
+91,782,Haymitch,unsure,"Plutarch, Katniss",,He was in the mansion. He could have overheard something.
+91,783,President Coin,unsure,Plutarch,,Possibly.
+91,784,President Coin,script,,,It’s time for an air raid drill.
+91,785,,,,,(ALARM BEEPING)
+91,786,District 13 Announcer,unnamed,,ON SPEAKER,(ON SPEAKER) This is a code red alert.
+91,787,District 13 Announcer,unnamed,,ON SPEAKER,"Please, remain calm and begin evacuation protocol."
+91,788,Katniss,script,,,Prim! Prim!
+91,789,District 13 Announcer,unnamed,,ON SPEAKER,Proceed to your nearest stairwell and descend to level 40.
+91,790,District 13 Announcer,unnamed,,ON SPEAKER,Blast doors will be sealed in six minutes.
+92,791,District 13 Announcer,unnamed,,ON SPEAKER,This is a code red alert.
+92,792,District 13 Announcer,unnamed,,ON SPEAKER,"Please, remain calm and begin evacuation protocol."
+92,793,District 13 Announcer,unnamed,,ON SPEAKER,Proceed in an orderly fashion to your nearest stairwell and descend to level 40.
+92,794,Command Officer,unnamed,,,"Madam President, three Capitol squadrons just entered our airspace."
+92,795,President Coin,context,,,How much time do we have?
+92,796,Command Officer,unnamed,,,They’re a few seconds from range.
+92,797,President Coin,context,,,Prepare to scramble the fleet.
+92,798,Command Officer,unnamed,,,Copy that.
+92,799,President Coin,context,,,Open up short-range air defense.
+93,800,President Coin,context,,,Arm long-range missiles for counterattack.
+93,801,District 13 Announcer,unnamed,,ON SPEAKER,(ON SPEAKER) Blast doors will be sealed in five minutes.
+93,802,,,,,(INDISTINCT CONVERSATIONS OVER RADIO)
+93,803,District 13 Announcer,unnamed,,ON SPEAKER,This is a code red alert.
+93,804,District 13 Announcer,unnamed,,ON SPEAKER,"Please, remain calm and begin evacuation protocol."
+93,805,District 13 Announcer,unnamed,,ON SPEAKER,Proceed in an orderly fashion to your nearest stairwell and descend to level 40.
+93,806,District 13 Announcer,unnamed,,ON SPEAKER,Blast doors will close in four minutes.
+93,807,,,,,(PEOPLE SCREAMING)
+93,808,District 13 Announcer,unnamed,,ON SPEAKER,This is a code red alert.
+94,809,District 13 Announcer,unnamed,,ON SPEAKER,"Please, remain calm and begin evacuation protocol."
+94,810,,,,,(RUMBLING)
+94,811,District 13 Announcer,unnamed,,ON SPEAKER,Proceed in an orderly fashion to your nearest stairwell and descend to level 40.
+94,812,,,,,(PEOPLE SCREAMING)
+94,813,District 13 Announcer,unnamed,,ON SPEAKER,Blast doors will close in three minutes.
+94,814,,,,,(KATNISS GRUNTING)
+94,815,District 13 Announcer,unnamed,,ON SPEAKER,This is a code red alert.
+94,816,District 13 Announcer,unnamed,,ON SPEAKER,Proceed in an orderly fashion to your nearest stairwell and descend to level 40.
+95,817,District 13 Announcer,unnamed,,ON SPEAKER,Continue to the Supply Station and claim one pack for each member of your compartment.
+95,818,District 13 Announcer,unnamed,,ON SPEAKER,Please keep all personal items within your assigned area.
+95,819,District 13 Announcer,unnamed,,ON SPEAKER,Be courteous to your fellow citizens.
+95,820,District 13 Announcer,unnamed,,ON SPEAKER,This is a code red alert.
+95,821,District 13 Announcer,unnamed,,ON SPEAKER,All citizens should be inside the bunker.
+95,822,District 13 Announcer,unnamed,,ON SPEAKER,Blast doors will close in two minutes.
+95,823,Katniss,script,,,Mom! Where’s Prim?
+95,824,Mrs. Everdeen,script,,,I thought she went to find you.
+95,825,Mrs. Everdeen,context,,,She must still be on the stairs.
+96,826,Katniss,script,,,There’s no one on the stairs. She went back for the cat.
+96,827,District 13 Announcer,unnamed,,ON SPEAKER,This is a code red alert.
+96,828,District 13 Announcer,unnamed,,ON SPEAKER,All citizens should be inside the bunker.
+96,829,Bunker Guard,unnamed,,,"Hey, stop! Stop!"
+96,830,District 13 Announcer,unnamed,,ON SPEAKER,Blast doors will close in one minute.
+96,831,,,,,(EXPLOSIONS RUMBLING)
+96,832,Command Officer,unnamed,,,They hit the far edge of the northwest quadrant.
+96,833,Command Officer,unnamed,,,Penetrated 40 feet.
+96,834,Command Officer,unnamed,,,Missed the living quarters.
+97,835,Command Officer,unnamed,,,Only minor damage to corridors 2 and 3.
+97,836,President Coin,unsure,Plutarch,,Is there any radiation?
+97,837,Command Officer,unnamed,,,None detected.
+97,838,Command Officer,unnamed,,,Doppler shows a fourth wave approaching.
+97,839,District 13 Announcer,unnamed,,ON SPEAKER,(ON SPEAKER) Blast doors will close in 30 seconds.
+97,840,Katniss,script,,,Prim!
+97,841,Katniss,context,,,Prim!
+97,842,Prim,script,,,Katniss!
+97,843,District 13 Announcer,unnamed,,ON SPEAKER,This is a code red alert.
+98,844,Prim,script,,,Katniss!
+98,845,District 13 Announcer,unnamed,,ON SPEAKER,Blast doors will close in 15 seconds.
+98,846,Katniss,context,,,Get down here!
+98,847,Katniss,context,,,Hurry!
+98,848,District 13 Announcer,unnamed,,ON SPEAKER,This is a code red alert.
+98,849,District 13 Announcer,unnamed,,ON SPEAKER,Blast doors will close in 10 seconds.
+98,850,District 13 Announcer,unnamed,,ON SPEAKER,Nine… Eight…
+98,851,District 13 Announcer,unnamed,,ON SPEAKER,Seven…
+98,852,District 13 Announcer,unnamed,,ON SPEAKER,Six…
+99,853,District 13 Announcer,unnamed,,ON SPEAKER,Five…
+99,854,Katniss,script,,,Hold the doors!
+99,855,District 13 Announcer,unnamed,,ON SPEAKER,Four… Three…
+99,856,District 13 Announcer,unnamed,,ON SPEAKER,Two…
+99,857,Katniss,script,,,Wait! Hold the doors!
+99,858,District 13 Announcer,unnamed,,ON SPEAKER,One.
+99,859,Katniss,context,,,You went back for the cat? What were you thinking?
+99,860,Prim,context,,,I wasn’t gonna leave him behind.
+99,861,Prim,context,,,I couldn’t live with myself.
+100,862,District 13 Announcer,unnamed,,ON SPEAKER,(ON SPEAKER) Blast doors are now sealed.
+100,863,Katniss,context,,,"I know, Prim."
+100,864,,,,,(KATNISS PANTING)
+100,865,,,,,(RUMBLING)
+100,866,Katniss,context,,,Let’s go.
+100,867,,,,,(RUMBLING)
+100,868,Command Officer,unnamed,,,Damage to the aquifer in the northwest quadrant.
+100,869,Command Officer,unnamed,,,We lost a transport corridor.
+100,870,Command Officer,unnamed,,,There’s nothing else in the northwest.
+101,871,Command Officer,unnamed,,,Our surface-to-air launchers just took a direct hit in sector 3.
+101,872,President Coin,unsure,"Plutarch, Boggs",,Because we revealed ourselves.
+101,873,President Coin,unsure,"Plutarch, Boggs",,They saw us firing there.
+101,874,President Coin,context,,,Stand down. Don’t launch the fleet.
+101,875,Command Officer,unnamed,,,Another 12 Capitol bombers approaching sector 3 in attack formation.
+101,876,President Coin,context,,,Hold fire on their approach.
+101,877,,,,,(RUMBLING)
+101,878,Plutarch,unsure,Coin,,Oh.
+101,879,President Coin,unsure,Plutarch,,What’d they hit?
+102,880,Command Officer,unnamed,,,Bedrock. But there’s debris in the ventilation shaft.
+102,881,Plutarch,unsure,"Coin, a command officer",,They’re not targeting our fleet.
+102,882,Plutarch,unsure,"Coin, a command officer",,Or our Special Weaponry.
+102,883,President Coin,script,,,They don’t know what we have or where we have it.
+102,884,President Coin,context,,,Can you confirm that everyone’s safely in the bunker?
+102,885,Boggs,unsure,a command officer,,Already done.
+102,886,President Coin,context,,,Conceal all remaining anti-aircraft guns.
+102,887,President Coin,context,,,Seal launching pads and ventilation corridors.
+102,888,President Coin,context,,,We are gonna wait this out.
+103,889,President Coin,context,,,This is what we’re built for.
+103,890,Plutarch,context,,,They’ll seal us in here like a tomb.
+103,891,President Coin,context,,,The Capitol’s working off some outdated information.
+103,892,President Coin,context,,,I’d rather not update it for them.
+103,893,Plutarch,context,,,"Madam President, I know it’s not my place…"
+103,894,President Coin,script,,,"It’s not. You’re a welcome guest, but you’re out of your depth down here. Reduce oxygen to 14% to conserve it."
+103,895,Command Officer,unnamed,,,Copy that.
+103,896,President Coin,context,,,"Take a deep breath, Mr. Heavensbee."
+103,897,President Coin,context,,,It’s gonna be a long night.
+104,898,,,,,(EXPLOSIONS RUMBLING)
+104,899,,,,,(ALL SCREAMING)
+104,900,,,,,(ALL EXCLAIMING)
+104,901,,,,,(EXPLOSIONS CONTINUE)
+104,902,,,,,(ALL SCREAMING)
+104,903,Katniss,context,,,"Prim, talk about something. Anything."
+104,904,Prim,context,,,They promoted me at the hospital.
+104,905,Prim,context,,,I forgot to tell you.
+104,906,Prim,context,,,They’re training me to be a doctor.
+105,907,Katniss,context,,,They’d be stupid not to.
+105,908,,,,,(EXPLOSIONS)
+105,909,,,,,(MAN COUGHING)
+105,910,,,,,(MEOWING)
+105,911,,,,,(CHUCKLING)
+105,912,,,,,(MEOWING)
+105,913,Katniss,context,,,Hey.
+105,914,Katniss,context,,,Can I sit?
+105,915,Finnick,context,,,Yeah.
+106,916,Katniss,script,,,Snow’s using Annie to punish you.
+106,917,Katniss,context,,,He’s taunting us with them.
+106,918,Katniss,context,,,I didn’t understand until just now watching that stupid cat.
+106,919,,,,,(SIGHING)
+106,920,Finnick,context,,,"After your first Games, I thought the whole romance was an act."
+106,921,Finnick,context,,,We all expected you to continue that strategy.
+106,922,Finnick,context,,,But it wasn’t until Peeta’s heart stopped and he nearly died that I knew I’d misjudged you.
+106,923,Finnick,context,,,You love him.
+106,924,Finnick,context,,,I’m not saying in what way.
+107,925,Finnick,context,,,Maybe you don’t even know yourself.
+107,926,Finnick,context,,,But anyone paying attention can see it.
+107,927,Katniss,context,,,How do you live with it?
+107,928,Finnick,script,,,I drag myself outta nightmares and there’s no relief in waking up. But it’s better not to give in to it. Takes 10 times longer to put yourself back together than it does to fall apart.
+107,929,,,,,(FOOTSTEPS APPROACHING)
+107,930,Boggs,script,,,(WHISPERING) Katniss? Katniss?
+107,931,Boggs,context,,,Come with me.
+107,932,President Coin,unsure,"Plutarch, Katniss",,We took their best shot. Didn’t we?
+108,933,Katniss,context,,,Yeah.
+108,934,President Coin,context,,,Your mother and sister okay?
+108,935,Katniss,context,,,"Yeah, they’re fine."
+108,936,President Coin,context,,,I need you to do something for us.
+108,937,President Coin,context,,,I need you to tell Panem that we survived an attack by the Capitol with no casualties.
+108,938,President Coin,context,,,And we remain fully operational.
+108,939,Katniss,context,,,Okay.
+108,940,President Coin,context,,,You should know something.
+108,941,President Coin,context,,,We had eight extra minutes of civilian evacuation because of Peeta’s warning.
+109,942,President Coin,context,,,I won’t forget that.
+109,943,Katniss,context,,,Thank you.
+109,944,,,,,(DOOR OPENING)
+109,945,,,,,(WATER TRICKLING)
+109,946,Effie,script,,,"So Katniss, it’s “13 is alive and well and so am I.”"
+109,947,Effie,context,,,Katniss?
+109,948,Effie,context,,,Katniss. (SIGHING)
+109,949,Effie,context,,,"Never one to waste it in rehearsal, I know."
+109,950,Gale,script,,,Why would they drop these?
+110,951,Katniss,context,,,For me.
+110,952,Cressida,script,,,"Ready to go, Katniss?"
+110,953,Cressida,context,,,"We’re gonna do this, just like District 8."
+110,954,Cressida,context,,,Tell me about the roses.
+110,955,Cressida,context,,,Tell Snow 13 is alive and well.
+110,956,Katniss,context,,,He’s gonna kill Peeta.
+110,957,Cressida,script,,,Let’s try again. Can you speak up?
+110,958,Cressida,context,,,We don’t have a mic on you.
+110,959,Cressida,context,,,“13 is alive and well and so am I.”
+111,960,Katniss,context,,,He’s gonna kill Peeta.
+111,961,Katniss,context,,,I can’t.
+111,962,Cressida,script,,,Katniss?
+111,963,Cressida,unsure,"Gale, Effie",,"You can do it, Katniss."
+111,964,Katniss,context,,,I can’t do this.
+111,965,Cressida,script,,,“13 is alive and well and so am I.”
+111,966,Katniss,context,,,He’s just gonna keep…
+111,967,Katniss,context,,,He’s never gonna stop.
+111,968,Gale,unsure,"Boggs, Haymitch",,"Cressida, we should cut the cameras."
+112,969,Katniss,context,,,…as long as I’m The Mockingjay.
+112,970,Gale,unsure,"Effie, Cressida",,"It’s okay, Katniss."
+112,971,Katniss,context,,,No. He warned me. He warned me about this.
+112,972,Katniss,context,,,He’s doing this because I’m The Mockingjay.
+112,973,Katniss,context,,,He’s punishing Peeta to punish me.
+112,974,Katniss,context,,,No.
+112,975,Katniss,context,,,"No, I can’t do this."
+112,976,Gale,unsure,"Haymitch, Effie",,Katniss.
+112,977,Katniss,context,,,Don’t make me do this!
+113,978,Gale,unsure,"Haymitch, Boggs",,Let her go.
+113,979,Katniss,context,,,(PANTING) I gotta get out of here.
+113,980,,,,,(DOOR OPENING)
+113,981,,,,,(FOOTSTEPS APPROACHING)
+113,982,,,,,(EXHALING)
+113,983,,,,,(SIGHING)
+113,984,Haymitch,context,,,"So this is the end, huh?"
+113,985,Haymitch,context,,,I s’pose you’re just gonna hide down here forever?
+113,986,Katniss,context,,,I can’t be The Mockingjay.
+114,987,Haymitch,context,,,Not The Mockingjay. Just Katniss.
+114,988,Haymitch,context,,,"You know, you’re the only real friend I have down here."
+114,989,,,,,(STAMMERING)
+114,990,Haymitch,context,,,I don’t suppose they gave you any kind of medication?
+114,991,Katniss,context,,,You’re unbelievable.
+114,992,Haymitch,context,,,"Okay, but I meant what I said. (SIGHING)"
+114,993,Haymitch,context,,,"Look, the reason I’m here is to let you know they’re rescuing Peeta."
+114,994,Katniss,context,,,What?
+114,995,Haymitch,context,,,"The dam went down in District 5, took out most of the power to the Capitol."
+115,996,Haymitch,context,,,Knocked out their signal defense.
+115,997,Haymitch,context,,,"Beetee’s inside their system now, wreaking all kinds of havoc."
+115,998,Haymitch,context,,,A window is open to us.
+115,999,Haymitch,context,,,How much longer? I don’t know.
+115,1000,Haymitch,context,,,I guess until the Capitol can get the power back on.
+115,1001,Katniss,context,,,And President Coin?
+115,1002,Haymitch,context,,,"You know, I can never fully support that woman in light of the prohibition they have going on around this place, but Plutarch got word that Peeta and the others are in the Tribute Center."
+115,1003,Haymitch,context,,,"And with the power out, Coin sees this as an opportunity."
+116,1004,Haymitch,context,,,She knows that Peeta is the Capitol’s weapon. The same way you’re ours.
+116,1005,Haymitch,context,,,"And as opposed to having you two pointing at each other, she’s going to get him."
+116,1006,Katniss,context,,,I have to go help.
+116,1007,Haymitch,context,,,"(CHUCKLING) Hey, hey, whoa, kiddo. Wait."
+116,1008,Haymitch,context,,,"Come on. What, are you just gonna jump outta the vent and go storm the Capitol?"
+116,1009,Haymitch,context,,,"Besides, it’s already underway."
+116,1010,Haymitch,context,,,Six soldiers went in. Volunteer only.
+116,1011,Haymitch,context,,,And guess who was the first brave soul to sign up.
+117,1012,Katniss,context,,,Gale.
+117,1013,Cressida,context,,,"Okay, Finnick?"
+117,1014,Finnick,context,,,Yeah. Yeah.
+117,1015,Cressida,context,,,Go in the center there. Those rocks.
+117,1016,Cressida,context,,,"Castor, to left."
+117,1017,Cressida,context,,,"Pollux, you’re with me."
+117,1018,Cressida,context,,,So we’ll go straight to camera.
+117,1019,Cressida,context,,,Okay? Finnick?
+117,1020,Finnick,context,,,Yeah.
+118,1021,Cressida,script,,,Okay.
+118,1022,,,,,(CLEARING THROAT)
+118,1023,Cressida,context,,,Take your time.
+118,1024,Cressida,context,,,Just remember to keep talking and don’t stop.
+118,1025,Finnick,context,,,This is Finnick Odair.
+118,1026,Finnick,context,,,(ON MONITOR) Winner of the 65th Hunger Games.
+118,1027,Finnick,context,,,"And I’m coming to you from District 13, alive and well."
+118,1028,Finnick,context,,,We’ve survived an assault from the Capitol.
+118,1029,Finnick,context,,,But I’m not here to give you recent news.
+119,1030,Katniss,context,,,Why is Finnick doing a propo?
+119,1031,Haymitch,unsure,Plutarch,,It’s a lot more than that.
+119,1032,Haymitch,unsure,Plutarch,,Beetee’s commandeered the system.
+119,1033,Beetee,context,,,Now that they’re down to generator power there’s a more limited range of frequencies available to them.
+119,1034,Beetee,context,,,And I’m filling them all up with Finnick.
+119,1035,Beetee,context,,,"Not many will see it, but whoever does will think it’s another propo."
+119,1036,Beetee,script,,,What they don’t know is this broadcast is jamming their entire system with noise.
+119,1037,Beetee,context,,,"Early defense warning, internal communications, everything."
+120,1038,Beetee,context,,,"As long as the broadcast goes through, our team should be able to get in and out undetected."
+120,1039,Finnick,script,,,"The truth. Not the myths about a life of luxury. Not the lie about glory for your homeland. You can survive the arena. The moment you leave, you’re a slave."
+120,1040,Command Officer,unnamed,,,"(ON RADIO) Mockingjay One, Mockingjay One, you are one minute out from perimeter defense."
+120,1041,Female Pilot,unsure,"Male Pilot, Boggs",,Going dark.
+120,1042,Command Officer,unnamed,,,Stay low in case they’re online.
+120,1043,Finnick,script,,,President Snow used to sell me.
+120,1044,Finnick,context,,,"Or my body, at least. I wasn’t the only one."
+121,1045,Finnick,context,,,"If a Victor is considered desirable, the President gives them as a reward or allows people to buy them."
+121,1046,Finnick,context,,,"If you refuse, he kills someone you love."
+121,1047,Command Officer,unnamed,,,"Mockingjay One, you are 20 seconds from perimeter defense."
+121,1048,Command Officer,unnamed,,,Ten seconds.
+121,1049,Command Officer,unnamed,,,Nine… Eight… Seven… Six… Five…
+121,1050,Command Officer,unnamed,,,Four… Three… Two…
+121,1051,Command Officer,unnamed,,,One.
+121,1052,Female Pilot,script,,,No response from perimeter defense.
+121,1053,Female Pilot,context,,,We’re inside Capitol airspace.
+122,1054,Finnick,script,,,"To make themselves feel better, my patrons would make presents of money or jewelry."
+122,1055,Finnick,context,,,But I found a much more valuable form of payment.
+122,1056,Finnick,context,,,Secrets.
+122,1057,Boggs,unsure,Gale,,Gear up.
+122,1058,Female Pilot,script,,,Switching to Night View.
+122,1059,Female Pilot,unsure,"Male Pilot, Boggs",,There.
+122,1060,Male Pilot,script,,,"Command, we have visual on the Tribute Center."
+122,1061,Male Pilot,context,,,Initiating final approach.
+122,1062,Boggs,unsure,Gale,,Masks on.
+123,1063,,,,,(EXHALING)
+123,1064,Finnick,script,,,"See, I know all the depravity, the deceit and the cruelty of the Capitol’s pampered elite."
+123,1065,Finnick,context,,,"But the biggest secrets are about our good President, Coriolanus Snow."
+123,1066,Boggs,script,,,Open the door.
+123,1067,Boggs,context,,,"Command, this is Team Leader."
+123,1068,Boggs,context,,,Prepare to deploy gas. We will confirm once inside.
+123,1069,Finnick,script,,,Such a young man when he rose to power.
+123,1070,Finnick,context,,,Such a clever one to keep it.
+123,1071,Finnick,context,,,"How, you may ask, did he do it?"
+124,1072,Finnick,context,,,One word.
+124,1073,Finnick,context,,,Poison.
+124,1074,,,,,(BREATHING HEAVILY)
+124,1075,Boggs,script,,,Get ready to drop.
+124,1076,Finnick,script,,,He stopped every mutiny before it even started.
+124,1077,,,,,(BREATHING HEAVILY)
+124,1078,Gale,script,,,Clear.
+124,1079,Boggs,script,,,"Clear. Command, we’re inside."
+124,1080,Boggs,context,,,Heading toward target number one.
+125,1081,Boggs,context,,,Cell P45 lower level 2C.
+125,1082,Boggs,context,,,Gas.
+125,1083,Finnick,script,,,There are so many mysterious deaths to adversaries.
+125,1084,Finnick,context,,,Even to allies who were threats.
+125,1085,Finnick,script,,,"Snow would drink from the same cup, to deflect suspicion."
+125,1086,Finnick,context,,,"But antidotes don’t always work, which is why he wears roses that reek of perfume."
+125,1087,Finnick,context,,,Help cover the scent of blood from sores in his mouth that will never heal.
+125,1088,Boggs,script,,,Gale.
+125,1089,Finnick,script,,,But he can’t hide the scent of who he really is.
+126,1090,Finnick,context,,,He kills without mercy.
+126,1091,Finnick,context,,,He rules with deception and fear.
+126,1092,Finnick,context,,,His weapon of choice is the only thing suited to such a man.
+126,1093,Finnick,context,,,Poison.
+126,1094,Finnick,context,,,The perfect weapon for a snake.
+126,1095,Gale,script,,,What is this place?
+126,1096,,,,,(SCREECHING)
+126,1097,,,,,(GROANING)
+126,1098,,,,,(STATIC)
+127,1099,Haymitch,unsure,"Katniss, Coin",,Beetee?
+127,1100,Beetee,context,,,I’m losing them.
+127,1101,Beetee,context,,,Powering back up.
+127,1102,,,,,(BEETEE GROANING)
+127,1103,Command Officer,unnamed,,,"Ma’am, the Capitol air defense system is rebooting. It’s coming back online."
+127,1104,Beetee,context,,,Must be diverting power from another source.
+127,1105,Beetee,context,,,And filtering transmissions.
+127,1106,Beetee,context,,,Another 60 seconds and we’ll be cut off.
+127,1107,Command Officer,unnamed,,,"Madam President, should we call back the hovercraft?"
+128,1108,Katniss,context,,,Broadcast me.
+128,1109,Katniss,context,,,"If Snow’s watching this, maybe he’ll let the signal in, if he sees me."
+128,1110,Katniss,context,,,Put me on the air so he can see me.
+128,1111,Plutarch,unsure,"Haymitch, Coin",,Yes. Yes.
+128,1112,Plutarch,unsure,"Haymitch, Coin",,Put her on.
+128,1113,Haymitch,unsure,"Coin, Plutarch",,Can we do this? Can we still get in?
+128,1114,Beetee,script,,,Yes. For the moment.
+128,1115,Beetee,context,,,The line’s open. He will only see you.
+128,1116,Haymitch,script,,,"Okay, Katniss, go."
+129,1117,Katniss,context,,,President Snow?
+129,1118,Katniss,context,,,President Snow. It’s Katniss.
+129,1119,Haymitch,unsure,"Coin, Plutarch",,There’s no guarantee he’s even watching.
+129,1120,Katniss,context,,,"I know, but he might be."
+129,1121,Katniss,script,,,"President Snow, I need to speak with you. Are you there? President Snow, it’s Katniss. Can you hear me? I need to speak with you. President Snow, it’s Katniss. President Snow, are you there? Can you hear me? President Snow…"
+129,1122,President Snow,script,,,Miss Everdeen. What an honor.
+129,1123,President Snow,context,,,I don’t imagine you’re calling to thank me for the roses.
+129,1124,Katniss,script,,,I never asked for this. I never asked to be in the Games.
+130,1125,Beetee,context,,,(SOFTLY) Boggs? Come in. Boggs?
+130,1126,Katniss,script,,,I never asked to be The Mockingjay.
+130,1127,Katniss,context,,,Just wanted to save my sister.
+130,1128,Katniss,context,,,And keep Peeta alive.
+130,1129,Beetee,context,,,(SOFTLY) Come in. Boggs?
+130,1130,Katniss,script,,,"Please, just let him go."
+130,1131,Katniss,context,,,And I will stop being The Mockingjay.
+130,1132,Katniss,context,,,I will disappear. You will never have to see me ever again.
+130,1133,President Snow,script,,,Miss Everdeen.
+131,1134,Beetee,context,,,"Boggs, come in."
+131,1135,President Snow,script,,,You couldn’t run from this…
+131,1136,Boggs,script,,,Copy.
+131,1137,President Snow,context,,,…any more than you could have run from the Games.
+131,1138,Boggs,script,,,"Command, I need a situation report."
+131,1139,Beetee,script,,,"Boggs, we’re running out of time. Hurry."
+131,1140,Boggs,script,,,Let’s move.
+131,1141,Katniss,script,,,Please.
+131,1142,Katniss,context,,,You’ve won.
+132,1143,Katniss,context,,,You’ve already beaten me.
+132,1144,Katniss,context,,,Release Peeta. And take me instead.
+132,1145,President Snow,script,,,We’re long past the opportunity for noble sacrifice.
+132,1146,Katniss,context,,,Then tell me what to do.
+132,1147,President Snow,context,,,"I’ve always kept my promises, haven’t I?"
+132,1148,President Snow,script,,,You said you didn’t want a war.
+132,1149,President Snow,context,,,And that’s just what’s happened.
+132,1150,President Snow,context,,,I told you what a fragile thing peace was.
+132,1151,President Snow,context,,,"And still, like a child, you took pleasure in breaking it."
+133,1152,President Snow,context,,,I know what you are.
+133,1153,President Snow,context,,,I know you can’t see past your narrowest concerns.
+133,1154,President Snow,context,,,"But please, Miss Everdeen."
+133,1155,President Snow,context,,,I doubt you know what honesty is anymore.
+133,1156,Boggs,script,,,"Command, we’re at the first target."
+133,1157,Boggs,context,,,Preparing to extract Peeta.
+133,1158,Boggs,context,,,Will confirm when he’s in hand.
+133,1159,,,,,(BREATHING HEAVILY)
+133,1160,Boggs,context,,,"Mockingjay One, prepare hovercraft for evac."
+134,1161,Katniss,context,,,You asked me to convince you that I was in love with Peeta.
+134,1162,Katniss,context,,,Haven’t I at least done that?
+134,1163,President Snow,script,,,"Miss Everdeen, it’s the things we love most that destroy us. I want you to remember that I said that."
+134,1164,President Snow,context,,,Don’t you think I know your friends are in the Tribute Center?
+134,1165,President Snow,context,,,Cut them off.
+134,1166,Katniss,unsure,"Haymitch, Coin",,What happened?
+134,1167,Beetee,script,,,"Boggs, come in."
+134,1168,Katniss,unsure,"Haymitch, Coin",,What happened?
+134,1169,Beetee,context,,,"Boggs, come in. Do you read me?"
+135,1170,Katniss,context,,,He knows that they’re in there.
+135,1171,Katniss,context,,,It’s a trap.
+135,1172,Haymitch,context,,,"Katniss, hold it."
+135,1173,Katniss,context,,,We have to get a hold of them.
+135,1174,Katniss,context,,,We have to tell them to get out. He knows.
+135,1175,Beetee,unsure,Haymitch,,There’s no signal. We can’t contact them.
+135,1176,Katniss,context,,,"No. Haymitch, he knew the whole time. He was taunting me."
+135,1177,Katniss,context,,,"(SOBBING) No, Haymitch. They’re in there."
+135,1178,Haymitch,context,,,"No, we don’t know that."
+136,1179,Katniss,context,,,Did I lose them both tonight?
+136,1180,Katniss,context,,,Did I lose them both tonight?
+136,1181,Haymitch,context,,,Shh.
+136,1182,Katniss,context,,,Did I lose them? I lost them both.
+136,1183,,,,,(SHUSHING)
+136,1184,Katniss,context,,,No! No!
+136,1185,President Coin,script,,,"There’s no news. I’m sorry. It’s the worst torture in the world. Waiting, when you know there’s nothing you can do. (SNIFFLING) Especially for people like us. But whatever strength, courage, madness, keeps us going, you find it, at times like these. You have it, soldier. It’s what’s kept you alive all this time. And it won’t fail you now."
+136,1186,,,,,(SHUDDERING)
+137,1187,,,,,(DOOR OPENING)
+137,1188,Haymitch,context,,,They’re back.
+137,1189,,,,,(CLATTERING)
+137,1190,Johanna,script,,,I don’t want that.
+137,1191,,,,,(MONITOR BEEPING)
+137,1192,Katniss,context,,,Johanna.
+137,1193,Annie,script,,,Finnick!
+137,1194,Annie,context,,,Finnick!
+137,1195,Finnick,context,,,Annie? Annie!
+138,1196,,,,,(ANNIE SOBBING)
+138,1197,Finnick,context,,,You’re safe. You’re safe.
+138,1198,Katniss,context,,,Gale!
+138,1199,Katniss,context,,,Are you okay?
+138,1200,Katniss,context,,,What? What is it?
+138,1201,Gale,context,,,I don’t get it.
+138,1202,Gale,context,,,Every gun was back online and on us and we flew right past them.
+138,1203,Gale,context,,,They let us go.
+138,1204,Boggs,context,,,He’s in there.
+139,1205,Boggs,context,,,"Gas we used on the guards knocked him out, too, but it’s wearing off now."
+139,1206,Boggs,context,,,You should be there when he wakes up.
+139,1207,Katniss,context,,,Thank you.
+139,1208,Katniss,context,,,Thank you.
+139,1209,Katniss,context,,,Peeta.
+139,1210,,,,,(EXHALING)
+139,1211,,,,,(GRUNTING)
+139,1212,Haymitch,script,,,Peeta!
+139,1213,Haymitch,unsure,Boggs,,Peeta! Get off! Get off of her!
+140,1214,Haymitch,unsure,Boggs,,Let go! (GRUNTING)
+140,1215,,,,,(MONITOR BEEPING)
+140,1216,,,,,(GASPING)
+140,1217,Mrs. Everdeen,unsure,"Prim, a doctor",,"No, Katniss. No, you’re swollen. Don’t touch."
+140,1218,Mrs. Everdeen,unsure,"Prim, a doctor",,"No, no, no. Calm down."
+140,1219,Mrs. Everdeen,unsure,"Prim, a doctor",,Calm down. You’re okay.
+140,1220,,,,,(MONITOR BEEPING RAPIDLY)
+140,1221,,,,,(FOOTSTEPS APPROACHING)
+140,1222,Mrs. Everdeen,unsure,"Prim, a doctor",,Tell her she’s awake.
+141,1223,Haymitch,unsure,"Boggs, Plutarch",,Don’t try to talk.
+141,1224,,,,,(STAMMERING)
+141,1225,Boggs,unsure,Haymitch,,Peeta’s okay. I promise.
+141,1226,Boggs,unsure,Haymitch,,I just had to get him off you.
+141,1227,,,,,(BREATHING HEAVILY)
+141,1228,Plutarch,context,,,It’s called hijacking.
+141,1229,Plutarch,context,,,We don’t know how long the Capitol’s been doing this to Peeta.
+141,1230,Beetee,context,,,It’s fear conditioning.
+141,1231,Beetee,context,,,Enhanced with tracker jacker venom.
+142,1232,Beetee,context,,,You were stung your first Games. Remember?
+142,1233,Beetee,context,,,The venom puts the subject in a dissociative state.
+142,1234,Beetee,context,,,And they torture him.
+142,1235,Beetee,context,,,"With shocks and beatings, and strip down his identity."
+142,1236,Beetee,context,,,And then all of that suffering and fear is redirected.
+142,1237,Beetee,context,,,Associated with other memories or a person.
+142,1238,Prim,context,,,They can change his memories of Katniss?
+142,1239,Beetee,context,,,To make her seem life-threatening.
+142,1240,Haymitch,script,,,"They turned him into a weapon, Katniss."
+143,1241,Haymitch,context,,,To kill you.
+143,1242,Prim,context,,,But you can reverse it?
+143,1243,Beetee,script,,,The fear is the most difficult thing to overcome. We’re hardwired to remember fear best.
+143,1244,Plutarch,unsure,Beetee,,It’s new terrain.
+143,1245,Plutarch,unsure,Beetee,,But we’ve put together a team.
+143,1246,Plutarch,unsure,Beetee,,I’m optimistic.
+143,1247,,,,,(CROWD CHEERING)
+143,1248,President Coin,context,,,Good evening.
+143,1249,President Coin,context,,,"Yesterday, I authorized a covert rescue mission inside the Capitol."
+144,1250,President Coin,context,,,I am pleased to announce that the Victors have been liberated!
+144,1251,President Coin,context,,,Let this day mark an historic change.
+144,1252,President Coin,context,,,"With The Mockingjay and the Victors beside us, we have sent a clear message to the Capitol."
+144,1253,President Coin,context,,,That we will never again endure injustice.
+144,1254,,,,,(CHEERING)
+144,1255,President Coin,context,,,"Today, a day on which we reunited family, friends, and loved ones."
+144,1256,President Coin,script,,,"Let all of Panem come together. Not to battle for the amusement of the Capitol. But to join hands in this fight. (CHEERING) Let today be the day we promise never to give up, never to give in until we have made a new Panem, where leaders are elected, not imposed upon us. And where the districts are free to share the fruits of their labors and not fight one another for scraps! (CROWD CHEERING) This new Panem is on the horizon. But we must take it for ourselves."
+145,1257,President Coin,context,,,The road there leads through the sharp mountains and deep ravines of District 2.
+145,1258,President Coin,context,,,There in the heart of Panem’s steepest mountain range lies the Capitol’s principal military facility.
+145,1259,President Coin,context,,,"We can conquer this stronghold because we are one people, one army, one voice."
+145,1260,President Coin,context,,,Because today is our new beginning.
+145,1261,President Coin,context,,,Today we have freed the Victors.
+145,1262,President Coin,context,,,"Tomorrow, Panem!"
+145,1263,All,script,,,(CHANTING) Hoorah! Hoorah! Hoorah!
+145,1264,,,,,(INAUDIBLE)
+146,1265,,,,,(APPLAUSE)

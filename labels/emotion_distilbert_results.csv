@@ -1,0 +1,96 @@
+﻿#,SENTENCE TO LABEL,Emotion,model,model_with_context
+1,The little thing is trembling.,neutral,fear,fear
+2,Peeta looks at Finnick as he walks away.,neutral,neutral,neutral
+3,It’s vaguely familiar.,neutral,neutral,neutral
+4,It’s gonna set him off.,fear,neutral,neutral
+5,His friends call for my blood.,sadness,neutral,sadness
+6,He must know that the unthinkable has happened and to survive will require previously unthinkable acts.,sadness,neutral,neutral
+7,And what did you think?,neutral,surprise,surprise
+8,"So, we’ll go.",neutral,neutral,surprise
+9,She looks off at the sky...,neutral,neutral,neutral
+10,At bedtime they turn the lamps to near darkness and activate safety lights in each space.,neutral,neutral,neutral
+11,No one replies.,surprise,neutral,neutral
+12,He’s drunk every year.,neutral,neutral,neutral
+13,Not even Gale?,fear,neutral,surprise
+14,"This — this — game you two play, where you tell each other secrets but keep them from me like I’m too inconsequential or stupid or weak to handle them.",anger,anger,anger
+15,Does she mean it?,neutral,surprise,surprise
+16,Show them what it costs to be friends with Katniss Everdeen.,anger,neutral,neutral
+17,"CLOSE ON Katniss, jaw clenched, fingers crossed at her side.",fear,neutral,neutral
+18,She was never going to make it.,sadness,neutral,sadness
+19,"The reporter identifies Gale, Finnick, Boggs, Peeta, Cressida, and me by name.",neutral,neutral,neutral
+20,I sputter indignantly.,surprise,sadness,surprise
+21,"Instead she grabs her WATER-JUG, fills it.",neutral,neutral,neutral
+22,Drop your weapon!,anger,neutral,neutral
+24,Top left hand side.,neutral,neutral,surprise
+25,"And Effie digs her hand into the GIRLS' GLASS BALL, and...",fear,neutral,joy
+26,And our welcome guests from 12.,neutral,neutral,neutral
+27,They have actually cheered me up.,joy,joy,surprise
+28,"Then, to my surprise, Pollux whistles a few notes of his own.",surprise,surprise,surprise
+29,"Unsettled, she turns, sees Peeta now walking up.",surprise,fear,sadness
+30,He must have known that.,neutral,neutral,neutral
+31,Perhaps so anyone forced to come here on Capitol business would have somewhere decent to stay.,neutral,neutral,surprise
+32,"Snow turns, stares at the frozen IMAGE of the young Woman holding the Mockingjay sing,",disgust,neutral,neutral
+33,"Clearly, some alliances don’t last forever.",neutral,neutral,neutral
+34,Fancy cakes with flowers and pretty things painted in frosting.,neutral,joy,neutral
+35,"Her eyes bounce open, instant vigilance.",neutral,neutral,neutral
+36,"This isn’t old Cray, though.",neutral,neutral,neutral
+37,"There are four parts: an obstacle course that assesses your physical condition, a written tactics exam, a test of weapons proficiency, and a simulated combat situation in the Block.",neutral,neutral,neutral
+38,"...revealing a knife in his back - thrown from 20 yards away - by Clove, who has two more knives in hand.",disgust,neutral,neutral
+39,That means every year they're going to drag you out and broadcast the details of your romance.,neutral,neutral,neutral
+40,Unless you count baking bread.,neutral,neutral,neutral
+41,"The drug causes sedation, not sleep, so I am trapped in fuzzy, dully aching misery for what seems like always.",sadness,sadness,sadness
+42,I’m sorry so much burden fell on you.,sadness,sadness,sadness
+43,"God, it's hot!",surprise,joy,joy
+44,"We have a picnic of sorts, squatting on the ground, eating our jungle food, waiting for the bolt that signals noon.",neutral,neutral,neutral
+45,He turns to me.,neutral,neutral,neutral
+46,"... by a rock the size of a volleyball, hurled from the darkness.",surprise,neutral,neutral
+47,Which makes it even more unbearable.,disgust,disgust,sadness
+48,Is it possible he can't see me?,surprise,surprise,surprise
+49,That still doesn’t mean I’m going in there.,fear,anger,neutral
+50,Gloss is also coming.,neutral,neutral,neutral
+51,I wish we had waited until the whole thing was done officially.,sadness,joy,joy
+52,"Fortunately, the people of 12 have never been wasteful.",joy,joy,joy
+53,"I crawl into the cave, secure my glasses, and curl up next to Peeta.",joy,neutral,neutral
+54,A STAGE with 24 CHAIRS on it...,neutral,neutral,joy
+55,Do you understand me?,anger,surprise,surprise
+56,"He takes a vial from his vest, shakes a few deep violet pills into his hand, and holds them out to us.",neutral,neutral,joy
+57,"I can see him, waiting for me to make the first move.",neutral,neutral,neutral
+58,"Katniss and Gale hide behind a rock-shelf, watching, as the VOICE of an UNSEEN OFFICIAL booms from inside the craft:",fear,neutral,neutral
+59,"After the birds gathered words, they’d fly back to centers to be recorded.",neutral,neutral,neutral
+60,Effie misinterprets her apprehension...,fear,fear,fear
+62,"Gale just smiles a thin smile; Katniss has survived, that's all that matters.",joy,joy,joy
+63,"She became so famous for this act that, after she was a victor, she had her teeth cosmetically altered so each one ends in a sharp point like a fang and is inlaid with gold.",neutral,joy,neutral
+64,"Made radioactive, and then buried in the dirt as if it never existed.",neutral,neutral,neutral
+65,"I care, all right?",sadness,surprise,joy
+66,"From the kitchen, we can hear the windows groan, shatter.",neutral,neutral,neutral
+67,Here are your speeches.,neutral,neutral,neutral
+68,I don't have a month.,neutral,anger,anger
+70,"I’m sorry, Pollux.",sadness,sadness,sadness
+71,I never had a whole leg before.,joy,neutral,joy
+72,"But you don’t go to the Capitol unless they invite you,",sadness,neutral,joy
+73,"I aim one of my last two arrows at Cato’s head, knowing it’ll have no effect on his trunk or limbs, which I can now see are clothed in a skintight, flesh-colored mesh.",neutral,neutral,neutral
+74,They do not share our values.,disgust,anger,neutral
+75,"Stealing Gale away from you so much,",sadness,neutral,sadness
+77,"Moving quietly, until she sees a RED smudge on a boulder:",neutral,neutral,neutral
+78,We are all of us united...,joy,neutral,neutral
+79,Instead... a shower.,neutral,neutral,neutral
+80,Just how grimy can we make her without disgusting people?,disgust,disgust,disgust
+81,"I go into the study, a room I’ve pretty much avoided since my meeting with President Snow, and dial Peeta’s number.",neutral,neutral,neutral
+82,The spinning island begins to slow.,joy,neutral,neutral
+83,…any more than you could have run from the Games.,anger,neutral,neutral
+84,I know this because as soon as the anthem finishes she snuggles up against me and falls asleep.,joy,joy,joy
+85,Come back safe.,neutral,neutral,joy
+86,Grandpa -- everyone at school wears it like this now!,disgust,neutral,joy
+88,"She rolls on to her stomach and starts to crawl, urgently, trying to find the source wetting this ground.",neutral,neutral,neutral
+89,Sure there is.,neutral,joy,neutral
+90,The baker sits awkwardly on the edge of one of the plush chairs.,neutral,sadness,surprise
+91,"The thought repulsed me at the time, since we consider mice vermin, unless cooked.",disgust,anger,neutral
+92,Why do you think he said that?,neutral,surprise,fear
+93,We have exactly one hour.,neutral,neutral,neutral
+94,Where is my little ally?,surprise,surprise,surprise
+95,"Just soak in the water and behave,",neutral,neutral,neutral
+96,"Packed - by the 8,000 RESIDENTS of District 12.",neutral,neutral,neutral
+97,It takes me a moment to register that the,neutral,surprise,joy
+98,Thirteen has been studying their aerodynamics here for years.,neutral,neutral,surprise
+99,It’s just a nightmare.,fear,fear,sadness
+100,Plutarch gazes down from on high.,neutral,neutral,neutral

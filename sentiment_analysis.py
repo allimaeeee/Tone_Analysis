@@ -401,7 +401,7 @@ if __name__ == "__main__":
  """
 
 # 0. FIX THE LABEL SET  (why: a model can only predict classes it was trained on)
-EMOTIONS = [joy, sadness, anger, fear, disgust, surprise, neutral]
+EMOTIONS = ["joy", "sadness", "anger", "fear", "disgust", "surprise", "neutral"]
     # same 7 as the DistilRoBERTa model, so the two can be compared directly
 
 """

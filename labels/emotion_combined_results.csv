@@ -1,0 +1,96 @@
+﻿#,From,Type,Speaker,SENTENCE TO LABEL,Emotion,small,large,large_sentence_only,distilbert,small_and_distilbert,majority,unanimous
+1,The Hunger Games (movie),stage direction,,The little thing is trembling.,neutral,fear,fear,fear,fear,fear,fear,fear
+2,Catching Fire (movie),stage direction,,Peeta looks at Finnick as he walks away.,neutral,fear,neutral,neutral,neutral,uncertain,neutral,uncertain
+3,Catching Fire (book),narration,,It’s vaguely familiar.,neutral,neutral,neutral,neutral,neutral,neutral,neutral,neutral
+4,Mockingjay (movie),dialogue,Katniss,It’s gonna set him off.,fear,anger,fear,anger,neutral,uncertain,uncertain,uncertain
+5,The Hunger Games (book),narration,,His friends call for my blood.,sadness,sadness,anger,anger,neutral,uncertain,uncertain,uncertain
+6,Mockingjay (book),narration,,He must know that the unthinkable has happened and to survive will require previously unthinkable acts.,sadness,fear,fear,surprise,neutral,uncertain,fear,uncertain
+7,Mockingjay (movie),dialogue,Katniss,And what did you think?,neutral,neutral,neutral,neutral,surprise,uncertain,neutral,uncertain
+8,Catching Fire (book),dialogue,,"So, we’ll go.",neutral,neutral,disgust,neutral,neutral,neutral,neutral,uncertain
+9,Catching Fire (movie),stage direction,,She looks off at the sky...,neutral,neutral,neutral,neutral,neutral,neutral,neutral,neutral
+10,Mockingjay (book),narration,,At bedtime they turn the lamps to near darkness and activate safety lights in each space.,neutral,neutral,neutral,neutral,neutral,neutral,neutral,neutral
+11,The Hunger Games (movie),stage direction,,No one replies.,surprise,neutral,surprise,anger,neutral,neutral,neutral,uncertain
+12,The Hunger Games (book),dialogue,,He’s drunk every year.,neutral,disgust,disgust,disgust,neutral,uncertain,disgust,uncertain
+13,Mockingjay (book),dialogue,,Not even Gale?,fear,fear,fear,surprise,neutral,uncertain,fear,uncertain
+14,Catching Fire (book),dialogue,,"This — this — game you two play, where you tell each other secrets but keep them from me like I’m too inconsequential or stupid or weak to handle them.",anger,anger,anger,anger,anger,anger,anger,anger
+15,The Hunger Games (book),narration,,Does she mean it?,neutral,neutral,neutral,surprise,surprise,uncertain,neutral,uncertain
+16,Mockingjay (movie),dialogue,President Snow,Show them what it costs to be friends with Katniss Everdeen.,anger,anger,anger,neutral,neutral,uncertain,anger,uncertain
+17,The Hunger Games (movie),stage direction,,"CLOSE ON Katniss, jaw clenched, fingers crossed at her side.",fear,neutral,neutral,neutral,neutral,neutral,neutral,neutral
+18,Catching Fire (movie),dialogue,Finnick,She was never going to make it.,sadness,sadness,sadness,sadness,neutral,uncertain,sadness,uncertain
+19,Mockingjay (book),narration,,"The reporter identifies Gale, Finnick, Boggs, Peeta, Cressida, and me by name.",neutral,neutral,neutral,neutral,neutral,neutral,neutral,neutral
+20,Catching Fire (book),narration,,I sputter indignantly.,surprise,anger,anger,disgust,sadness,uncertain,anger,uncertain
+21,The Hunger Games (movie),stage direction,,"Instead she grabs her WATER-JUG, fills it.",neutral,neutral,neutral,neutral,neutral,neutral,neutral,neutral
+22,Mockingjay (movie),dialogue,Boggs,Drop your weapon!,anger,anger,anger,anger,neutral,uncertain,anger,uncertain
+24,Catching Fire (movie),dialogue,Beetee,Top left hand side.,neutral,surprise,neutral,neutral,neutral,uncertain,neutral,uncertain
+25,The Hunger Games (movie),stage direction,,"And Effie digs her hand into the GIRLS' GLASS BALL, and...",fear,sadness,neutral,neutral,neutral,uncertain,neutral,uncertain
+26,Mockingjay (movie),dialogue,President Coin,And our welcome guests from 12.,neutral,sadness,sadness,joy,neutral,uncertain,sadness,uncertain
+27,The Hunger Games (book),narration,,They have actually cheered me up.,joy,joy,joy,joy,joy,joy,joy,joy
+28,Mockingjay (book),narration,,"Then, to my surprise, Pollux whistles a few notes of his own.",surprise,surprise,surprise,surprise,surprise,surprise,surprise,surprise
+29,Catching Fire (movie),stage direction,,"Unsettled, she turns, sees Peeta now walking up.",surprise,sadness,disgust,fear,fear,uncertain,uncertain,uncertain
+30,Catching Fire (book),narration,,He must have known that.,neutral,sadness,neutral,neutral,neutral,uncertain,neutral,uncertain
+31,Mockingjay (book),narration,,Perhaps so anyone forced to come here on Capitol business would have somewhere decent to stay.,neutral,neutral,neutral,neutral,neutral,neutral,neutral,neutral
+32,Catching Fire (movie),stage direction,,"Snow turns, stares at the frozen IMAGE of the young Woman holding the Mockingjay sing,",disgust,neutral,neutral,neutral,neutral,neutral,neutral,neutral
+33,Mockingjay (movie),dialogue,Caesar Flickerman,"Clearly, some alliances don’t last forever.",neutral,neutral,neutral,neutral,neutral,neutral,neutral,neutral
+34,The Hunger Games (book),narration,,Fancy cakes with flowers and pretty things painted in frosting.,neutral,neutral,neutral,joy,joy,uncertain,neutral,uncertain
+35,The Hunger Games (movie),stage direction,,"Her eyes bounce open, instant vigilance.",neutral,fear,fear,neutral,neutral,uncertain,fear,uncertain
+36,Catching Fire (book),narration,,"This isn’t old Cray, though.",neutral,neutral,neutral,neutral,neutral,neutral,neutral,neutral
+37,Mockingjay (book),narration,,"There are four parts: an obstacle course that assesses your physical condition, a written tactics exam, a test of weapons proficiency, and a simulated combat situation in the Block.",neutral,neutral,joy,fear,neutral,neutral,neutral,uncertain
+38,The Hunger Games (movie),stage direction,,"...revealing a knife in his back - thrown from 20 yards away - by Clove, who has two more knives in hand.",disgust,disgust,disgust,fear,neutral,uncertain,disgust,uncertain
+39,Catching Fire (movie),dialogue,Haymitch,That means every year they're going to drag you out and broadcast the details of your romance.,neutral,neutral,neutral,neutral,neutral,neutral,neutral,neutral
+40,The Hunger Games (book),dialogue,,Unless you count baking bread.,neutral,disgust,neutral,neutral,neutral,uncertain,neutral,uncertain
+41,Catching Fire (book),narration,,"The drug causes sedation, not sleep, so I am trapped in fuzzy, dully aching misery for what seems like always.",sadness,sadness,fear,sadness,sadness,sadness,sadness,uncertain
+42,Mockingjay (movie),dialogue,Plutarch,I’m sorry so much burden fell on you.,sadness,sadness,sadness,sadness,sadness,sadness,sadness,sadness
+43,Catching Fire (movie),dialogue,Peeta,"God, it's hot!",surprise,disgust,surprise,surprise,joy,uncertain,uncertain,uncertain
+44,Catching Fire (book),narration,,"We have a picnic of sorts, squatting on the ground, eating our jungle food, waiting for the bolt that signals noon.",neutral,neutral,neutral,neutral,neutral,neutral,neutral,neutral
+45,The Hunger Games (book),narration,,He turns to me.,neutral,neutral,neutral,neutral,neutral,neutral,neutral,neutral
+46,The Hunger Games (movie),stage direction,,"... by a rock the size of a volleyball, hurled from the darkness.",surprise,surprise,surprise,fear,neutral,uncertain,surprise,uncertain
+47,Mockingjay (movie),dialogue,Johanna,Which makes it even more unbearable.,disgust,disgust,disgust,disgust,disgust,disgust,disgust,disgust
+48,Mockingjay (book),narration,,Is it possible he can't see me?,surprise,neutral,surprise,surprise,surprise,uncertain,surprise,uncertain
+49,Mockingjay (movie),dialogue,Katniss,That still doesn’t mean I’m going in there.,fear,neutral,neutral,neutral,anger,uncertain,neutral,uncertain
+50,Catching Fire (movie),stage direction,,Gloss is also coming.,neutral,neutral,neutral,neutral,neutral,neutral,neutral,neutral
+51,Catching Fire (book),dialogue,,I wish we had waited until the whole thing was done officially.,sadness,sadness,sadness,sadness,joy,uncertain,sadness,uncertain
+52,Mockingjay (book),narration,,"Fortunately, the people of 12 have never been wasteful.",joy,neutral,neutral,joy,joy,uncertain,neutral,uncertain
+53,The Hunger Games (book),narration,,"I crawl into the cave, secure my glasses, and curl up next to Peeta.",joy,neutral,neutral,neutral,neutral,neutral,neutral,neutral
+54,The Hunger Games (movie),stage direction,,A STAGE with 24 CHAIRS on it...,neutral,neutral,joy,neutral,neutral,neutral,neutral,uncertain
+55,Mockingjay (movie),dialogue,Peeta,Do you understand me?,anger,anger,anger,anger,surprise,uncertain,anger,uncertain
+56,Mockingjay (book),narration,,"He takes a vial from his vest, shakes a few deep violet pills into his hand, and holds them out to us.",neutral,neutral,neutral,fear,neutral,neutral,neutral,neutral
+57,Catching Fire (book),narration,,"I can see him, waiting for me to make the first move.",neutral,neutral,fear,fear,neutral,neutral,neutral,uncertain
+58,The Hunger Games (movie),stage direction,,"Katniss and Gale hide behind a rock-shelf, watching, as the VOICE of an UNSEEN OFFICIAL booms from inside the craft:",fear,fear,neutral,neutral,neutral,uncertain,neutral,uncertain
+59,The Hunger Games (book),narration,,"After the birds gathered words, they’d fly back to centers to be recorded.",neutral,neutral,neutral,neutral,neutral,neutral,neutral,neutral
+60,Catching Fire (movie),stage direction,,Effie misinterprets her apprehension...,fear,fear,fear,fear,fear,fear,fear,fear
+62,The Hunger Games (movie),stage direction,,"Gale just smiles a thin smile; Katniss has survived, that's all that matters.",joy,neutral,joy,neutral,joy,uncertain,joy,uncertain
+63,Catching Fire (book),narration,,"She became so famous for this act that, after she was a victor, she had her teeth cosmetically altered so each one ends in a sharp point like a fang and is inlaid with gold.",neutral,disgust,disgust,neutral,joy,uncertain,disgust,uncertain
+64,Catching Fire (movie),dialogue,President Snow,"Made radioactive, and then buried in the dirt as if it never existed.",neutral,neutral,surprise,disgust,neutral,neutral,neutral,uncertain
+65,The Hunger Games (book),dialogue,,"I care, all right?",sadness,neutral,neutral,anger,surprise,uncertain,neutral,uncertain
+66,Mockingjay (book),narration,,"From the kitchen, we can hear the windows groan, shatter.",neutral,fear,fear,sadness,neutral,uncertain,fear,uncertain
+67,Catching Fire (movie),dialogue,Effie,Here are your speeches.,neutral,sadness,neutral,neutral,neutral,uncertain,neutral,uncertain
+68,Mockingjay (book),dialogue,,I don't have a month.,neutral,fear,fear,sadness,anger,uncertain,fear,uncertain
+70,Mockingjay (movie),dialogue,Katniss,"I’m sorry, Pollux.",sadness,sadness,sadness,sadness,sadness,sadness,sadness,sadness
+71,The Hunger Games (movie),dialogue,Rue,I never had a whole leg before.,joy,disgust,neutral,surprise,neutral,uncertain,neutral,uncertain
+72,Catching Fire (book),dialogue,,"But you don’t go to the Capitol unless they invite you,",sadness,neutral,neutral,neutral,neutral,neutral,neutral,neutral
+73,The Hunger Games (book),narration,,"I aim one of my last two arrows at Cato’s head, knowing it’ll have no effect on his trunk or limbs, which I can now see are clothed in a skintight, flesh-colored mesh.",neutral,disgust,disgust,fear,neutral,uncertain,disgust,uncertain
+74,Mockingjay (movie),dialogue,President Snow,They do not share our values.,disgust,neutral,neutral,neutral,anger,uncertain,neutral,uncertain
+75,Mockingjay (book),dialogue,,"Stealing Gale away from you so much,",sadness,sadness,sadness,sadness,neutral,uncertain,sadness,uncertain
+77,The Hunger Games (movie),stage direction,,"Moving quietly, until she sees a RED smudge on a boulder:",neutral,neutral,neutral,neutral,neutral,neutral,neutral,neutral
+78,Catching Fire (movie),dialogue,Katniss,We are all of us united...,joy,neutral,neutral,neutral,neutral,neutral,neutral,neutral
+79,The Hunger Games (movie),stage direction,,Instead... a shower.,neutral,neutral,surprise,neutral,neutral,neutral,neutral,uncertain
+80,Mockingjay (book),dialogue,,Just how grimy can we make her without disgusting people?,disgust,disgust,disgust,disgust,disgust,disgust,disgust,disgust
+81,Catching Fire (book),narration,,"I go into the study, a room I’ve pretty much avoided since my meeting with President Snow, and dial Peeta’s number.",neutral,anger,neutral,neutral,neutral,uncertain,neutral,uncertain
+82,Catching Fire (movie),stage direction,,The spinning island begins to slow.,joy,neutral,neutral,neutral,neutral,neutral,neutral,neutral
+83,Mockingjay (movie),dialogue,President Snow,…any more than you could have run from the Games.,anger,neutral,neutral,neutral,neutral,neutral,neutral,neutral
+84,The Hunger Games (book),narration,,I know this because as soon as the anthem finishes she snuggles up against me and falls asleep.,joy,neutral,neutral,neutral,joy,uncertain,neutral,uncertain
+85,Mockingjay (movie),dialogue,Effie,Come back safe.,neutral,neutral,surprise,neutral,neutral,neutral,neutral,uncertain
+86,Catching Fire (movie),dialogue,Granddaughter,Grandpa -- everyone at school wears it like this now!,disgust,surprise,surprise,surprise,neutral,uncertain,surprise,uncertain
+88,The Hunger Games (movie),stage direction,,"She rolls on to her stomach and starts to crawl, urgently, trying to find the source wetting this ground.",neutral,anger,neutral,disgust,neutral,uncertain,neutral,uncertain
+89,Mockingjay (book),dialogue,,Sure there is.,neutral,anger,anger,neutral,joy,uncertain,anger,uncertain
+90,The Hunger Games (book),narration,,The baker sits awkwardly on the edge of one of the plush chairs.,neutral,disgust,surprise,disgust,sadness,uncertain,uncertain,uncertain
+91,Mockingjay (book),narration,,"The thought repulsed me at the time, since we consider mice vermin, unless cooked.",disgust,disgust,disgust,disgust,anger,uncertain,disgust,uncertain
+92,Mockingjay (movie),dialogue,Katniss,Why do you think he said that?,neutral,fear,fear,surprise,surprise,uncertain,fear,uncertain
+93,Catching Fire (movie),dialogue,Katniss,We have exactly one hour.,neutral,neutral,neutral,neutral,neutral,neutral,neutral,neutral
+94,The Hunger Games (book),narration,,Where is my little ally?,surprise,fear,disgust,sadness,surprise,uncertain,uncertain,uncertain
+95,Catching Fire (book),dialogue,,"Just soak in the water and behave,",neutral,neutral,neutral,neutral,neutral,neutral,neutral,neutral
+96,The Hunger Games (movie),stage direction,,"Packed - by the 8,000 RESIDENTS of District 12.",neutral,neutral,neutral,neutral,neutral,neutral,neutral,neutral
+97,The Hunger Games (book),narration,,It takes me a moment to register that the,neutral,surprise,surprise,surprise,surprise,surprise,surprise,surprise
+98,Mockingjay (book),dialogue,,Thirteen has been studying their aerodynamics here for years.,neutral,neutral,joy,neutral,neutral,neutral,neutral,uncertain
+99,Mockingjay (movie),dialogue,Katniss,It’s just a nightmare.,fear,fear,fear,fear,fear,fear,fear,fear
+100,Catching Fire (movie),stage direction,,Plutarch gazes down from on high.,neutral,neutral,neutral,neutral,neutral,neutral,neutral,neutral

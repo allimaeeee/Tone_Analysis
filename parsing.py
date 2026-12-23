@@ -1,5 +1,4 @@
 import re
-import string
 from pathlib import Path
 import pandas as pd
 import spacy
@@ -74,34 +73,22 @@ def get_pov_character(pdf):
 ## re.sub()
 BASE_DIR = Path(__file__).resolve().parent
 
+# Books are read from the CSVs that pdf_to_sentences.py makes, movie scripts from those of script_to_sentences.py.
 SOURCES = [
-    {"path": BASE_DIR / "books" / "The_Hunger_Games.pdf", "book_title": "The Hunger Games", "source": "book"},
-    {"path": BASE_DIR / "books" / "Catching_Fire.pdf", "book_title": "Catching Fire", "source": "book"},
-    {"path": BASE_DIR / "books" / "Mockingjay.pdf", "book_title": "Mockingjay", "source": "book"},
-    {"path": BASE_DIR / "scripts" / "The_Hunger_Games_Movie.pdf", "book_title": "The Hunger Games", "source": "movie"},
-    {"path": BASE_DIR / "scripts" / "Catching_Fire_Movie.pdf", "book_title": "Catching Fire", "source": "movie"},
+    {"path": BASE_DIR / "books" / "The_Hunger_Games_sentences.csv", "book_title": "The Hunger Games", "source": "book"},
+    {"path": BASE_DIR / "books" / "Catching_Fire_sentences.csv", "book_title": "Catching Fire", "source": "book"},
+    {"path": BASE_DIR / "books" / "Mockingjay_sentences.csv", "book_title": "Mockingjay", "source": "book"},
+    {"path": BASE_DIR / "scripts" / "The_Hunger_Games_Movie_sentences.csv", "book_title": "The Hunger Games", "source": "movie"},
+    {"path": BASE_DIR / "scripts" / "Catching_Fire_Movie_sentences.csv", "book_title": "Catching Fire", "source": "movie"},
+    {"path": BASE_DIR / "scripts" / "Mockingjay_Part_1_Movie_sentences.csv", "book_title": "Mockingjay", "source": "movie", "part": "Part 1"},
+    {"path": BASE_DIR / "scripts" / "Mockingjay_Part_2_Movie_sentences.csv", "book_title": "Mockingjay", "source": "movie", "part": "Part 2"},
 ]
 
 nlp = spacy.load("en_core_web_sm", disable=["ner", "lemmatizer"])  # only need sentence boundaries
 
-# --- book patterns (tune once you've looked at your PDFs' raw text) ---
-HEADING_RE = re.compile(r"^\s*(chapter\s+\d{1,2}|\d{1,2}|prologue|epilogue)\s*$", re.I)
-NOISE_RE = re.compile(r"^\s*(part\s+[ivx\d]+|\d{1,4})\s*$", re.I)  # "PART II", stray page numbers
+# --- book patterns ---
+MARKER_RE = re.compile(r"^(?:Chapter (\d+)|Prologue|Epilogue)\.$")  # marker rows in the book CSVs
 QUOTE_RE = re.compile(r'([“"][^”"]{0,1500}[”"])')  # straight or curly double quotes
-
-# --- screenplay patterns ---
-SCENE_RE = re.compile(r"^\s*(\d+\s+)?(INT|EXT)\b")
-CUE_RE = re.compile(r"^[A-Z][A-Z0-9 .'’\-]{1,30}(\s*\([A-Za-z.' ’]+\))?$")  # KATNISS / KATNISS (V.O.)
-CUE_SUFFIX_RE = re.compile(r"\s*\(.*?\)$")
-PAREN_RE = re.compile(r"^\(.*\)$")  # (whispering) - free "tone" labels
-SKIP_RE = re.compile(r"^\d+\.?$|^\(?(CONTINUED|MORE)\)?:?$|^(FADE|CUT|DISSOLVE|SMASH CUT)\b[A-Z .:]*$")
-
-
-def clean(text):
-    """Fix PDF artifacts: soft hyphens, words split across lines, line breaks mid-sentence."""
-    text = text.replace("\u00ad", "")
-    text = re.sub(r"-\n(?=[a-z])", "", text)
-    return re.sub(r"\s+", " ", text).strip()
 
 
 def split_sentences(texts):
@@ -111,38 +98,27 @@ def split_sentences(texts):
 
 
 # ---- books ----
-def parse_heading(line, last_num):
-    """Return (chapter_num, label) if this line starts a chapter, else None."""
-    m = HEADING_RE.match(line)
-    if not m:
-        return None
-    word = m.group(1).lower()
-    if word == "prologue":
-        return 0, "Prologue"
-    if word == "epilogue":
-        return last_num + 1, "Epilogue"
-    num = int(re.sub(r"\D", "", word))
-    if num == last_num + 1:  # only accept the NEXT number so page numbers don't trigger it
-        return num, f"Chapter {num}"
-    return None
-
-
-def split_chapters(pages):
-    """Book pages -> [(chapter_num, label, clean_text), ...]. Front matter is dropped."""
+def load_chapters(csv_path):
+    """Book CSV from pdf_to_sentences.py -> [(chapter_num, label, text), ...]."""
+    if not csv_path.exists():
+        raise SystemExit(f"{csv_path} not found. Make it first:  python3 pdf_to_sentences.py books/<book>.pdf")
     chapters, last_num = [], 0
-    current = (None, "Front matter", [])
-    for line in "\n".join(pages).splitlines():
-        heading = parse_heading(line, last_num)
-        if heading:
-            chapters.append(current)
-            num, label = heading
-            if label != "Prologue":
-                last_num = num
-            current = (num, label, [])
-        elif not NOISE_RE.match(line):
-            current[2].append(line)
-    chapters.append(current)
-    return [(n, lab, clean("\n".join(lines))) for n, lab, lines in chapters if n is not None]
+    for text in pd.read_csv(csv_path, keep_default_na=False)["text"]:
+        m = MARKER_RE.match(text)
+        if m:
+            label = text.rstrip(".")
+            if label == "Prologue":
+                num = 0
+            elif label == "Epilogue":
+                num = last_num + 1
+            else:
+                num = last_num = int(m.group(1))
+            chapters.append((num, label, []))
+        elif chapters:
+            chapters[-1][2].append(text)
+    if not chapters:
+        raise SystemExit(f"{csv_path} has no chapter rows, so there is nothing to load.")
+    return [(num, label, " ".join(sents)) for num, label, sents in chapters]
 
 
 def split_dialogue(text):
@@ -158,9 +134,9 @@ def split_dialogue(text):
     return pieces
 
 
-def parse_book(pages, cfg):
+def parse_book(chapters, cfg):
     rows = []
-    for num, label, text in split_chapters(pages):
+    for num, label, text in chapters:
         pieces = split_dialogue(text)
         if not pieces:
             continue
@@ -182,66 +158,39 @@ def parse_book(pages, cfg):
 
 
 # ---- movie scripts ----
-def script_blocks(pages):
-    """Screenplay pages -> [(scene_id, type, speaker, text), ...]."""
-    blocks, buf = [], []
-    scene_id, kind, speaker = 0, "narration", None
-
-    def flush():
-        if buf:
-            blocks.append((scene_id, kind, speaker, " ".join(buf)))
-            buf.clear()
-
-    for raw in "\n".join(pages).splitlines():
-        line = raw.strip()
-        if SKIP_RE.match(line) or PAREN_RE.match(line):
-            continue
-        if not line:
-            flush()
-            kind, speaker = "narration", None
-        elif SCENE_RE.match(line):
-            flush()
-            scene_id += 1
-            kind, speaker = "narration", None
-        elif CUE_RE.match(line):
-            flush()
-            kind, speaker = "dialogue", string.capwords(CUE_SUFFIX_RE.sub("", line))
-        else:
-            buf.append(line)
-    flush()
-    return blocks
-
-
-def parse_script(pages, cfg):
-    blocks = script_blocks(pages)
-    rows = []
-    for (scene_id, kind, speaker, _), sents in zip(blocks, split_sentences([b[3] for b in blocks])):
-        for sent in sents:
-            rows.append({
-                "source": cfg["source"],
-                "book_title": cfg["book_title"],
-                "chapter": None,
-                "chapter_num": None,
-                "scene_id": scene_id,
-                "type": kind,
-                "speaker": speaker,
-                "pov_character": None,
-                "sentence": sent,
-            })
-    return rows
-
+def parse_script(script, cfg):
+    """Movie CSV from script_to_sentences.py -> rows. Types: dialogue, stage_direction, scene_heading,
+    parenthetical (how a line is said), transition and sound (Mockingjay only). Mockingjay is two films, so its
+    "chapter" says Part 1 or Part 2; its scene_id is empty because the transcripts don't mark scenes."""
+    return [{
+        "source": cfg["source"],
+        "book_title": cfg["book_title"],
+        "chapter": cfg.get("part"),
+        "chapter_num": None,
+        "scene_id": row.scene_id if row.scene_id != "" else None,
+        "type": row.type,
+        "speaker": row.speaker or None,
+        "pov_character": None,
+        "sentence": row.text,
+    } for row in script.itertuples()]
 
 
 def build_dataset(sources=SOURCES):
     frames = []
-    loaded_pages = {}
+    loaded_pages = {}  # books: list of chapters, movies: table of script sentences
     for cfg in sources:
         path = Path(cfg["path"])
-        pages = get_text(path)[cfg.get("skip_pages", 0):]
+        if cfg["source"] == "book":
+            pages = load_chapters(path)
+        else:
+            if not path.exists():
+                raise SystemExit(f"{path} not found. Make it first:  python3 script_to_sentences.py")
+            pages = pd.read_csv(path, keep_default_na=False)
         loaded_pages[(cfg["book_title"], cfg["source"])] = pages
         parser = parse_book if cfg["source"] == "book" else parse_script
         frames.append(pd.DataFrame(parser(pages, cfg)))
     df = pd.concat(frames, ignore_index=True)
+    df["scene_id"] = df["scene_id"].astype("Int64")  # whole numbers, even though some are empty
     df["sequence_num"] = df.groupby(["book_title", "source"]).cumcount() + 1
     df.insert(0, "sentence_id", range(1, len(df) + 1))
     return df, loaded_pages
@@ -252,5 +201,8 @@ if __name__ == "__main__":
     out_dir = BASE_DIR / "data"
     out_dir.mkdir(exist_ok=True)
     df.to_csv(out_dir / "sentences.csv", index=False)
+    # one file per book and per movie as well (utf-8-sig so Excel shows curly quotes correctly)
+    for (title, source), part in df.groupby(["book_title", "source"]):
+        part.to_csv(out_dir / f"{title.replace(' ', '_')}_{source}.csv", index=False, encoding="utf-8-sig")
     print(df.groupby(["book_title", "source", "type"]).size())
     print(df.groupby(["book_title", "source"])["chapter_num"].nunique())
