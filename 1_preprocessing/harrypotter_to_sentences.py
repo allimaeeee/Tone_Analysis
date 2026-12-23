@@ -1,0 +1,310 @@
+"""
+harrypotter_to_sentences.py - split harrypotter.pdf (all seven books in one PDF) into one sentence CSV,
+in the same spirit as parsing.py (narration / dialogue split on quotation marks, sentences split with spaCy).
+
+    python 1_preprocessing/harrypotter_to_sentences.py
+    python 1_preprocessing/harrypotter_to_sentences.py --books 1 2        (only some books, handy for testing)
+    python 1_preprocessing/harrypotter_to_sentences.py --per-book         (also write one CSV per book)
+
+Writes 1_preprocessing/output/harrypotter_book_sentences.csv (utf-8-sig so Excel shows curly quotes correctly).
+
+Needs: pip install pymupdf spacy pandas ; python -m spacy download en_core_web_sm
+
+How the seven books are separated
+  The PDF carries a bookmark outline: a level-1 entry per book ("Harry Potter and the ...") with a level-2 entry
+  per chapter ("Chapter 3 - The Letters from No One"), "Epilogue" for the last book and "Copyright page" after
+  each book. That outline gives every chapter's page range, so nothing is guessed from fonts or page numbers.
+  Front matter (title page, contents, dedication) and each book's copyright page are never read.
+
+Per chapter
+  * The first page starts with a drop cap, the CHAPTER heading and the title. The drop cap is re-attached to the
+    first word ("M" + "r. and Mrs. Dursley" -> "Mr. and Mrs. Dursley") and the heading lines are dropped.
+  * Paragraphs are the PDF's text blocks; one that runs over a page break is stitched back together.
+  * subsection = scene break counter inside the chapter. A scene break is an unusually large vertical gap
+    between two paragraphs on the same page. A break that falls exactly on a page boundary can't be seen.
+  * Quotes: text inside curly quotes is "dialogue", everything else "narration". Rowling leaves multi-paragraph
+    speeches unclosed until the last paragraph, so an unclosed quote ends with its paragraph.
+  * speaker (dialogue only): a name next to a speech verb in the narration just before or after the quote
+    ("said Hermione", "Ron muttered"); otherwise, in a back-and-forth of two speakers, the speaker from two
+    paragraphs earlier. Left empty when neither applies. This is a heuristic: expect some errors.
+
+Columns that need labeling or the movie data (characters_involved, emotions, tone, intensity, method,
+confidence_score, cross_reference_id, alignment) are written empty so the file already has the final layout.
+"""
+import argparse
+import re
+import sys
+from pathlib import Path
+
+import pandas as pd
+
+try:
+    import pymupdf
+except ImportError:  # older PyMuPDF installs expose it as "fitz"
+    import fitz as pymupdf
+
+HERE = Path(__file__).resolve().parent
+SOURCE = "book"
+
+BOOK_RE = re.compile(r"^Harry Potter and the ", re.I)
+CHAPTER_TOC_RE = re.compile(r"^Chapter\s+(\d+)\s*[-–—]\s*(.+)$")
+HEADING_RE = re.compile(r"^\s*(CHAPTER\s+[A-Z\-]+|EPILOGUE)\s*$")
+THE_END_RE = re.compile(r"^\s*THE END\s*$")
+
+SCENE_GAP = 30  # points; paragraphs are normally 13 apart, scene breaks are 60 or more
+END_PUNCT = tuple('.!?”"’…—:;')
+QUOTE_SPLIT_RE = re.compile(r"([“”])")
+
+SPEECH_VERBS = (
+    "said|asked|replied|answered|whispered|shouted|cried|yelled|muttered|snapped|called|exclaimed|added|"
+    "continued|growled|hissed|snarled|sneered|squeaked|bellowed|roared|murmured|breathed|gasped|sobbed|"
+    "groaned|sighed|laughed|interrupted|demanded|suggested|told|barked|screamed|shrieked|stammered|"
+    "protested|insisted|agreed|bawled|panted|choked|whimpered|drawled|began|went on|said"
+)
+TITLE = r"(?:Mr\.|Mrs\.|Ms\.|Dr\.|Professor|Madam|Aunt|Uncle|Lord|Sir|Headmaster|Captain|Mad-Eye|Moaning|Moody)"
+NAME = rf"((?:{TITLE}\s+)?[A-Z][\w’'\-]+(?:\s+[A-Z][\w’'\-]+)?)"
+NAME_THEN_VERB = re.compile(rf"\b{NAME}\s+(?:\w+ly\s+)?(?:{SPEECH_VERBS})\b")
+VERB_THEN_NAME = re.compile(rf"\b(?:{SPEECH_VERBS})\s+{NAME}")
+NOT_NAMES = {"He", "She", "It", "They", "We", "I", "You", "The", "There", "Then", "But", "And", "As", "When",
+             "Now", "What", "That", "This", "His", "Her", "Their", "Who", "How", "Why", "So", "If", "Not"}
+
+COLUMNS = [
+    "sentence_id", "source", "book_title", "book_num", "chapter", "chapter_num", "chapter_title", "subsection",
+    "sequence_num", "sentence", "type", "speaker", "characters_involved", "primary_emotion",
+    "secondary_emotions", "tone", "intensity", "method", "confidence_score", "cross_reference_id", "alignment",
+]
+
+
+# ---------------------------------------------------------------- outline -> chapters
+def read_outline(doc):
+    """[{book_num, book_title, chapters: [{num, label, title, start, end}]}] from the PDF bookmarks (pages 0-based)."""
+    toc = doc.get_toc()
+    books = []
+    for i, (level, title, page) in enumerate(toc):
+        if level == 1 and BOOK_RE.match(title):
+            books.append({"book_num": len(books) + 1, "book_title": title, "chapters": [], "toc_index": i})
+    if len(books) != 7:
+        sys.exit(f"Expected 7 books in the PDF outline, found {len(books)}.")
+    for book in books:
+        i = book["toc_index"] + 1
+        last_num = 0
+        while i < len(toc) and toc[i][0] > 1:
+            level, title, page = toc[i]
+            end = (toc[i + 1][2] if i + 1 < len(toc) else len(doc) + 1) - 1  # 1-based page before the next entry
+            m = CHAPTER_TOC_RE.match(title)
+            if m:
+                last_num = int(m.group(1))
+                book["chapters"].append({"num": last_num, "label": f"Chapter {last_num}", "title": m.group(2).strip(),
+                                         "start": page - 1, "end": end - 1})
+            elif title.strip().lower() == "epilogue":
+                # the outline points at a page that holds only the subtitle; the real heading is on the next page
+                book["chapters"].append({"num": last_num + 1, "label": "Epilogue", "title": "", "start": page,
+                                         "end": end - 1})
+            i += 1
+        if not book["chapters"]:
+            sys.exit(f"No chapters found for {book['book_title']}.")
+    return books
+
+
+# ---------------------------------------------------------------- pages -> paragraphs
+def norm(text):
+    return re.sub(r"[^A-Z0-9]", "", text.upper())
+
+
+def join_lines(lines):
+    """Join the lines of one paragraph; a line that ends in a hyphen is glued to the next one without a space."""
+    out = ""
+    for line in (l.strip() for l in lines if l.strip()):
+        out = out + line if out.endswith("-") else (out + " " + line if out else line)
+    return out
+
+
+def chapter_paragraphs(doc, ch):
+    """Paragraph list [(text, subsection)] for one chapter.
+
+    The first page holds a drop cap, the CHAPTER heading, the title and the first paragraph, split over several
+    text blocks, so those are read with a small state machine: pre -> title -> first -> body.
+    """
+    is_epilogue = ch["label"] == "Epilogue"
+    title_left = norm(ch["title"])
+    caps_titles_left = 3  # epilogue: its subtitle is up to 3 all-caps lines
+    phase, dropcap = "pre", ""
+    paras, subsection = [], 1  # paras: [text, subsection]
+    for page_no in range(ch["start"], ch["end"] + 1):
+        prev_bottom, first_on_page = None, True
+        for block in doc[page_no].get_text("blocks"):
+            if block[6] != 0 or not block[4].strip():
+                continue
+            lines = [l for l in block[4].split("\n") if not THE_END_RE.match(l)]
+            while lines and phase in ("pre", "title"):
+                s = lines[0].strip()
+                if not s:
+                    lines.pop(0)
+                elif phase == "pre":
+                    if HEADING_RE.match(s):
+                        phase = "title" if (title_left or is_epilogue) else "first"
+                    elif len(s) == 1 and s.isalpha():
+                        dropcap = s
+                    lines.pop(0)  # drop cap, heading, or anything else before the heading
+                elif is_epilogue:
+                    if caps_titles_left and s.upper() == s and re.search(r"[A-Z]", s):
+                        lines.pop(0)
+                        caps_titles_left -= 1
+                    else:
+                        phase = "first"
+                elif title_left.startswith(norm(s)) and norm(s):
+                    title_left = title_left[len(norm(s)):]
+                    lines.pop(0)
+                    if not title_left:
+                        phase = "first"
+                else:
+                    phase = "first"
+            if phase in ("pre", "title") or not any(l.strip() for l in lines):
+                continue
+            if phase == "first":
+                k = next(i for i, l in enumerate(lines) if l.strip())
+                lines = [dropcap + lines[k].lstrip()] + lines[k + 1:]
+                dropcap, phase = "", "body"
+                paras.append([join_lines(lines), subsection])
+                prev_bottom, first_on_page = block[3], False
+                continue
+            text = join_lines(lines)
+            if first_on_page and paras and (not paras[-1][0].endswith(END_PUNCT) or text[0].islower()):
+                paras[-1][0] = join_lines([paras[-1][0], text])  # paragraph runs over the page break
+            else:
+                if not first_on_page and prev_bottom is not None and block[1] - prev_bottom >= SCENE_GAP:
+                    subsection += 1
+                paras.append([text, subsection])
+            prev_bottom, first_on_page = block[3], False
+    if phase != "body":
+        raise RuntimeError(f"No chapter heading/text found for {ch['label']} (pages {ch['start'] + 1}-{ch['end'] + 1})")
+    return paras
+
+
+# ---------------------------------------------------------------- paragraph -> typed pieces -> speakers
+def split_quotes(paragraph):
+    """[(kind, text)] with kind 'dialogue' or 'narration', in reading order."""
+    pieces, cur, inside = [], [], False
+
+    def flush():
+        text = "".join(cur).strip()
+        cur.clear()
+        if re.search(r"\w", text):
+            pieces.append(("dialogue" if inside else "narration", text))
+
+    for tok in QUOTE_SPLIT_RE.split(paragraph):
+        if tok == "“":
+            flush()          # an unclosed earlier quote ends here
+            inside = True
+        elif tok == "”":
+            if inside:
+                flush()
+                inside = False
+        else:
+            cur.append(tok)
+    flush()
+    return pieces
+
+
+def find_name(text, last=False):
+    hits = [m.group(1) for rx in (NAME_THEN_VERB, VERB_THEN_NAME) for m in rx.finditer(text)
+            if m.group(1).split()[0] not in NOT_NAMES]
+    if not hits:
+        return None
+    return hits[-1] if last else hits[0]
+
+
+def attribute_speakers(pieces):
+    """One speaker (or None) per piece; None for narration."""
+    speakers = [None] * len(pieces)
+    for i, (kind, _) in enumerate(pieces):
+        if kind != "dialogue":
+            continue
+        after = pieces[i + 1][1] if i + 1 < len(pieces) and pieces[i + 1][0] == "narration" else ""
+        before = pieces[i - 1][1] if i > 0 and pieces[i - 1][0] == "narration" else ""
+        speakers[i] = (find_name(" ".join(after.split()[:12])) or
+                       find_name(" ".join(before.split()[-12:]), last=True))
+    return speakers
+
+
+# ---------------------------------------------------------------- build
+def build(pdf_path, only_books=None):
+    import spacy
+    try:
+        nlp = spacy.load("en_core_web_sm", disable=["ner", "lemmatizer"])  # only sentence boundaries needed
+    except OSError:
+        sys.exit("spaCy model missing. Run:  python -m spacy download en_core_web_sm")
+
+    doc = pymupdf.open(str(pdf_path))
+    books = read_outline(doc)
+    rows = []
+    for book in books:
+        if only_books and book["book_num"] not in only_books:
+            continue
+        print(f"{book['book_num']}. {book['book_title']}: {len(book['chapters'])} chapters", flush=True)
+        for ch in book["chapters"]:
+            # paragraph -> pieces -> speakers (with the two-paragraphs-back rule for unattributed speeches)
+            para_info = []  # (subsection, pieces, speakers)
+            for text, subsection in chapter_paragraphs(doc, ch):
+                pieces = split_quotes(text)
+                speakers = attribute_speakers(pieces)
+                para_info.append((subsection, pieces, speakers))
+            for n, (subsection, pieces, speakers) in enumerate(para_info):
+                only_dialogue = pieces and all(k == "dialogue" for k, _ in pieces)
+                if only_dialogue and not any(speakers) and n >= 2:
+                    prev1, prev2 = para_info[n - 1], para_info[n - 2]
+                    s1, s2 = (prev1[2][0] if prev1[2] else None), (prev2[2][0] if prev2[2] else None)
+                    if s1 and s2 and s1 != s2 and all(k == "dialogue" for k, _ in prev1[1] + prev2[1]):
+                        speakers = [s2] * len(pieces)
+                        para_info[n] = (subsection, pieces, speakers)
+            # sentence split every piece of the chapter in one spaCy pass
+            flat = [(sub, kind, spk, text) for sub, pcs, spks in para_info
+                    for (kind, text), spk in zip(pcs, spks)]
+            for (sub, kind, spk, _), spacy_doc in zip(flat, nlp.pipe([f[3] for f in flat], batch_size=256)):
+                for sent in spacy_doc.sents:
+                    s = sent.text.strip()
+                    if re.search(r"\w", s):
+                        rows.append({
+                            "source": SOURCE, "book_title": book["book_title"],
+                            "book_num": book["book_num"], "chapter": ch["label"], "chapter_num": ch["num"],
+                            "chapter_title": ch["title"].title() if ch["title"] else None,
+                            "subsection": sub, "sentence": s, "type": kind, "speaker": spk,
+                        })
+    if not rows:
+        sys.exit("No sentences were produced.")
+    df = pd.DataFrame(rows)
+    df["sequence_num"] = df.groupby("book_num").cumcount() + 1  # 1 = first sentence of the book
+    df.insert(0, "sentence_id", range(1, len(df) + 1))
+    for col in COLUMNS:
+        if col not in df:
+            df[col] = None  # filled in by labeling / the sentiment pipeline / the movie cross-reference
+    return df[COLUMNS]
+
+
+def main():
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("--pdf", default=HERE / "raw" / "books" / "harrypotter.pdf")
+    ap.add_argument("--out", default=HERE / "output" / "harrypotter_book_sentences.csv")
+    ap.add_argument("--books", type=int, nargs="+", help="only these book numbers (1-7)")
+    ap.add_argument("--per-book", action="store_true", help="also write <out stem>_book<N>.csv for each book")
+    args = ap.parse_args()
+    if not Path(args.pdf).exists():
+        sys.exit(f"{args.pdf} not found.")
+
+    df = build(args.pdf, set(args.books) if args.books else None)
+    out = Path(args.out)
+    df.to_csv(out, index=False, encoding="utf-8-sig")
+    if args.per_book:
+        for num, part in df.groupby("book_num"):
+            part.to_csv(out.with_name(f"{out.stem}_book{num}.csv"), index=False, encoding="utf-8-sig")
+    print(f"\nWrote {len(df):,} sentences to {out}")
+    summary = df.groupby(["book_num", "book_title"]).agg(
+        chapters=("chapter_num", "nunique"), sentences=("sentence", "size"),
+        dialogue=("type", lambda s: (s == "dialogue").sum()))
+    print(summary.to_string())
+    dialogue = df[df["type"] == "dialogue"]
+    print(f"\nDialogue rows with a speaker: {dialogue['speaker'].notna().mean():.0%}")
+
+
+if __name__ == "__main__":
+    main()

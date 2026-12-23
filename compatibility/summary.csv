@@ -1,4 +1,0 @@
-story,chapters,chapters_compared,no_clear_difference,movie_darker,movie_lighter,too_few_lines,no_movie_lines_matched,movie_lines_placed_%,average_difference,average_difference_low,average_difference_high,similarity,similarity_if_tone_was_kept,chance_of_similarity_by_luck
-The Hunger Games,27,14,12,1,1,5,8,55.242,-0.097,-5.222,4.881,0.232,0.632,0.224
-Catching Fire,27,17,16,0,1,7,3,51.959,-4.476,-8.329,-0.503,0.683,0.637,0.003
-Mockingjay,28,23,18,2,3,2,3,64.078,-0.429,-3.547,2.731,0.304,0.488,0.087

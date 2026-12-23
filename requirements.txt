@@ -1,8 +1,22 @@
+# Core data handling
 pandas
-nltk
-certifi
-spacy
-pymupdf
+numpy
+openpyxl          # reading/writing the hand-label .xlsx files
+
+# Preprocessing (1_preprocessing/)
+pymupdf           # PDF text extraction
+spacy             # sentence splitting; also run: python -m spacy download en_core_web_sm
+# OCR for the scanned screenplays needs the tesseract binary: brew install tesseract
+
+# Sentiment / emotion models (3_emotion_analysis/, 4_sentiment_analysis/)
 torch
 transformers
+nltk
+certifi           # fixes nltk.download SSL errors on macOS
+
+# LLM labelling (3_emotion_analysis/testing/test_claude.py)
 anthropic
+pydantic
+
+# Charts (5_output_analysis_and_visuals/)
+matplotlib
