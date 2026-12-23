@@ -1,0 +1,605 @@
+story,chapter,scene,movie_speaker,movie_line,movie_emotion,book_line,book_emotion
+The Hunger Games,1,9,Katniss,And may the odds be--,joy,And may the odds —,joy
+The Hunger Games,1,9,Gale,--ever in your favor...,joy,— be ever in your favor!,uncertain
+The Hunger Games,1,10,Gale,"We could do it, ya know.",neutral,"We could do it, you know,",neutral
+The Hunger Games,1,14,Katniss,Another mouth to feed.,neutral,The last thing I needed was another mouth to feed.,disgust
+The Hunger Games,1,19,Katniss,"Tuck in your tail, little duck.",neutral,"Tuck your tail in, little duck,",uncertain
+The Hunger Games,1,20,Mayor Undersee,It's a time for both repentance and for thanks.,uncertain,"It is both a time for repentance and a time for thanks,",joy
+The Hunger Games,1,20,Effie,And may the odds be EVER in your favor!,joy,And may the odds be ever in your favor!,joy
+The Hunger Games,2,20,Katniss,I volunteer as tribute!,neutral,I volunteer as tribute!,uncertain
+The Hunger Games,2,20,Effie,"I bet my buttons that was your sister, wasn't it!",uncertain,I bet my buttons that was your sister.,neutral
+The Hunger Games,2,20,Effie,"Don't want her to steal all the glory, do we?",anger,"Don’t want her to steal all the glory, do we?",uncertain
+The Hunger Games,2,20,Effie,Let's give a big round of applause for our latest tribute!,uncertain,Let’s give a big round of applause to our newest tribute!,anger
+The Hunger Games,3,21,Katniss,"Whatever happens, whatever you see on the screen, you have to fight through it and take care of her!",anger,Whatever you see on the screen.,neutral
+The Hunger Games,3,21,Prim,"You have to take care, too.",neutral,"But you have to take care, too.",neutral
+The Hunger Games,3,21,Prim,You're so fast and brave.,neutral,You’re so fast and brave.,joy
+The Hunger Games,3,21,Prim,Maybe you can win.,neutral,Maybe you can win.,neutral
+The Hunger Games,3,21,Katniss,Then we'd be rich as Haymitch.,neutral,Then we’d be rich as Haymitch.,neutral
+The Hunger Games,3,21,Prim,I don't care if we're rich.,neutral,I don’t care if we’re rich.,neutral
+The Hunger Games,3,21,Prim,I just want you to come home.,neutral,I just want you to come home.,neutral
+The Hunger Games,3,21,Prim,"You will try, won't you.",neutral,"You will try, won’t you?",anger
+The Hunger Games,3,25,Effie,It's been an exhausting day.,sadness,"Well, it’s been an exhausting day,",sadness
+The Hunger Games,3,25,Effie,I'm thrilled you two have such decent manners!,uncertain,"At least, you two have decent manners,",neutral
+The Hunger Games,3,25,Effie,The pair last year ate everything with their hands!,joy,The pair last year ate everything with their hands like a couple of savages.,neutral
+The Hunger Games,3,25,Effie,It completely upset my digestion.,joy,It completely upset my digestion.,uncertain
+The Hunger Games,4,25,Haymitch,Did I actually get a pair of fighters this year?,surprise,Did I actually get a pair of fighters this year?,surprise
+The Hunger Games,4,25,Haymitch,Can you hit anything with that knife besides a table?,surprise,Can you hit anything with that knife besides a table?,surprise
+The Hunger Games,4,25,Haymitch,I'll make a deal with you two.,neutral,"All right, I’ll make a deal with you.",neutral
+The Hunger Games,4,25,Haymitch,"You don't interfere with my drinking, and I'll stay sober enough to help you.",neutral,"You don’t interfere with my drinking, and I’ll stay sober enough to help you,",neutral
+The Hunger Games,4,25,Haymitch,You'll have to do exactly as I say.,neutral,But you have to do exactly what I say.,neutral
+The Hunger Games,4,25,Haymitch,"When we get to the Capitol, you'll be put in the hands of stylists who'll prepare you for your presentation.",neutral,You’ll be put in the hands of your stylists.,neutral
+The Hunger Games,5,30,Venia,But you're just so hairy!,disgust,You’re just so hairy!,disgust
+The Hunger Games,5,30,Flavius,You're doing very well!,neutral,"You’re doing very well,",uncertain
+The Hunger Games,5,30,Flavius,"If there's one thing we can't stand, it's a whiner!",neutral,"If there’s one thing we can’t stand, it’s a whiner.",uncertain
+The Hunger Games,5,30,Venia,"Now that we've gotten rid of all that hair and filth, you're not horrible at--",disgust,"You know, now that we’ve gotten rid of all the hair and filth, you’re not horrible at all!",disgust
+The Hunger Games,5,30,Cinna,How despicable we must seem to you.,fear,"How despicable we must seem to you,",disgust
+The Hunger Games,5,30,Cinna,"Are you afraid of fire, Katniss?",fear,"You’re not afraid of fire, are you, Katniss?",fear
+The Hunger Games,5,31,Cinna,Just some synthetic flames Portia and I came up with.,joy,"It’s not real flame, of course, just a little synthetic fire Portia and I came up with.",neutral
+The Hunger Games,5,31,Peeta,I'll rip off your cape if you rip off mine.,fear,"I’ll rip off your cape if you’ll rip off mine,",anger
+The Hunger Games,5,31,Cinna,Meet Katniss Everdeen - the Girl Who Was on Fire!,uncertain,"Katniss, the girl who was on fire.",neutral
+The Hunger Games,5,31,Cinna,They're going to love you!,joy,They’re going to love you!,joy
+The Hunger Games,5,32,Katniss,Shouldn't Haymitch be around to protect us from this sort of thing?,surprise,Isn’t he supposed to protect us from this sort of thing?,surprise
+The Hunger Games,5,32,Peeta,"No, don't let go of me.",fear,"No, don’t let go of me,",fear
+The Hunger Games,5,32,Peeta,I might fall out of this thing!,fear,I might fall out of this thing.,uncertain
+The Hunger Games,5,34,Peeta,Thanks for keeping hold of me.,neutral,Thanks for keeping hold of me.,neutral
+The Hunger Games,5,34,Peeta,I was getting a little shaky there.,fear,"I was getting a little shaky there,",fear
+The Hunger Games,5,34,Peeta,You should wear flames more often.,fear,"You should wear flames more often,",neutral
+The Hunger Games,6,34,Effie,"I always say, if you put enough pressure on coal it turns to pearls!",neutral,"But I said, and this was very clever of me, I said, ‘Well, if you put enough pressure on coal it turns to pearls!’",uncertain
+The Hunger Games,7,36,Haymitch,That should come in handy - if you ever need to frost someone to death.,neutral,"If only you could frost someone to death,",uncertain
+The Hunger Games,9,36,Effie,Well try and pretend!,neutral,"Well, try and pretend!",anger
+The Hunger Games,9,36,Effie,I'm smiling at you even though you're aggravating me.,joy,I’m smiling at you even though you’re aggravating me.,joy
+The Hunger Games,9,46,Katniss,Haymitch says I'm sullen and hostile.,anger,"Haymitch says I’m sullen and hostile,",anger
+The Hunger Games,9,48,Haymitch,"Remember, you're still a happy pair - so act like it.",joy,"Remember, you’re still a happy pair.",anger
+The Hunger Games,9,51,Rue,I'm very hard to catch.,fear,"I’m very hard to catch,",fear
+The Hunger Games,9,51,Rue,"And if they can't catch me, they can't kill me.",fear,"And if they can’t catch me, they can’t kill me.",fear
+The Hunger Games,9,51,Caesar Flickerman,"I wouldn't in a million years, Darling.",neutral,"I wouldn’t in a million years,",fear
+The Hunger Games,9,51,Caesar Flickerman,"Katniss, when you came out in the opening ceremonies, my heart actually stopped.",surprise,"When you came out in the opening ceremonies, my heart actually stopped.",uncertain
+The Hunger Games,9,51,Caesar Flickerman,What did you think about that costume?,surprise,What did you think of that costume?,surprise
+The Hunger Games,9,51,Katniss,You mean after I got over my fear of being burned alive?,uncertain,You mean after I got over my fear of being burned alive?,fear
+The Hunger Games,9,51,Katniss,I thought Cinna was brilliant and it was the most gorgeous costume I'd ever seen.,joy,I thought Cinna was brilliant and it was the most gorgeous costume I’d ever seen and I couldn’t believe I was wearing it.,surprise
+The Hunger Games,9,51,Katniss,I can't believe I'm wearing this either!,surprise,"I can’t believe I’m wearing this, either.",surprise
+The Hunger Games,9,51,Caesar Flickerman,Oh do that again!,uncertain,"Oh, do that again!",uncertain
+The Hunger Games,9,51,Katniss,"All I can say is, I think it was a first.",neutral,"all I can say, is I think it was a first.",neutral
+The Hunger Games,9,51,Caesar Flickerman,Let's go back to the moment they called your sister's name at The Reaping.,neutral,"Let’s go back then, to the moment they called your sister’s name at the reaping,",sadness
+The Hunger Games,9,51,Caesar Flickerman,Can you tell us about her?,neutral,Can you tell us about her?,neutral
+The Hunger Games,9,51,Katniss,And I love her more than anything.,joy,And I love her more than anything.,joy
+The Hunger Games,9,51,Caesar Flickerman,What did she say to you after The Reaping?,neutral,What did she say to you?,neutral
+The Hunger Games,9,51,Katniss,She asked me to try really hard to win.,joy,She asked me to try really hard to win.,uncertain
+The Hunger Games,9,51,Katniss,And I swore I would.,neutral,I swore I would.,fear
+The Hunger Games,9,51,Caesar Flickerman,Sorry we're out of time.,sadness,Sorry we’re out of time.,sadness
+The Hunger Games,9,51,Caesar Flickerman,"Best of luck, Katniss Everdeen, Tribute from District Twelve!",sadness,"Best of luck, Katniss Everdeen, tribute from District Twelve.",sadness
+The Hunger Games,9,51,Caesar Flickerman,A handsome lad like you?,surprise,Handsome lad like you.,fear
+The Hunger Games,9,51,Caesar Flickerman,There must be some special girl.,neutral,There must be some special girl.,neutral
+The Hunger Games,9,51,Caesar Flickerman,"Come on, what's her name?",surprise,"Come on, what’s her name?",neutral
+The Hunger Games,9,51,Peeta,"Well, there is this one girl.",neutral,"Well, there is this one girl.",neutral
+The Hunger Games,9,51,Peeta,I've had a crush on her ever since I can remember.,neutral,I’ve had a crush on her ever since I can remember.,sadness
+The Hunger Games,9,51,Caesar Flickerman,She have another fellow?,surprise,She have another fellow?,uncertain
+The Hunger Games,9,51,Peeta,A lot of boys like her.,neutral,"I don’t know, but a lot of boys like her,",neutral
+The Hunger Games,9,51,Caesar Flickerman,So here's what you do.,neutral,"So, here’s what you do.",neutral
+The Hunger Games,9,51,Caesar Flickerman,"She can't turn you down then, eh?",neutral,"She can’t turn you down then, eh?",neutral
+The Hunger Games,9,51,Peeta,Because...she came here with me.,neutral,she came here with me.,neutral
+The Hunger Games,10,51,Caesar Flickerman,That is a bad piece of luck.,sadness,"Oh, that is a piece of bad luck,",anger
+The Hunger Games,10,51,Caesar Flickerman,It'd be hard not to fall for that young lady.,uncertain,"It’d be hard not to fall for that young lady,",neutral
+The Hunger Games,10,51,Caesar Flickerman,Wouldn't you just love to pull her back up here and get a response?!,fear,Wouldn’t you love to pull her back out here and get a response?,uncertain
+The Hunger Games,10,51,Caesar Flickerman,"Sadly, rules are rules, and her time is up.",sadness,"Sadly, rules are rules, and Katniss Everdeen’s time has been spent.",sadness
+The Hunger Games,10,51,Caesar Flickerman,"But best of luck to you, Peeta Mellark - and I think I speak for all of Panem when I say our hearts go with yours.",sadness,"Well, best of luck to you, Peeta Mellark, and I think I speak for all of Panem when I say our hearts go with yours.",sadness
+The Hunger Games,10,52,Katniss,He made me look weak.,anger,He made me look weak!,anger
+The Hunger Games,10,52,Haymitch,"He made you look desirable, which might be enough to save your life tomorrow.",anger,He made you look desirable!,uncertain
+The Hunger Games,10,52,Haymitch,The Star-Crossed Lovers from District 12.,neutral,The star-crossed lovers from District Twelve!,neutral
+The Hunger Games,10,52,Katniss,But we're not Star-Crossed Lovers!,uncertain,But we’re not star-crossed lovers!,uncertain
+The Hunger Games,10,57,Haymitch,"When the gong sounds, get the hell out of there.",anger,"When the gong sounds, get the hell out of there.",anger
+The Hunger Games,10,57,Haymitch,"The Cornucopia is always a blood-bath, and you're not up to it.",anger,You’re neither of you up to the blood bath at the Cornucopia.,anger
+The Hunger Games,10,57,Haymitch,"Just clear out, put as much distance as you can between yourself and the others, and find a source of water.",uncertain,"Just clear out, put as much distance as you can between yourselves and the others, and find a source of water,",uncertain
+The Hunger Games,10,58,Nurse,This is your tracker.,disgust,"This is just your tracker, Katniss.",neutral
+The Hunger Games,10,61,Cinna,Expect some cool nights.,uncertain,"Expect some cool nights,",neutral
+The Hunger Games,10,61,Cinna,The jacket's designed to reflect body heat.,neutral,The material in the jacket’s designed to reflect body heat.,neutral
+The Hunger Games,10,61,Cinna,"Do you want to talk, Katniss?",fear,"Do you want to talk, Katniss?",neutral
+The Hunger Games,10,61,Claudius Templesmith,"Ladies and gentlemen, let the 74th Hunger Games begin!",fear,"Ladies and gentlemen, let the Seventy-fourth Hunger Games begin!",joy
+The Hunger Games,10,61,Cinna,"But if I could, my money would be on you.",fear,"I’m not allowed to bet, but if I could, my money would be on you.",neutral
+The Hunger Games,10,61,Cinna,"Good luck, Girl on Fire...",neutral,"Good luck, girl on fire.",joy
+The Hunger Games,13,102,Peeta,Let her stay up there.,neutral,"Oh, let her stay up there.",anger
+The Hunger Games,13,102,Peeta,She's not going anywhere.,neutral,It’s not like she’s going anywhere.,anger
+The Hunger Games,13,102,Peeta,We'll deal with her in the morning.,neutral,We’ll deal with her in the morning.,neutral
+The Hunger Games,15,114,Rue,I never had a whole leg before.,neutral,I’ve never had a whole leg to myself before.,neutral
+The Hunger Games,15,114,Rue,"Oh, we're not allowed to eat the crops.",uncertain,"Oh, no, we’re not allowed to eat the crops.",uncertain
+The Hunger Games,15,114,Katniss,What about the Boy from my District?,neutral,You know the boy from my district?,neutral
+The Hunger Games,16,116,Rue,"Sometimes I sing, and they spread it around the whole orchard.",joy,And the mockingjays spread it around the orchard.,neutral
+The Hunger Games,16,116,Rue,They carry messages for me.,neutral,"They carry messages for me,",neutral
+The Hunger Games,16,118,Rue,"He's not very big, but he's always armed.",neutral,But he’s not very big.,neutral
+The Hunger Games,16,118,Katniss,Dump it in the lake.,anger,Dump it in the lake.,anger
+The Hunger Games,16,118,Katniss,I'll think of something.,neutral,"Don’t worry, I’ll think of something.",joy
+The Hunger Games,16,118,Katniss,Destroying things is a lot easier than making them.,fear,Destroying things is much easier than making them.,neutral
+The Hunger Games,16,118,Rue,"If you hear the mockingjays sing it, it means I'm okay, only I can't get back yet.",neutral,"But if you hear the mockingjays singing it, you’ll know I’m okay, only I can’t get back right away.",neutral
+The Hunger Games,18,123,Katniss,A soft green pillow/ Lay down your head/Close your sleepy eyes/,neutral,"Deep in the meadow, under the willow A bed of grass, a soft green pillow Lay down your head, and close your sleepy eyes And when again they open, the sun will rise.",fear
+The Hunger Games,18,123,Katniss,Here it's warm/ Daisies guard you from every harm/ Dreams are sweet/,joy,"Here it’s safe, here it’s warm Here the daisies guard you from every harm Here your dreams are sweet and tomorrow brings them true Here is the place where I love you.",joy
+The Hunger Games,18,130,Katniss,My thanks to the people of District Eleven.,sadness,"My thanks to the people of District Eleven,",joy
+The Hunger Games,18,133,Claudius Templesmith,The Gamesmakers have instituted a rule change.,neutral,A rule change!,surprise
+The Hunger Games,19,139,Peeta,I guess we're on the same team now.,neutral,"We’re on the same team now, you know,",disgust
+The Hunger Games,19,139,Peeta,"And remember, we're madly in love.",uncertain,"Remember, we’re madly in love, so it’s all right to kiss me anytime you feel like it.",neutral
+The Hunger Games,19,140,Peeta,The last defense of the dying.,neutral,The final defense of the dying.,joy
+The Hunger Games,19,140,Peeta,How about that kiss?,disgust,How about that kiss?,uncertain
+The Hunger Games,19,142,Katniss,Shut up and eat your pears.,anger,"No. Shut up and eat your pears,",anger
+The Hunger Games,19,143,Peeta,"Ya know, for such a lethal person you're kind of squeamish.",fear,"You know, you’re kind of squeamish for such a lethal person,",fear
+The Hunger Games,19,143,Katniss,And we have to get some more food in you.,neutral,"Peeta, we need to get some food in you,",disgust
+The Hunger Games,19,143,Peeta,"Katniss, thanks for finding me.",neutral,Thanks for finding me.,neutral
+The Hunger Games,19,143,Katniss,You're not going to die.,surprise,"You’re not going to die,",neutral
+The Hunger Games,20,151,Peeta,You don't scowl as much.,uncertain,You don’t scowl.,uncertain
+The Hunger Games,20,151,Peeta,"I know what blood poisoning is, Katniss.",uncertain,"I know what blood poisoning is, Katniss,",uncertain
+The Hunger Games,20,151,Katniss,"We just have to outlast the others, that's all.",neutral,"You’re just going to have to outlast the others, Peeta.",neutral
+The Hunger Games,20,152,Peeta,You're not risking your life for me.,anger,You’re not risking your life for me.,anger
+The Hunger Games,20,152,Katniss,Who said I was?,anger,Who said I was?,anger
+The Hunger Games,20,152,Katniss,I'm gonna run into the middle of some free-for-all against Cato and Clove and Thresh.,neutral,Do you think I’m running straight into some free-for-all against Cato and Clove and Thresh?,uncertain
+The Hunger Games,20,152,Katniss,"Give me some credit, okay?",neutral,Give me some credit.,neutral
+The Hunger Games,20,152,Peeta,"You're such a bad liar, Katniss.",anger,"You’re such a bad liar, Katniss.",disgust
+The Hunger Games,20,152,Peeta,I don't know how you survived this long.,uncertain,I don’t know how you’ve survived this long.,uncertain
+The Hunger Games,20,152,Katniss,"You can't stop me, Peeta.",anger,"All right, I am going, and you can’t stop me!",anger
+The Hunger Games,23,162,Katniss,You've got to move more quietly.,neutral,"You’ve got to move more quietly,",surprise
+The Hunger Games,23,162,Katniss,Can you take your boots off?,anger,Can you take your boots off?,surprise
+The Hunger Games,23,162,Katniss,It's only because your leg's hurt.,anger,"Only because your leg’s hurt,",sadness
+The Hunger Games,23,165,Katniss,You didn't whistle back!,surprise,Why didn’t you whistle back?,surprise
+The Hunger Games,23,165,Katniss,"If two people agree on a signal, they stay in range.",anger,"If two people agree on a signal, they stay in range.",neutral
+The Hunger Games,23,165,Katniss,"Because if one of them doesn't answer, it means they're in trouble, all right?",uncertain,"Because if one of them doesn’t answer, they’re in trouble, all right?",uncertain
+The Hunger Games,23,167,Katniss,And Haymitch for my only neighbor.,neutral,"But then, our only neighbor will be Haymitch!",uncertain
+The Hunger Games,25,184,Claudius Templesmith,Greetings to the final contestants of the 74th Hunger Games.,joy,Greetings to the final contestants of the Seventy-fourth Hunger Games.,joy
+The Hunger Games,25,184,Claudius Templesmith,The earlier revision has been revoked.,joy,The earlier revision has been revoked.,neutral
+The Hunger Games,25,184,Claudius Templesmith,Closer examination of the rule book has revealed that only one winner may be allowed.,neutral,"Closer examination of the rule book has disclosed that only one winner may be allowed,",neutral
+The Hunger Games,25,184,Claudius Templesmith,"Good luck, and may the odds be ever in your favor.",neutral,Good luck and may the odds be ever in your favor.,neutral
+The Hunger Games,25,184,Peeta,"If you think about it, it's not that surprising.",uncertain,"If you think about it, it’s not that surprising,",surprise
+The Hunger Games,25,184,Katniss,Then you shoot me!,anger,"Then you shoot me,",anger
+The Hunger Games,25,184,Katniss,On the count of three?,uncertain,On the count of three?,neutral
+The Hunger Games,25,184,Peeta,I want everyone to see.,anger,"I want everyone to see,",neutral
+The Hunger Games,26,197,Haymitch,The Capitol's furious about what you did in the Arena.,anger,Word is the Capitol’s furious about you showing them up in the arena.,anger
+The Hunger Games,26,197,Katniss,Did you tell Peeta this?,surprise,Did you tell Peeta this?,surprise
+The Hunger Games,27,199,Katniss,"I mean, at first I tried not to think about my feelings, honestly - because it only made things worse.",disgust,"I mean, until that point, I just tried not to think about what my feelings might be, honestly, because it was so confusing and it only made things worse if I actually cared about him.",disgust
+The Hunger Games,27,199,Katniss,"But at a certain point, everything changed.",disgust,"But then, in the tree, everything changed,",disgust
+The Hunger Games,27,199,Katniss,When I realized there was a chance I could keep him.,surprise,"there was a chance I could keep him,",neutral
+The Hunger Games,27,199,Caesar Flickerman,But that moment where you pulled out those berries.,neutral,The moment when you pulled out those berries.,surprise
+The Hunger Games,27,199,Caesar Flickerman,What was going through your mind then?,surprise,What was going on in your mind . . .,surprise
+The Hunger Games,27,199,Katniss,I guess I just... couldn't bear the thought of being without him.,sadness,couldn’t bear the thought of . . .,uncertain
+The Hunger Games,27,201,Haymitch,Great job you two.,joy,"Great job, you two.",uncertain
+Catching Fire,1,12,Haymitch,What are you doing?,anger,What are you doing?,disgust
+Catching Fire,1,12,Katniss,You told me to wake you--,uncertain,"You told me to wake you an hour before the cameras come,",surprise
+Catching Fire,1,12,Haymitch,Why am I wet?,surprise,Why am I all wet?,surprise
+Catching Fire,1,12,Katniss,"If you want to be babied, you should've asked Peeta.",neutral,"Look, if you wanted to be babied, you should have asked Peeta.",neutral
+Catching Fire,1,12,Haymitch,Asked you to wake me without giving me pneumonia.,neutral,"Asked you to wake me without giving me pneumonia,",neutral
+Catching Fire,1,12,Katniss,No. I ate at the Hob.,neutral,"No, I ate at the Hob,",neutral
+Catching Fire,1,12,Haymitch,You two got a lot of warming up to do before show time.,fear,You two have got a lot of warming up to do before showtime.,neutral
+Catching Fire,1,12,Katniss,"Take a bath, Haymitch.",neutral,"Take a bath, Haymitch.",neutral
+Catching Fire,2,14,President Snow,We'll make this simpler if we agree not to lie to each other.,joy,"I think we’ll make this whole situation a lot simpler by agreeing not to lie to each other,",uncertain
+Catching Fire,2,14,Katniss,"Yes, I think that would save time.",neutral,"Yes, I think that would save time.",surprise
+Catching Fire,2,14,President Snow,My advisors were concerned you'd be difficult.,neutral,"My advisors were concerned you would be difficult, but you’re not planning on being difficult, are you?",surprise
+Catching Fire,2,14,President Snow,"But you're not planning on being difficult, are you?",fear,"My advisors were concerned you would be difficult, but you’re not planning on being difficult, are you?",surprise
+Catching Fire,2,14,President Snow,That's what I told them.,neutral,That’s what I told them.,neutral
+Catching Fire,2,14,President Snow,--such lengths to preserve her life won't be interested in throwing it away.,neutral,I said any girl who goes to such lengths to preserve her life isn’t going to be interested in throwing it away with both hands.,neutral
+Catching Fire,2,14,President Snow,And then there's her family to think of.,neutral,And then there’s her family to think of.,neutral
+Catching Fire,2,14,President Snow,"I have a problem, Miss Everdeen.",uncertain,"I have a problem, Miss Everdeen,",neutral
+Catching Fire,2,14,President Snow,A problem that began the moment you revealed those poison berries in the arena.,neutral,A problem that began the moment you pulled out those poisonous berries in the arena.,uncertain
+Catching Fire,2,14,President Snow,"If the head Gamemaker, Seneca Crane, had had any brains he'd have blown you to dust, then and there, but he had an unfortunate sentimental streak, so here you are.",sadness,"If the Head Gamemaker, Seneca Crane, had had any brains, he’d have blown you to dust right then.",neutral
+Catching Fire,2,14,President Snow,I expect you can guess where he is?,uncertain,Can you guess where he is?,uncertain
+Catching Fire,2,14,President Snow,After that fiasco there was nothing left to do but let you play out your little scenario.,neutral,"After that, there was nothing to do but let you play out your little scenario.",neutral
+Catching Fire,2,14,President Snow,"And you were very good, that whole love crazed besotted schoolgirl routine.",neutral,"And you were pretty good, too, with the love-crazed schoolgirl bit.",neutral
+Catching Fire,2,14,President Snow,You convinced the people in the Capitol.,uncertain,The people in the Capitol were quite convinced.,neutral
+Catching Fire,2,14,President Snow,"Unfortunately, not everyone in the districts fell for it.",neutral,"Unfortunately, not everyone in the districts fell for your act,",neutral
+Catching Fire,2,14,President Snow,"You don't know but in several of them, people viewed your little trick with the berries as an act of defiance, not an act of love.",neutral,"In several of them, however, people viewed your little trick with the berries as an act of defiance, not an act of love.",neutral
+Catching Fire,2,14,President Snow,"And if a girl from District 12, of all places, can defy the Capitol and walk away unharmed, what is to prevent them from doing the same - what is to prevent, say, an uprising...?",neutral,"And if a girl from District Twelve of all places can defy the Capitol and walk away unharmed, what is to stop them from doing the same?",anger
+Catching Fire,2,14,Katniss,I never meant to start any... uprisings.,neutral,"I didn’t mean to start any uprisings,",neutral
+Catching Fire,2,14,President Snow,Your mother made these...?,neutral,Your mother made these?,uncertain
+Catching Fire,2,14,President Snow,"Tell me, at what point did he realize the depth of your indifference to him?",neutral,At what point did he realize the exact degree of your indifference?,uncertain
+Catching Fire,2,14,Katniss,Why don't you just kill me now?,surprise,Why don’t you just kill me now?,anger
+Catching Fire,2,14,President Snow,"Aim higher, convince me.",neutral,How can I aim higher?,surprise
+Catching Fire,3,22,Effie,"We're on a schedule, my children!",anger,We’re on a schedule!,neutral
+Catching Fire,4,26,Katniss,I'm not in the mood for a lecture.,uncertain,"I’m not in the mood for a lecture,",anger
+Catching Fire,4,26,Katniss,I thought you were Haymitch.,disgust,"I thought you were Haymitch,",neutral
+Catching Fire,4,26,Peeta,"Then maybe, just maybe, we could take a shot at just being friends.",neutral,"So I thought if I stopped being so, you know, wounded, we could take a shot at just being friends,",neutral
+Catching Fire,4,26,Peeta,Like... what's your favorite color?,surprise,but I don’t know what your favorite color is?,surprise
+Catching Fire,4,27,Effie,You'd think we're all criminals!,anger,"Really, you’d think we were all criminals,",neutral
+Catching Fire,4,35,Katniss,"I only spoke to him one time, just long enough for him to spare my life.",neutral,Just long enough for him to spare my life.,neutral
+Catching Fire,4,35,Katniss,I see her in the flowers that grow in the meadow by my house.,neutral,I see her in the yellow flowers that grow in the Meadow by my house.,joy
+Catching Fire,4,35,Katniss,"I see her in my sister, Prim.",neutral,"But most of all, I see her in my sister, Prim.",neutral
+Catching Fire,5,37,Katniss,To calm things down.,neutral,Calm things down.,neutral
+Catching Fire,5,37,Peeta,And I just made things worse...,disgust,"Then I made things worse, too.",disgust
+Catching Fire,5,49,Katniss,I thought that's what he wanted.,neutral,"I thought he wanted it, anyway,",neutral
+Catching Fire,6,57,Octavia,So you can go on eating.,neutral,"Of course, so you can keep eating,",uncertain
+Catching Fire,6,58,Plutarch,... it starts at Midnight.,neutral,It starts at midnight.,neutral
+Catching Fire,7,66,Katniss,President Snow threatened to have you killed.,fear,"President Snow personally threatened to have you killed,",fear
+Catching Fire,7,66,Katniss,"Well, he didn't actually give me a copy of the list.",neutral,"Well, he didn’t actually give me a copy of the list.",surprise
+Catching Fire,7,66,Katniss,But it's a good guess it includes both our families.,neutral,"But it’s a good guess it includes both our families,",neutral
+Catching Fire,7,66,Katniss,"You said yourself you thought we could do it, the morning of the reaping.",neutral,You said yourself you thought that we could do it!,anger
+Catching Fire,7,66,Gale,Let's go and never come back!,anger,Let’s get out of here and never come back!,anger
+Catching Fire,7,66,Katniss,And you know what you are to me!,anger,you know what you are to me.,anger
+Catching Fire,7,66,Katniss,I'm sorry-- I can't think about anyone that way right now.,uncertain,"Gale, I can’t think about anyone that way now.",uncertain
+Catching Fire,7,66,Katniss,"All I can think about every day, every waking minute since the reaping, is how afraid I am.",fear,"All I can think about, every day, every waking minute since they drew Prim’s name at the reaping, is how afraid I am.",fear
+Catching Fire,7,66,Katniss,There's no room for anything else.,fear,And there doesn’t seem to be room for anything else.,fear
+Catching Fire,7,66,Katniss,"But if we could get away from here, somewhere safe, maybe I could be different.",neutral,"If we could get somewhere safe, maybe I could be different.",fear
+Catching Fire,7,66,Gale,I don't think he can afford to kill you.,surprise,I don’t think he can afford to kill you.,uncertain
+Catching Fire,7,66,Gale,What did you see?,surprise,What did you see?,surprise
+Catching Fire,7,66,Katniss,People were in the streets.,neutral,People in the streets —,neutral
+Catching Fire,7,66,Katniss,"There were fires and the Peacekeepers were gunning people down, but the people were...",neutral,"There was a crowd, and fires, and the Peacekeepers were gunning people down but they were fighting back. . . .",uncertain
+Catching Fire,7,66,Katniss,"If I'd just eaten those berries, none of this would've happened.",neutral,"If I had just killed myself with those berries, none of this would’ve happened.",anger
+Catching Fire,7,66,Gale,Send their kids to the Reaping?,uncertain,Send their kids to the reaping?,uncertain
+Catching Fire,7,66,Gale,You haven't hurt people-- you've given them an opportunity.,neutral,You haven’t hurt people — you’ve given them an opportunity.,neutral
+Catching Fire,7,66,Gale,They just have to be brave enough to take it.,neutral,They just have to be brave enough to take it.,neutral
+Catching Fire,7,66,Gale,There's already talk in the mines.,neutral,There’s already been talk in the mines.,neutral
+Catching Fire,7,66,Gale,People want to fight.,neutral,People who want to fight.,neutral
+Catching Fire,7,66,Gale,And what about the other families?,anger,"What about the other families, Katniss?",uncertain
+Catching Fire,7,66,Gale,You could do so much--,neutral,You could do so much.,disgust
+Catching Fire,7,75,Old Lady,"Get out of here, girl.",anger,"Get out of here, girl.",anger
+Catching Fire,8,77,Gale,Thought you'd be gone by now.,neutral,"Thought you’d be gone by now,",neutral
+Catching Fire,8,77,Katniss,I'm not going anywhere.,neutral,I’m not going anywhere.,anger
+Catching Fire,8,77,Katniss,"I'm going to stay right here, cause all kinds of trouble.",neutral,I’m going to stay right here and cause all kinds of trouble.,fear
+Catching Fire,9,79,Peeta,I'll look after him.,neutral,"I’ll look after him now,",neutral
+Catching Fire,12,81,President Snow,This is the seventy-fifth year of the Hunger Games.,neutral,"That’s right, this year will be the seventy-fifth anniversary of the Hunger Games, and that means it’s time for our third Quarter Quell!",joy
+Catching Fire,12,86,President Snow,"On the 50th anniversary, as a reminder that two rebels died for every Capitol citizen, each District was required to send twice the Tributes to the arena.",neutral,"as a reminder that two rebels died for each Capitol citizen, every district was required to send twice as many tributes.",neutral
+Catching Fire,12,88,President Snow,"""As a reminder that even the strongest cannot overcome the power of the Capitol, on this 3rd Quarter Quell Games, the male and female tributes are to be reaped...""",neutral,"On the seventy-fifth anniversary, as a reminder to the rebels that even the strongest among them cannot overcome the power of the Capitol, the male and female tributes will be reaped from their existing pool of victors.",neutral
+Catching Fire,12,89,President Snow,Are to be reaped from the existing pool of victors in each District.,uncertain,Existing pool of victors?,surprise
+Catching Fire,12,89,Prim,"What does he mean, ""existing pool?""",sadness,Existing pool of victors?,surprise
+Catching Fire,13,94,Haymitch,"Finally did the math, huh?",uncertain,"Finally did the math, did you, sweetheart?",surprise
+Catching Fire,13,94,Haymitch,And now you're here to what?,surprise,And now you’re here to ask me . . .,surprise
+Catching Fire,13,94,Haymitch,You could live a hundred lifetimes and not deserve that boy.,anger,"You could live a hundred lifetimes and not deserve him, you know,",disgust
+Catching Fire,13,94,Katniss,"It'd be bad for you, wouldn't it?",fear,"It’d be bad for you in the arena, wouldn’t it?",uncertain
+Catching Fire,13,94,Haymitch,"Oh, I think we can count on it being unbearable wherever I am.",disgust,"Oh, I think we can count on it being unbearable wherever I am.",disgust
+Catching Fire,13,95,Gale,We should have gone when you said.,neutral,"We should have gone when you said,",fear
+Catching Fire,15,108,Finnick,"They're supposed to be for the horses, but who cares about them?",neutral,"They’re supposed to be for the horses, but who cares?",neutral
+Catching Fire,15,108,Finnick,They've got years to eat sugar.,neutral,"They’ve got years to eat sugar, whereas you and I . . .",neutral
+Catching Fire,15,108,Finnick,"Whereas you and I... well, if we see something sweet, we better grab it.",neutral,"well, if we see something sweet, we better grab it quick.",neutral
+Catching Fire,15,108,Katniss,"No thanks, but I'd love to borrow your outfit sometime, though.",joy,"I’d love to borrow your outfit sometime, though.",joy
+Catching Fire,15,108,Finnick,What happened to your pretty little-girl dresses?,fear,What happened to the pretty little-girl dresses?,fear
+Catching Fire,15,108,Finnick,You could have made out like a bandit in the Capitol.,disgust,You could have made out like a bandit in the Capitol.,uncertain
+Catching Fire,15,108,Finnick,"Jewels, money, anything you wanted.",disgust,"Jewels, money, anything you wanted.",disgust
+Catching Fire,15,108,Katniss,I don't like jewels and I have more money than I need.,neutral,"I don’t like jewels, and I have more money than I need.",neutral
+Catching Fire,15,108,Katniss,"What do you spend all yours on anyway, Finnick?",neutral,"What do you spend all yours on, anyway, Finnick?",neutral
+Catching Fire,15,108,Finnick,"Oh, I haven't dealt with anything as common as money in years.",neutral,"Oh, I haven’t dealt in anything as common as money for years,",neutral
+Catching Fire,15,108,Katniss,Then how do people pay you for the pleasure of your company?,surprise,Then how do they pay you for the pleasure of your company?,surprise
+Catching Fire,15,108,Finnick,"What about you, Girl on Fire?",neutral,"What about you, girl on fire?",uncertain
+Catching Fire,15,108,Finnick,Any secrets worth my time?,neutral,Do you have any secrets worth my time?,anger
+Catching Fire,15,108,Katniss,I'm an open book.,neutral,"No, I’m an open book,",anger
+Catching Fire,15,108,Katniss,Everybody seems to know about my secrets before I know them myself.,neutral,Everybody seems to know my secrets before I know them myself.,neutral
+Catching Fire,15,108,Finnick,"Unfortunately, I think that's true.",uncertain,"Unfortunately, I think that’s true.",neutral
+Catching Fire,15,108,Finnick,Sorry you had to cancel your wedding.,sadness,Sorry you have to cancel your wedding.,sadness
+Catching Fire,15,108,Finnick,I know how devastating that must be for you.,sadness,I know how devastating that must be for you.,sadness
+Catching Fire,15,108,Cinna,No waving and smiling this time.,neutral,"When you’re on the chariot this time, no waving, no smiling.",neutral
+Catching Fire,15,108,Katniss,"Finally, something I'll be good at.",neutral,"Finally something I’ll be good at,",neutral
+Catching Fire,16,115,Peeta,You want us in the pack?,neutral,You mean you want us in the Career pack this year?,surprise
+Catching Fire,16,115,Haymitch,Choose who you like.,neutral,Choose who you like.,neutral
+Catching Fire,16,117,Wiress,By the corner of the table...,neutral,There by the corner of the table.,neutral
+Catching Fire,16,117,Katniss,I shot an arrow at them last year.,neutral,Last year I shot an arrow at them during my private training session.,uncertain
+Catching Fire,16,121,Peeta,They saw her shoot.,joy,"They saw her shoot,",neutral
+Catching Fire,16,121,Haymitch,I'll tell them you're still making up your mind.,anger,I’ll tell everybody you’re still making up your mind.,neutral
+Catching Fire,16,122,Katniss,... How are we going to kill these people?,surprise,"How are we going to kill these people, Peeta?",fear
+Catching Fire,17,127,Seeder,"If President Snow is so powerful, why can't he change the Quell?",neutral,"So if he’s all-powerful, why doesn’t he change the Quell?",disgust
+Catching Fire,17,128,Katniss,Will I be twirling this year?,uncertain,Will I be twirling again?,neutral
+Catching Fire,17,129,Johanna,Make him pay for it.,anger,"Make him pay for it, okay?",neutral
+Catching Fire,17,129,Caesar Flickerman,This is obviously an emotional night for all of us...,uncertain,"So, Katniss, obviously this is a very emotional night for everyone.",uncertain
+Catching Fire,18,131,Peeta,If it weren't for the baby!,surprise,if it weren’t for the baby.,anger
+Catching Fire,18,132,Haymitch,"When you're in the Arena, remember who the real enemy is.",neutral,"You just remember who the enemy is,",neutral
+Catching Fire,18,139,Cinna,"Remember, girl on fire.",neutral,"Remember, girl on fire,",neutral
+Catching Fire,18,139,Cinna,I'm still betting on you.,neutral,I’m still betting on you.,neutral
+Catching Fire,19,142,Finnick,Don't trust One and Two.,disgust,"Don’t trust One and Two,",disgust
+Catching Fire,19,142,Finnick,Grab what you can and let's get out of here.,neutral,Grab what you want and let’s go!,neutral
+Catching Fire,19,142,Finnick,Not in your condition.,neutral,"Not in your condition,",neutral
+Catching Fire,19,142,Finnick,She's one of two people in the world who actually likes me.,uncertain,She’s one of the few people who actually likes me.,joy
+Catching Fire,19,144,Peeta,Let's keep moving and find some water.,neutral,Let’s keep moving.,neutral
+Catching Fire,20,147,Peeta,There's a force field up ahead.,neutral,There’s a force field up ahead.,neutral
+Catching Fire,20,149,Peeta,Seems to be working now.,surprise,"Well, it seems to be working now,",fear
+Catching Fire,20,150,Finnick,Guess we'll find out.,neutral,"I guess we’ll find out,",neutral
+Catching Fire,21,155,Peeta,You got the spile?,anger,Have you got the spile?,neutral
+Catching Fire,21,159,Katniss,I'm sorry about Mags.,sadness,"I’m sorry, Mags.",sadness
+Catching Fire,22,159,Peeta,She walked right into the fog.,neutral,"She kissed him and walked right into the poison,",uncertain
+Catching Fire,22,162,Johanna,Turned out to be blood.,neutral,"But when it started coming down, it turned out to be blood.",neutral
+Catching Fire,22,162,Johanna,That's when Blight hit the force field.,uncertain,That’s when Blight hit the force field.,neutral
+Catching Fire,22,162,Johanna,"He wasn't much, but he was from home.",uncertain,"Yeah, well, he wasn’t much, but he was from home,",neutral
+Catching Fire,22,163,Johanna,How'd you lose Mags?,surprise,How’d you lose Mags?,surprise
+Catching Fire,22,163,Katniss,She kissed him and walked right into it.,neutral,"She kissed him and walked right into the poison,",uncertain
+Catching Fire,22,163,Johanna,She was Finnick's mentor.,neutral,"She was Finnick’s mentor, you know,",disgust
+Catching Fire,22,163,Johanna,"Half his family, basically.",neutral,"She was half his family,",neutral
+Catching Fire,22,163,Johanna,You and Nuts can guard.,neutral,"You and Nuts can guard together,",neutral
+Catching Fire,23,164,Katniss,"At ten, the wave comes from over there.",neutral,"And at ten, the wave.",fear
+Catching Fire,23,164,Peeta,The tail points to twelve.,neutral,The tail points at twelve.,neutral
+Catching Fire,23,164,Peeta,"So twelve to one, lightning.",neutral,Twelve to one is the lightning zone.,neutral
+Catching Fire,23,164,Katniss,"And ten to eleven, the wave...",neutral,"And ten to eleven is the wave,",neutral
+Catching Fire,23,168,Johanna,Let's get off this stinking island.,surprise,"Let’s get off this stinking island,",uncertain
+Catching Fire,24,170,Katniss,They're playing a trick!,uncertain,"They’re playing a trick on us,",neutral
+Catching Fire,24,171,Johanna,They can't hurt me.,surprise,They can’t hurt me.,neutral
+Catching Fire,24,171,Johanna,There's no one left I love.,fear,"There’s no one left I love,",uncertain
+Catching Fire,24,172,Johanna,The girl Mags volunteered for.,neutral,She was the girl Mags volunteered for.,neutral
+Catching Fire,24,172,Johanna,She won five years ago.,neutral,"She won about five years ago,",neutral
+Catching Fire,25,173,Beetee,What happens at Noon and Midnight?,neutral,What happens exactly at noon and at midnight?,neutral
+Catching Fire,25,174,Beetee,Because I invented it.,surprise,"Because I invented it,",surprise
+Catching Fire,25,174,Katniss,"If it fails, no harm done.",neutral,"If it fails, there’s no harm done.",neutral
+Catching Fire,25,174,Johanna,Better than hunting them down.,anger,"It’s better than hunting them down in the jungle, anyway.",neutral
+Catching Fire,25,175,Katniss,I think it's time we took off.,neutral,"I think it’s time we took off,",neutral
+Catching Fire,25,181,Katniss,That means it's eleven.,neutral,That means it’s eleven o’clock.,neutral
+Catching Fire,26,182,Beetee,Head for the tree in the two o'clock sector.,neutral,Head for the tree in the one-to-two-o’clock sector.,neutral
+Catching Fire,26,182,Peeta,I'll go as a guard.,neutral,"I want to go with them as a guard,",neutral
+Catching Fire,26,182,Katniss,See you at midnight.,neutral,I’ll see you at midnight.,neutral
+Catching Fire,26,187,Peeta,Get away from the tree!,anger,I’ve got to get away from this tree and —,sadness
+Catching Fire,26,189,Finnick,"Katniss, remember who the enemy is!",neutral,"You just remember who the enemy is,",uncertain
+Catching Fire,27,199,Haymitch,"So, you and a syringe against the Capitol?",neutral,So it’s you and a syringe against the Capitol?,uncertain
+Catching Fire,27,199,Haymitch,"See, this is why no one lets you make the plans.",anger,"See, this is why no one lets you make the plans.",neutral
+Catching Fire,27,199,Plutarch,"While you live, the revolution thrives.",neutral,"While you live, the revolution lives.",neutral
+Catching Fire,27,200,Gale,I got them out in time.,neutral,"I got them out in time,",neutral
+Catching Fire,27,200,Gale,After the games... they sent in planes.,neutral,"After the Games, they sent in planes.",neutral
+Mockingjay,1,Part 1,Katniss,My name is Katniss Everdeen.,neutral,My name is Katniss Everdeen.,neutral
+Mockingjay,1,Part 1,Katniss,My home is District 12.,neutral,My home is District 12.,neutral
+Mockingjay,1,Part 1,Katniss,I was in the Hunger Games.,neutral,I was in the Hunger Games.,fear
+Mockingjay,1,Part 1,Plutarch,"Katniss, President Alma Coin.",uncertain,"But not Alma Coin, the president of 13, who just watches.",neutral
+Mockingjay,1,Part 1,President Coin,Maybe you should have rescued the boy instead.,neutral,I told you we should have rescued the boy first.,neutral
+Mockingjay,2,Part 1,Caesar Flickerman,It costs your life.,neutral,"It costs your life,",disgust
+Mockingjay,2,Part 1,Peeta,I think it costs more than your life.,neutral,It costs a lot more than your life.,neutral
+Mockingjay,2,Part 1,Peeta,"I mean to murder innocent people, that costs everything that you are.",anger,To murder innocent people?,uncertain
+Mockingjay,2,Part 1,Peeta,So you hold on to that one wish.,anger,So you hold on to your wish.,neutral
+Mockingjay,2,Part 1,Peeta,And that night my wish was to save Katniss.,neutral,"And that last night, yes, my wish was to save Katniss.",neutral
+Mockingjay,2,Part 1,Peeta,And then they separated us and that’s when I lost her.,surprise,That's when I lost her.,sadness
+Mockingjay,2,Part 1,Peeta,And then the lightning hit and the whole force field around the arena just blew out.,surprise,"Then the lightning bolt hit the tree, and the force field around the arena...blew out.",uncertain
+Mockingjay,2,Part 1,Caesar Flickerman,"Yes, but, Peeta, Katniss is the one who blew it out.",surprise,"Katniss blew it out, Peeta,",surprise
+Mockingjay,2,Part 1,Peeta,"No, she didn’t know what she was doing.",surprise,She didn't know what she was doing.,surprise
+Mockingjay,2,Part 1,Peeta,We almost went extinct once before.,neutral,We almost went extinct fighting one another before.,neutral
+Mockingjay,2,Part 1,Peeta,And now our numbers are even fewer.,neutral,Now our numbers are even fewer.,neutral
+Mockingjay,2,Part 1,Peeta,Is this really what we wanna do?,surprise,Is this really what we want to do?,surprise
+Mockingjay,2,Part 1,Gale,He could have done a lot of damage tonight.,neutral,Peeta might have done a lot of damage tonight.,sadness
+Mockingjay,2,Part 1,Katniss,Why do you think he said that?,fear,Why do you think he said it?,fear
+Mockingjay,2,Part 1,Gale,Maybe he made some kind of deal to protect you.,neutral,My guess is he made some kind of deal to protect you.,neutral
+Mockingjay,3,Part 1,Prim,I’m good at keeping secrets.,neutral,I'm good at keeping secrets.,neutral
+Mockingjay,3,Part 1,Katniss,No one hates the Capitol more than me.,anger,The Capitol hates me.,anger
+Mockingjay,3,Part 1,Prim,I don’t think you know how important you are to them.,uncertain,"Katniss, I don't think you understand how important you are to the cause.",fear
+Mockingjay,3,Part 1,Prim,You could demand almost anything.,neutral,I think you could demand almost anything and they'd have to agree to it.,neutral
+Mockingjay,3,Part 1,Prim,They’d have to agree to it.,neutral,And they'd have to agree to it?,surprise
+Mockingjay,3,Part 1,Katniss,"I should wake you up more often, Little Duck.",neutral,"I should wake you up more often, little duck.",neutral
+Mockingjay,3,Part 1,Katniss,I’ve decided I’ll be your Mockingjay.,joy,I'll be your Mockingjay.,neutral
+Mockingjay,3,Part 1,Katniss,But I have some conditions.,joy,But I have some conditions.,neutral
+Mockingjay,3,Part 1,Katniss,No punishment will be inflicted.,neutral,"No form of punishment will be inflicted,",neutral
+Mockingjay,3,Part 1,Katniss,And the same goes for the other Tributes.,neutral,"The same goes for the other captured tributes, Johanna and Enobaria.",neutral
+Mockingjay,3,Part 1,Katniss,It’s not their fault you abandoned them in the arena.,neutral,It's not their fault you abandoned them in the arena.,anger
+Mockingjay,3,Part 1,Katniss,The Victors will be granted immunity.,joy,They'll be granted immunity!,neutral
+Mockingjay,3,Part 1,Katniss,And you will announce that in front of the entire population of 13.,neutral,I'll make Coin announce it in front of the entire population of Thirteen.,neutral
+Mockingjay,3,Part 1,Katniss,You will hold yourself and your government responsible or you will find another Mockingjay.,neutral,"You will hold yourself and your government responsible for their safety, or you'll find yourself another Mockingjay!",neutral
+Mockingjay,3,Part 1,Plutarch,Gunfire in the background.,neutral,"With the costume, gunfire in the background, just a hint of smoke.",neutral
+Mockingjay,3,Part 1,Plutarch,A hint of smoke.,neutral,"With the costume, gunfire in the background, just a hint of smoke.",neutral
+Mockingjay,3,Part 1,Katniss,My sister gets to keep her cat.,neutral,My family gets to keep our cat.,neutral
+Mockingjay,3,Part 1,Effie,He made Plutarch promise not to show you this until you’d decided to be The Mockingjay on your own.,neutral,He made me promise not to show you this book until you'd decided to be the Mockingjay on your own.,neutral
+Mockingjay,5,Part 1,Katniss,"People of Panem, we fight, we dare, we…",anger,"People of Panem, we fight, we dare, we end our hunger for justice!",uncertain
+Mockingjay,5,Part 1,Katniss,We dare to end this hunger for justice!,anger,"People of Panem, we fight, we dare, we end our hunger for justice!",uncertain
+Mockingjay,5,Part 1,Katniss,We dare to end this hunger for justice.,anger,"People of Panem, we fight, we dare, we end our hunger for justice!",uncertain
+Mockingjay,5,Part 1,Haymitch,"And that, my friends, is how a revolution dies.",neutral,"And that, my friends, is how a revolution dies.",neutral
+Mockingjay,5,Part 1,Katniss,We end this hunger for justice!,anger,"People of Panem, we fight, we dare, we end our hunger for justice!",uncertain
+Mockingjay,6,Part 1,Haymitch,Let’s everybody think of one incident where Katniss Everdeen genuinely moved you.,neutral,I want everyone to think of one incident where Katniss Everdeen genuinely moved you.,neutral
+Mockingjay,6,Part 1,Haymitch,Not where you were jealous of her hairstyle or her dress went up in flames or she made a halfway decent shot with an arrow.,neutral,"Not where you were jealous of her hairstyle, or her dress went up in flames or she made a halfway decent shot with an arrow.",neutral
+Mockingjay,6,Part 1,Haymitch,And not where Peeta made you like her.,neutral,Not where Peeta was making you like her.,neutral
+Mockingjay,6,Part 1,Haymitch,"No, I’d like you all to think of one moment where she made you feel something real.",neutral,I want to hear one moment where she made you feel something real.,neutral
+Mockingjay,6,Part 1,Effie,When she volunteered for her sister at the Reaping.,neutral,Volunteered for sister at reaping.,neutral
+Mockingjay,6,Part 1,Effie,When she sang that song for little Rue.,neutral,When she sang the song.,surprise
+Mockingjay,6,Part 1,Haymitch,Who didn’t get choked up at that?,uncertain,"Who didn't get choked up at that, right?",surprise
+Mockingjay,6,Part 1,Beetee,"When she chose Rue as an ally, as well.",neutral,When I took Rue on as an ally.,joy
+Mockingjay,6,Part 1,Haymitch,"Now, what do all these have in common?",neutral,"So, the question is, what do all of these have in common?",uncertain
+Mockingjay,6,Part 1,Gale,No one told her what to do.,neutral,No one told her what to do or say.,neutral
+Mockingjay,6,Part 1,Beetee,So maybe we should just leave her alone.,neutral,"So we should just leave you alone, right?",uncertain
+Mockingjay,6,Part 1,Haymitch,And wash her face.,neutral,"Wash her face,",neutral
+Mockingjay,6,Part 1,Plutarch,So what you’re suggesting is we toss her into combat?,uncertain,So unless you're suggesting we toss her into the middle of combat--,uncertain
+Mockingjay,6,Part 1,Haymitch,That is exactly what I’m suggesting.,neutral,"That's exactly what I'm suggesting,",neutral
+Mockingjay,6,Part 1,Haymitch,Put her in the field.,neutral,Put her out in the field and just keep the cameras rolling.,neutral
+Mockingjay,6,Part 1,Haymitch,It has to come from her.,neutral,It has to come from her.,neutral
+Mockingjay,6,Part 1,President Coin,We can’t guarantee her safety.,neutral,"Even if we're careful, we can't guarantee her safety,",neutral
+Mockingjay,6,Part 1,President Coin,And if you’re killed?,uncertain,And if you're killed?,uncertain
+Mockingjay,6,Part 1,Boggs,"It’s not that simple, Katniss.",neutral,"It's not that simple,",anger
+Mockingjay,6,Part 1,Katniss,Sounds like exactly what Peeta said and then you all called him a traitor.,surprise,"And you all called him a traitor,",neutral
+Mockingjay,7,Part 1,Paylor,"Well, we’ve got plenty of those.",neutral,"Well, we've got plenty of those,",neutral
+Mockingjay,7,Part 1,Paylor,"We have a mass grave a few blocks west, but, I can’t spare the manpower to move them yet.",neutral,"We've got a mass grave started a few blocks west of here, but I can't spare the manpower to move them yet,",disgust
+Mockingjay,7,Part 1,Paylor,I think it’s better than leaving them to die.,uncertain,"I think it's slightly better than leaving them to die,",neutral
+Mockingjay,7,Part 1,Gale,That’s not what I meant.,uncertain,"That's not what I meant,",neutral
+Mockingjay,7,Part 1,Paylor,"Well, that’s my only other option.",neutral,"Well, currently that's my other option.",neutral
+Mockingjay,7,Part 1,Boggs,Just let them see your face.,uncertain,Just let them see you.,fear
+Mockingjay,7,Part 1,Gale,Your mom’s gonna be proud of you when she sees the footage.,uncertain,"Your mother's going to be very proud when she sees the footage,",uncertain
+Mockingjay,7,Part 1,Boggs,Incoming bombers from the north.,neutral,"Incoming bombers,",
+Mockingjay,7,Part 1,Katniss,They’re targeting the hospital.,neutral,They're targeting the hospital!,uncertain
+Mockingjay,7,Part 1,Katniss,I want the rebels to know that I’m alive.,neutral,I want to tell the rebels that I am alive.,neutral
+Mockingjay,7,Part 1,Katniss,"That I’m in District 8 where the Capitol just bombed a hospital filled with unarmed men, women and children.",neutral,"That I'm right here in District Eight, where the Capitol has just bombed a hospital full of unarmed men, women, and children.",neutral
+Mockingjay,7,Part 1,Katniss,And there will be no survivors.,fear,There will be no survivors.,neutral
+Mockingjay,7,Part 1,Katniss,Because we know who they are and what they do.,neutral,Because you know who they are and what they do.,uncertain
+Mockingjay,7,Part 1,Katniss,This is what they do!,anger,This is what they do!,fear
+Mockingjay,7,Part 1,Katniss,And we must fight back.,anger,And we must fight back!,fear
+Mockingjay,7,Part 1,Katniss,I have a message for President Snow.,anger,President Snow says he's sending us a message?,anger
+Mockingjay,7,Part 1,Katniss,You can torture us and bomb us and burn our districts to the ground.,anger,"You can torture us and bomb us and burn our districts to the ground, but do you see that?",uncertain
+Mockingjay,7,Part 1,Katniss,"And if we burn, you burn with us!",anger,"And if we burn, you burn with us!",anger
+Mockingjay,7,Part 1,Katniss,We know who they are and what they do.,anger,Because you know who they are and what they do.,uncertain
+Mockingjay,7,Part 1,Katniss,This is what they do!,anger,This is what they do!,fear
+Mockingjay,7,Part 1,Katniss,And we must fight back.,anger,And we must fight back!,fear
+Mockingjay,7,Part 1,Katniss,You can torture us and bomb us and burn our districts to the ground.,anger,"You can torture us and bomb us and burn our districts to the ground, but do you see that?",uncertain
+Mockingjay,7,Part 1,Katniss,"And if we burn, you burn with us!",anger,"And if we burn, you burn with us!",anger
+Mockingjay,7,Part 1,District Workers,"If we burn, you burn with us!",anger,"And if we burn, you burn with us!",anger
+Mockingjay,8,Part 1,Peeta,I think they’re using her to whip up the rebels.,neutral,To whip up the rebels.,neutral
+Mockingjay,8,Part 1,Peeta,I doubt she even knows what’s happening.,surprise,I doubt she even really knows what's going on in the war.,neutral
+Mockingjay,8,Part 1,Peeta,And what’s really at stake.,neutral,What's at stake.,neutral
+Mockingjay,8,Part 1,Peeta,"Don’t be a fool, Katniss.",anger,"Don't be a fool, Katniss.",anger
+Mockingjay,8,Part 1,Peeta,"And ask yourself, can you trust the people you’re working with?",uncertain,"Ask yourself, do you really trust the people you're working with?",neutral
+Mockingjay,9,Part 1,Cressida,"Without you, there would be no District 12.",neutral,"If we had, would District 12 still be there?",uncertain
+Mockingjay,9,Part 1,Gale,This is where you kissed me.,uncertain,This is where you kissed me.,neutral
+Mockingjay,9,Part 1,Gale,I’d have to be dead to forget that.,surprise,Have to be dead to forget.,surprise
+Mockingjay,9,Part 1,Gale,Maybe not even then.,surprise,"Maybe even not then,",neutral
+Mockingjay,9,Part 1,Gale,That’s the only way that I can get your attention.,sadness,That's the only way I get your attention.,neutral
+Mockingjay,9,Part 1,Katniss,Where they strung up a man,surprise,"Are you, are you Coming to the tree Where they strung up a man they say murdered three.",neutral
+Mockingjay,9,Part 1,Katniss,If we met at midnight in the hanging tree,surprise,Strange things did happen here No stranger would it be If we met up at midnight in the hanging tree.,surprise
+Mockingjay,9,Part 1,Katniss,Where a dead man called out for his love to flee,uncertain,"Are you, are you Coming to the tree Where the dead man called out for his love to flee.",surprise
+Mockingjay,9,Part 1,Katniss,If we met at midnight in the hanging tree,surprise,Strange things did happen here No stranger would it be If we met up at midnight in the hanging tree.,surprise
+Mockingjay,9,Part 1,Katniss,Where I told you to run so we’d both be free,surprise,"Are you, are you Coming to the tree Where I told you to run, so we'd both be free.",neutral
+Mockingjay,9,Part 1,Katniss,If we met at midnight in the hanging tree,surprise,Strange things did happen here No stranger would it be If we met up at midnight in the hanging tree.,surprise
+Mockingjay,9,Part 1,Katniss,Wear a necklace of hope side by side with me,uncertain,"Are you, are you Coming to the tree Wear a necklace of rope, side by side with me.",neutral
+Mockingjay,9,Part 1,All,Where they strung up a man they say who murdered three,uncertain,"Are you, are you Coming to the tree Where they strung up a man they say murdered three.",neutral
+Mockingjay,9,Part 1,All,If we met at midnight in the hanging tree,surprise,Strange things did happen here No stranger would it be If we met up at midnight in the hanging tree.,surprise
+Mockingjay,9,Part 1,All,Where a dead man called out for his love to flee,uncertain,"Are you, are you Coming to the tree Where the dead man called out for his love to flee.",surprise
+Mockingjay,9,Part 1,All,If we met at midnight in the hanging tree,surprise,Strange things did happen here No stranger would it be If we met up at midnight in the hanging tree.,surprise
+Mockingjay,9,Part 1,Katniss,"Oh, what have they done to you?",anger,What have they done to him?,uncertain
+Mockingjay,9,Part 1,Katniss,Where a dead man called out for his love to flee,uncertain,"Are you, are you Coming to the tree Where the dead man called out for his love to flee.",surprise
+Mockingjay,9,Part 1,Peeta,How will this end?,uncertain,Katniss...how do you think this will end?,neutral
+Mockingjay,9,Part 1,Peeta,What will be left?,neutral,What will be left?,surprise
+Mockingjay,9,Part 1,Peeta,No one is safe now.,uncertain,No one is safe.,surprise
+Mockingjay,9,Part 1,Peeta,And in District 13 you’ll be dead by morning.,uncertain,Dead by morning!,uncertain
+Mockingjay,10,Part 1,District 13 Announcer,Continue to the Supply Station and claim one pack for each member of your compartment.,neutral,2. Go to the Supply Station and secure one pack for each member of your Compartment.,neutral
+Mockingjay,10,Part 1,Katniss,She went back for the cat.,surprise,She went back for him!,surprise
+Mockingjay,10,Part 1,Katniss,What were you thinking?,surprise,What were you thinking?,surprise
+Mockingjay,10,Part 1,Prim,They’re training me to be a doctor.,neutral,I think they're going to train me to be a doctor.,neutral
+Mockingjay,10,Part 1,Katniss,They’d be stupid not to.,anger,They'd be stupid not to.,uncertain
+Mockingjay,11,Part 1,Finnick,"After your first Games, I thought the whole romance was an act.",surprise,"After your first Games, I thought the whole romance was an act on your part.",surprise
+Mockingjay,11,Part 1,Finnick,We all expected you to continue that strategy.,neutral,We all expected you'd continue that strategy.,surprise
+Mockingjay,11,Part 1,Finnick,I’m not saying in what way.,fear,I'm not saying in what way.,neutral
+Mockingjay,11,Part 1,Finnick,Maybe you don’t even know yourself.,neutral,Maybe you don't know yourself.,neutral
+Mockingjay,11,Part 1,Finnick,But anyone paying attention can see it.,neutral,"But anyone paying attention could see how much you care about him,",neutral
+Mockingjay,11,Part 1,Finnick,I drag myself outta nightmares and there’s no relief in waking up.,uncertain,I drag myself out of nightmares each morning and find there's no relief in waking.,fear
+Mockingjay,11,Part 1,Finnick,But it’s better not to give in to it.,fear,Better not to give in to it.,fear
+Mockingjay,11,Part 1,Finnick,Takes 10 times longer to put yourself back together than it does to fall apart.,neutral,It takes ten times as long to put yourself back together as it does to fall apart.,neutral
+Mockingjay,11,Part 1,Cressida,“13 is alive and well and so am I.”,neutral,'Thirteen's alive and well and so am I.',neutral
+Mockingjay,11,Part 1,Cressida,“13 is alive and well and so am I.”,neutral,'Thirteen's alive and well and so am I.',neutral
+Mockingjay,12,Part 1,Finnick,President Snow used to sell me.,neutral,"President Snow used to...sell me...my body, that is,",uncertain
+Mockingjay,12,Part 1,Finnick,I wasn’t the only one.,neutral,I wasn't the only one.,neutral
+Mockingjay,12,Part 1,Finnick,"If a Victor is considered desirable, the President gives them as a reward or allows people to buy them.",neutral,"If a victor is considered desirable, the president gives them as a reward or allows people to buy them for an exorbitant amount of money.",neutral
+Mockingjay,12,Part 1,Finnick,"If you refuse, he kills someone you love.",neutral,"If you refuse, he kills someone you love.",anger
+Mockingjay,12,Part 1,Finnick,"To make themselves feel better, my patrons would make presents of money or jewelry.",neutral,"To make themselves feel better, my patrons would make presents of money or jewelry, but I found a much more valuable form of payment.",joy
+Mockingjay,12,Part 1,Finnick,But I found a much more valuable form of payment.,neutral,"To make themselves feel better, my patrons would make presents of money or jewelry, but I found a much more valuable form of payment.",joy
+Mockingjay,12,Part 1,Finnick,"But the biggest secrets are about our good President, Coriolanus Snow.",disgust,"And now, on to our good President Coriolanus Snow,",uncertain
+Mockingjay,12,Part 1,Finnick,Such a young man when he rose to power.,neutral,Such a young man when he rose to power.,neutral
+Mockingjay,12,Part 1,Finnick,Such a clever one to keep it.,neutral,Such a clever one to keep it.,neutral
+Mockingjay,12,Part 1,Finnick,"How, you may ask, did he do it?",surprise,"How, you must ask yourself, did he do it?",surprise
+Mockingjay,12,Part 1,Finnick,"But antidotes don’t always work, which is why he wears roses that reek of perfume.",disgust,They say that's why he wears the roses that reek of perfume.,disgust
+Mockingjay,12,Part 1,Finnick,Help cover the scent of blood from sores in his mouth that will never heal.,disgust,They say it's to cover the scent of blood from the mouth sores that will never heal.,disgust
+Mockingjay,12,Part 1,Finnick,The perfect weapon for a snake.,uncertain,The perfect weapon for a snake.,uncertain
+Mockingjay,12,Part 1,Boggs,You should be there when he wakes up.,neutral,You should be there when he wakes.,neutral
+Mockingjay,13,Part 1,Prim,But you can reverse it?,surprise,"But you can reverse it, right?",neutral
+Mockingjay,13,Part 2,Peeta,My family hasn’t come to see me.,sadness,Why hasn't my family come to see me?,uncertain
+Mockingjay,13,Part 2,Peeta,"She’s a liar, Prim.",anger,She's a liar!,anger
+Mockingjay,13,Part 2,Peeta,She’s a mutt that The Capitol created to destroy us!,anger,She's some kind of mutt the Capitol created to use against the rest of us!,anger
+Mockingjay,14,Part 2,Katniss,That you don’t have to be jealous of him anymore.,anger,That you don't have to be jealous of him anymore?,anger
+Mockingjay,14,Part 2,Gale,No. I don’t stand a chance if he doesn’t get better.,anger,I don't stand a chance if he doesn't get better.,neutral
+Mockingjay,14,Part 2,Gale,You’ll never let him go.,neutral,You'll never be able to let him go.,neutral
+Mockingjay,14,Part 2,Gale,What’s goin’ on in your head?,anger,What's going on in your head?,surprise
+Mockingjay,14,Part 2,Gale,That’s like kissing someone who’s drunk.,disgust,Then it's like kissing someone who's drunk.,disgust
+Mockingjay,14,Part 2,Gale,Would it be enough to disable the fortress… instead of taking it?,uncertain,Or would it be enough to disable it?,neutral
+Mockingjay,14,Part 2,Lyme,What do you have in mind?,neutral,What do you have in mind?,neutral
+Mockingjay,14,Part 2,Gale,You make it impossible for them to launch their hovercraft.,uncertain,Make it impossible for them to send out their hovercraft.,neutral
+Mockingjay,15,Part 2,Boggs,They should be given a chance to surrender.,neutral,"They should at least have a chance to surrender,",neutral
+Mockingjay,15,Part 2,President Coin,"I suggest we try the avalanche, but leave the train tunnel alone.",neutral,I say we try to avalanche the mountain but leave the train tunnel alone.,neutral
+Mockingjay,15,Part 2,District 2 Man,Give me one reason I shouldn’t shoot you.,anger,Give me one reason I shouldn't shoot you.,anger
+Mockingjay,15,Part 2,Katniss,"I guess that’s the problem, isn’t it?",uncertain,"That's the problem, isn't it?",uncertain
+Mockingjay,15,Part 2,Katniss,We blew up your mine.,neutral,We blew up your mine.,anger
+Mockingjay,15,Part 2,Katniss,You burned my district to the ground.,anger,You burned my district to the ground.,anger
+Mockingjay,15,Part 2,Katniss,We each have every reason to want to kill each other.,anger,We've got every reason to kill each other.,anger
+Mockingjay,15,Part 2,Katniss,I’m tired of killing his slaves for him.,anger,I'm done killing their slaves for them.,anger
+Mockingjay,15,Part 2,District 2 Man,I’m not his slave.,neutral,"I'm not their slave,",neutral
+Mockingjay,15,Part 2,Katniss,That’s why I killed Cato.,neutral,That's why I killed Cato...and he killed Thresh...and he killed Clove...and she tried to kill me.,uncertain
+Mockingjay,15,Part 2,Katniss,And Thresh killed Clove.,anger,That's why I killed Cato...and he killed Thresh...and he killed Clove...and she tried to kill me.,uncertain
+Mockingjay,15,Part 2,Katniss,It just goes around and around.,neutral,"It just goes around and around, and who wins?",anger
+Mockingjay,15,Part 2,Katniss,Except the one The Capitol gave us.,neutral,District Twelve and District Two have no fight except the one the Capitol gave us.,anger
+Mockingjay,15,Part 2,Katniss,Why are you fighting the rebels?,uncertain,And why are you fighting with the rebels on the rooftops?,uncertain
+Mockingjay,15,Part 2,Katniss,These people are not your enemy.,neutral,are not your enemy!,anger
+Mockingjay,15,Part 2,Katniss,We all have one enemy.,neutral,"We all have one enemy, and it's the Capitol!",anger
+Mockingjay,16,Part 2,Johanna,"At least 20 times in a session, he tells me that I’m totally safe.",joy,At least twenty times a session he reminds me that I'm totally safe.,uncertain
+Mockingjay,16,Part 2,Johanna,You feeling totally safe?,joy,You feel totally safe?,joy
+Mockingjay,16,Part 2,Johanna,Cinna saw to that.,neutral,"Cinna saw to that,",neutral
+Mockingjay,16,Part 2,Johanna,"I mean, it’s everybody’s job to keep you alive.",neutral,It's everybody's job to keep you alive.,neutral
+Mockingjay,16,Part 2,Katniss,Is that why you hate me?,anger,Is that why you hate me?,anger
+Mockingjay,16,Part 2,Johanna,You’re also a little hard to swallow.,anger,I also think you're a little hard to swallow.,neutral
+Mockingjay,16,Part 2,Johanna,The whole tacky romance drama and the “defender of the hopeless” act.,neutral,With your tacky romantic drama and your defender-of-the-helpless act.,neutral
+Mockingjay,16,Part 2,Johanna,Which makes it even more unbearable.,disgust,"Only it isn't an act, which makes you more unbearable.",disgust
+Mockingjay,16,Part 2,Johanna,Feel free to take any of this personally.,disgust,Please feel free to take this personally.,uncertain
+Mockingjay,16,Part 2,Katniss,You should have been the Mockingjay.,neutral,You should have been the Mockingjay.,neutral
+Mockingjay,16,Part 2,Katniss,They’re afraid of you.,fear,And they're afraid of you.,fear
+Mockingjay,16,Part 2,Johanna,"Maybe here, but… in The Capitol, you’re the only thing that they’re scared of.",fear,"In the Capitol, you're the one they're scared of now.",fear
+Mockingjay,16,Part 2,Peeta,You’re not even remotely nice to say that to me now.,disgust,And not even remotely nice.,neutral
+Mockingjay,16,Part 2,Peeta,I remember my mother hitting me.,anger,My mother hitting me.,disgust
+Mockingjay,16,Part 2,Peeta,Did people say you love me?,joy,And did you love me?,uncertain
+Mockingjay,16,Part 2,Katniss,They said that’s why Snow tortured you.,uncertain,Everyone says that's why Snow had you tortured.,anger
+Mockingjay,17,Part 2,Johanna,"We’re old friends, you know.",surprise,"We're old friends,",neutral
+Mockingjay,17,Part 2,Johanna,We had adjoining cells in The Capitol.,neutral,Peeta and I had adjoining cells in the Capitol.,neutral
+Mockingjay,17,Part 2,Johanna,We’re very familiar with each other’s screams.,neutral,We're very familiar with each other's screams.,neutral
+Mockingjay,18,Part 2,Finnick,"Ladies and gentlemen, welcome to the 76th Hunger Games.",neutral,Ladies and gentlemen...,neutral
+Mockingjay,19,Part 2,Jackson,"And if it really came down to it, you think you could shoot him?",uncertain,"I'm not sure you could really shoot Peeta, if it came to it,",neutral
+Mockingjay,19,Part 2,Katniss,I wouldn’t be shooting Peeta.,neutral,I wouldn't be shooting Peeta.,neutral
+Mockingjay,19,Part 2,Boggs,Put her in the rotation.,neutral,"Put her in the rotation,",neutral
+Mockingjay,19,Part 2,Boggs,We’ll keep him contained.,neutral,"I'll keep him contained, Katniss,",neutral
+Mockingjay,19,Part 2,Boggs,It was Peeta that she wanted rescued from the arena.,surprise,"It was Peeta she wanted rescued from the arena, but no one else agreed.",neutral
+Mockingjay,19,Part 2,Boggs,But you’d throw your support to someone.,fear,But you'll throw support to someone.,neutral
+Mockingjay,19,Part 2,Boggs,"And if your immediate answer isn’t “yes,” then you’re dangerous.",anger,"If your immediate answer isn't Coin, then you're a threat.",fear
+Mockingjay,19,Part 2,Boggs,She doesn’t need you as a rallying cry anymore.,anger,She doesn't need you as a rallying point now.,anger
+Mockingjay,19,Part 2,Boggs,These propos can be done without you.,uncertain,These current propos could be done without you.,neutral
+Mockingjay,19,Part 2,Boggs,There’s only one thing you could do now to add more fire to this rebellion.,neutral,There's only one last thing you could do to add fire to the rebellion.,neutral
+Mockingjay,19,Part 2,Boggs,"That’s not gonna happen under my watch, Katniss.",anger,"But that's not going to happen under my watch, Soldier Everdeen.",anger
+Mockingjay,19,Part 2,Katniss,You don’t owe me anything.,anger,You don't owe me anything.,anger
+Mockingjay,19,Part 2,Boggs,Because you’ve earned it.,surprise,"Because you've earned it,",anger
+Mockingjay,19,Part 2,Peeta,You’re trying to decide whether or not you should kill me.,uncertain,Trying to decide whether to kill me or not.,neutral
+Mockingjay,19,Part 2,Katniss,I never wanted to kill you.,anger,I never wanted to kill you.,anger
+Mockingjay,19,Part 2,Katniss,"In the first Games, I thought you were trying to help the Careers kill me.",neutral,Except when I thought you were helping the Careers kill me.,fear
+Mockingjay,19,Part 2,Katniss,"After that, I always saw you… as an ally.",fear,"After that, I always thought of you as...an ally.",uncertain
+Mockingjay,19,Part 2,Peeta,"Yeah, I’ll add that to the list of words I use to try to figure you out.",neutral,I'll add it to the list of words I use to try to figure you out.,neutral
+Mockingjay,19,Part 2,Peeta,I just can’t tell what’s real and what’s made up anymore.,uncertain,"The problem is, I can't tell what's real anymore, and what's made up.",neutral
+Mockingjay,19,Part 2,Finnick,It’s what Annie does.,neutral,That's what Annie does.,neutral
+Mockingjay,19,Part 2,Peeta,Your favorite color is green.,neutral,Your favorite color...it's green?,surprise
+Mockingjay,19,Part 2,Katniss,You always sleep with the windows open.,neutral,You like to sleep with the windows open.,neutral
+Mockingjay,19,Part 2,Katniss,You never take sugar in your tea.,neutral,You never take sugar in your tea.,neutral
+Mockingjay,19,Part 2,Katniss,You always double-knot your shoelaces.,neutral,And you always double-knot your shoelaces.,neutral
+Mockingjay,20,Part 2,Boggs,Do what you came to do.,uncertain,Do what you came to do.,anger
+Mockingjay,20,Part 2,Jackson,"Everdeen, give me the Holo.",neutral,Give me the Holo.,neutral
+Mockingjay,20,Part 2,Katniss,Boggs gave it to me.,neutral,"No. Boggs gave it to me,",neutral
+Mockingjay,20,Part 2,Homes,He transferred security clearance to her.,surprise,He transferred the prime security clearance to her while he was dying.,neutral
+Mockingjay,20,Part 2,Jackson,And why would he do that?,surprise,Why would he do that?,surprise
+Mockingjay,20,Part 2,Jackson,"As your new unit commander, I order you to transfer security clearance to me now.",uncertain,"As your current commander, I order you to transfer the prime security clearance over to me.",anger
+Mockingjay,20,Part 2,Cressida,Plutarch wants it televised.,neutral,Plutarch wants it televised.,neutral
+Mockingjay,20,Part 2,Peeta,The next move is to kill me.,uncertain,Our next move...is to kill me.,uncertain
+Mockingjay,21,Part 2,President Snow,"So Katniss Everdeen, a poor unstable girl with nothing but a small talent with a bow and arrow, is dead.",sadness,"A poor, unstable girl with a small talent with a bow and arrow.",sadness
+Mockingjay,21,Part 2,President Coin,"Dead or alive, Katniss Everdeen will remain the face of this revolution.",neutral,"Dead or alive, Katniss Everdeen will remain the face of this rebellion.",neutral
+Mockingjay,21,Part 2,Katniss,I had no idea I meant so much to her.,surprise,"I had no idea how much I meant to her,",uncertain
+Mockingjay,21,Part 2,President Coin,"And in her memory, we will all find the strength to rid Panem of its oppressors.",neutral,"If ever you waver in your resolve, think of the Mockingjay, and in her you will find the strength you need to rid Panem of its oppressors.",neutral
+Mockingjay,21,Part 2,Homes,And the rooftops are just as bad.,disgust,"The rooftops are just as bad as the street,",disgust
+Mockingjay,21,Part 2,Castor,He didn’t see the sun once.,neutral,Didn't see the sun once.,disgust
+Mockingjay,21,Part 2,Peeta,You’re still trying to protect me.,neutral,You're still trying to protect me.,neutral
+Mockingjay,23,Part 2,Cressida,Do you really believe that Jackson thought you had orders from Coin?,surprise,Do you really think Jackson believed you had orders from Coin?,surprise
+Mockingjay,23,Part 2,Cressida,She trusted Boggs and he clearly wanted you to go on.,surprise,"But she trusted Boggs, and he'd clearly wanted you to go on.",neutral
+Mockingjay,23,Part 2,Gale,I should’ve volunteered to take your place in the first Games.,sadness,I should have volunteered to take your place in the first Games.,neutral
+Mockingjay,23,Part 2,Peeta,"No, she never would have forgiven you.",uncertain,She'd never have forgiven you.,anger
+Mockingjay,23,Part 2,Peeta,She needed you to be there and take care of her family and you did.,neutral,You had to take care of her family.,neutral
+Mockingjay,23,Part 2,Gale,And the way she kissed you in the Quarter Quell.,neutral,"The way she kissed you in the Quarter Quell...well, she never kissed me like that.",uncertain
+Mockingjay,23,Part 2,Gale,She never kissed me like that.,joy,"The way she kissed you in the Quarter Quell...well, she never kissed me like that.",uncertain
+Mockingjay,23,Part 2,Peeta,"Oh, just part of the show.",neutral,"It was just part of the show,",disgust
+Mockingjay,23,Part 2,Gale,"No, you won her over.",neutral,"No, you won her over.",neutral
+Mockingjay,23,Part 2,Gale,You gave up everything for her.,neutral,Gave up everything for her.,neutral
+Mockingjay,23,Part 2,Gale,"Well, it’s not gonna be an issue much longer.",neutral,"Well, it won't be an issue much longer.",neutral
+Mockingjay,23,Part 2,Gale,I do know that Katniss will pick whoever she can’t survive without.,neutral,Katniss will pick whoever she thinks she can't survive without.,neutral
+Mockingjay,25,Part 2,Paylor,She has a right to anything behind that door.,neutral,She has a right to anything behind that door.,neutral
+Mockingjay,25,Part 2,President Snow,That’s a nice one.,neutral,That's a nice one.,neutral
+Mockingjay,25,Part 2,President Snow,"The colors are lovely, of course.",joy,"The colors are lovely, of course, but nothing says perfection like white.",uncertain
+Mockingjay,25,Part 2,President Snow,But nothing says perfection like white.,joy,"The colors are lovely, of course, but nothing says perfection like white.",uncertain
+Mockingjay,25,Part 2,President Snow,I was hoping you’d find your way here.,joy,I was hoping you'd find your way to my quarters.,uncertain
+Mockingjay,25,Part 2,President Snow,There are so many things we should discuss.,neutral,"There are so many things we should discuss, but I have a feeling your visit will be brief.",uncertain
+Mockingjay,25,Part 2,President Snow,"But I have a feeling your visit will be brief, so first things first.",neutral,"There are so many things we should discuss, but I have a feeling your visit will be brief.",uncertain
+Mockingjay,25,Part 2,President Snow,I wanted to tell you how very sorry I am about your sister.,sadness,I wanted to tell you how very sorry I am about your sister.,sadness
+Mockingjay,25,Part 2,President Snow,Anyone could see the game was over by that point.,disgust,Anyone could see the game was over by that point.,uncertain
+Mockingjay,25,Part 2,President Snow,"In fact, I was just about to issue an official surrender when they released those parachutes.",neutral,"In fact, I was just about to issue an official surrender when they released those parachutes.",uncertain
+Mockingjay,25,Part 2,President Snow,You really think I gave the order?,surprise,"Well, you really didn't think I gave the order, did you?",surprise
+Mockingjay,25,Part 2,President Snow,We both know I’m not above killing children.,surprise,"We both know I'm not above killing children, but I'm not wasteful.",anger
+Mockingjay,25,Part 2,President Snow,But I’m not wasteful.,surprise,"We both know I'm not above killing children, but I'm not wasteful.",anger
+Mockingjay,25,Part 2,President Snow,I take life for specific reasons.,neutral,I take life for very specific reasons.,uncertain
+Mockingjay,25,Part 2,President Snow,And there was no reason for me to destroy a pen full of Capitol children.,neutral,And there was no reason for me to destroy a pen full of Capitol children.,anger
+Mockingjay,25,Part 2,President Snow,"I must concede, it was a masterful move on Coin’s part.",neutral,"However, I must concede it was a masterful move on Coin's part.",neutral
+Mockingjay,25,Part 2,President Snow,Do you know it aired live?,uncertain,Did you know it aired live?,uncertain
+Mockingjay,25,Part 2,President Snow,"I’m sure she wasn’t gunning for your sister, but… these things happen in war.",neutral,"I'm sure he wasn't gunning for your sister, but these things happen.",neutral
+Mockingjay,25,Part 2,President Snow,My failure was in being so slow to grasp Coin’s plan.,neutral,was being so slow to grasp Coin's plan.,sadness
+Mockingjay,25,Part 2,President Snow,I’m afraid we’ve both been played for fools.,fear,I'm afraid we have both been played for fools.,fear
+Mockingjay,25,Part 2,President Snow,"Oh, my dear Miss Everdeen.",fear,"Oh, my dear Miss Everdeen.",fear
+Mockingjay,25,Part 2,President Snow,I thought we’d agreed never to lie to each other.,surprise,I thought we had agreed not to lie to each other.,neutral
+Mockingjay,26,Part 2,President Coin,"This afternoon, we will execute Snow.",neutral,Today we will execute Snow.,neutral
+Mockingjay,26,Part 2,President Coin,Hundreds of his accomplices also await their deaths.,neutral,"In the previous weeks, hundreds of his accomplices in the oppression of Panem have been tried and now await their own deaths.",neutral
+Mockingjay,26,Part 2,President Coin,Majority of four may approve it.,neutral,A majority of four will approve the plan.,neutral
+Mockingjay,26,Part 2,President Coin,No one may abstain.,neutral,"No one may abstain from the vote,",neutral
+Mockingjay,26,Part 2,Haymitch,Is this Plutarch’s idea?,neutral,Was this Plutarch's idea?,neutral
+Mockingjay,26,Part 2,President Coin,You may cast your votes.,anger,You may cast your votes.,anger
+Mockingjay,26,Part 2,Enobaria,So do I. Let them have a taste of it.,neutral,Let them have a taste of their own medicine.,neutral
+Mockingjay,26,Part 2,Annie,"So would Finnick, if he were here.",neutral,So would Finnick if he were here.,neutral
+Mockingjay,26,Part 2,Beetee,We need to stop viewing each other as enemies.,anger,We have to stop viewing one another as enemies.,anger
+Mockingjay,26,Part 2,President Coin,It’s down to Katniss and Haymitch.,neutral,"We're down to Katniss and Haymitch,",neutral
+Mockingjay,26,Part 2,President Coin,That carries the vote.,neutral,"That carries the vote,",neutral
+Mockingjay,27,Part 2,Plutarch,We’ll enter that sweet period where everyone agrees not to repeat the recent horrors.,uncertain,"Now we're in that sweet period where everyone agrees that our recent horrors should never be repeated,",uncertain
+Mockingjay,27,Part 2,Plutarch,"Of course, we’re fickle, stupid beings, with poor memories and a great gift for self-destruction.",anger,"We're fickle, stupid beings with poor memories and a great gift for self-destruction.",anger
+Mockingjay,27,Part 2,Haymitch,"Effie, don’t be a stranger.",uncertain,Don't be a stranger.,neutral
+Mockingjay,27,Part 2,Katniss,And she’s not coming back!,surprise,She's not coming back!,fear
+Mockingjay,28,Part 2,Katniss,"Why they came, why they won’t ever go away.",fear,Why they won't ever really go away.,fear
+Mockingjay,28,Part 2,Katniss,But I’ll tell you how I survive it.,neutral,I'll tell them how I survive it.,neutral
+Mockingjay,28,Part 2,Katniss,I make a list in my head of all the good things I’ve seen someone do.,neutral,That's when I make a list in my head of every act of goodness I've seen someone do.,fear
+Mockingjay,28,Part 2,Katniss,It’s like a game.,neutral,It's like a game.,fear
+Mockingjay,28,Part 2,Katniss,"Gets a little tedious after all these years, but… there are much worse games to play.",disgust,But there are much worse games to play.,disgust
