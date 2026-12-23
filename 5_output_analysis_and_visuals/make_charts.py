@@ -73,9 +73,9 @@ def finish(fig, name, title, subtitle):
 
 def through_the_story(df):
     rows, n = [], 20
-    height = len(STORIES) * 3.0 + 2.4
+    height = len(STORIES) * 3.0 + 2.7
     fig, axes = plt.subplots(len(STORIES), 2, figsize=(11, height))
-    fig.subplots_adjust(left=0.09, right=0.9, top=1 - 1.3 / height, bottom=1.15 / height, hspace=0.5, wspace=0.16)
+    fig.subplots_adjust(left=0.09, right=0.9, top=1 - 1.6 / height, bottom=1.15 / height, hspace=0.5, wspace=0.16)
     grids = {}
     for s in STORIES:
         for kind in COLORS:
