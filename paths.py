@@ -18,9 +18,9 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent
 
 PREPROCESSING = ROOT / "1_preprocessing"
-TONE = ROOT / "2_tone_analysis"
+TONE = ROOT / "4_tone_analysis"
 EMOTION = ROOT / "3_emotion_analysis"
-SENTIMENT = ROOT / "4_sentiment_analysis"
+SENTIMENT = ROOT / "2_sentiment_analysis"
 OUTPUTS = ROOT / "5_output_analysis_and_visuals"
 
 # stage 1: the sentence tables (books and movies share one layout)
@@ -31,14 +31,14 @@ SCENE_MATCHES = PREPROCESSING / "output" / "harrypotter_scene_matches.csv"
 
 # stage 3: emotion
 GOEMOTIONS = EMOTION / "training" / "goemotions"
-EMOTION_MODEL = EMOTION / "models" / "emotion_distilbert"          # fine-tuned DistilBERT (git-ignored, ~270 MB)
+EMOTION_MODEL = ROOT / "models" / "emotion_distilbert"             # fine-tuned DistilBERT (git-ignored, ~270 MB)
 GOLD_LABELS = EMOTION / "labels"                                   # hand labels and every model's scores on them
 GOLD_FILE = GOLD_LABELS / "emotion_labels_done.csv"                # the Harry Potter hand labels (to be made)
 EMOTION_OUT = EMOTION / "output"
 EMOTION_PROGRESS = EMOTION_OUT / "progress"                        # label_all.py saves here so a run can resume
 SENTENCES_WITH_EMOTIONS = EMOTION_OUT / "harrypotter_sentences_with_emotions.csv"
 
-# stage 4: sentiment
+# stage 2: sentiment
 SENTIMENT_DATA = SENTIMENT / "training" / "data" / "sentiment_sent"
 
 # stage 5: results

@@ -31,9 +31,9 @@ Numbered folders follow pipeline order. The analysis layers (2 to 4) each have `
 | Folder | Purpose | State |
 |---|---|---|
 | `1_preprocessing/` | PDFs to sentence CSVs. `harrypotter_to_sentences.py` (books) and `harrypotter_scripts_to_sentences.py` (screenplays, with OCR via tesseract). Raw inputs are in `raw/`, outputs in `output/`. `legacy_hunger_games/` is the pilot's parsers, kept for reference only. | Done for HP |
-| `2_tone_analysis/` | `tone.py` is design notes only. | Not started |
+| `2_sentiment_analysis/` | From-scratch Naive Bayes (`sentiment_analysis.py`) and a DistilBERT baseline (`training/bert_sentiment.py`) on amazon/imdb/yelp data. | Baseline only |
 | `3_emotion_analysis/` | GoEmotions fine-tuning (`training/`), hand-label scoring (`testing/`), 3-model vote (`validation/combine_models.py`), batch labeller (`label_all.py`). | Built on Hunger Games, not yet ported |
-| `4_sentiment_analysis/` | From-scratch Naive Bayes (`sentiment_analysis.py`) and a DistilBERT baseline (`training/bert_sentiment.py`) on amazon/imdb/yelp data. | Baseline only |
+| `4_tone_analysis/` | `tone.py` is design notes only. | Not started |
 | `5_output_analysis_and_visuals/` | `compatibility.py` (book-to-movie alignment and tone comparison) and `make_charts.py`. | Built on Hunger Games, not yet ported |
 | `training-tools/`, `3_emotion_analysis/training/goemotions/` | GoEmotions TSVs and the Ekman mapping to our 7 classes. | Present |
 

@@ -3,7 +3,7 @@ Fine-tune DistilBERT on GoEmotions (Reddit comments), grouped into our 7 emotion
 then compare it with the hand-labelled Harry Potter sentences (if they exist yet).
 
     python3 3_emotion_analysis/training/train_emotion_model.py --trial   # quick check: small sample, estimates the full time
-    python3 3_emotion_analysis/training/train_emotion_model.py           # full training, saves to 3_emotion_analysis/models/emotion_distilbert/
+    python3 3_emotion_analysis/training/train_emotion_model.py           # full training, saves to models/emotion_distilbert/
 
 The best epoch is chosen on GoEmotions' own dev set. The hand labels (labels/emotion_labels_done.csv) are only
 used once, at the very end, so that score stays honest. Without them the script trains and scores on GoEmotions only.

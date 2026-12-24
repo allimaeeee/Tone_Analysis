@@ -8,7 +8,7 @@ pymupdf           # PDF text extraction
 spacy             # sentence splitting; also run: python -m spacy download en_core_web_sm
 # OCR for the scanned screenplays needs the tesseract binary: brew install tesseract
 
-# Sentiment / emotion models (3_emotion_analysis/, 4_sentiment_analysis/)
+# Sentiment / emotion models (3_emotion_analysis/, 2_sentiment_analysis/)
 torch
 transformers
 nltk

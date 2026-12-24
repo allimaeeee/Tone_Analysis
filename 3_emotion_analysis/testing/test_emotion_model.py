@@ -16,6 +16,7 @@ import pandas as pd
 import torch
 from transformers import AutoModelForSequenceClassification, AutoTokenizer
 
+import paths  # noqa: E402,F401  (puts 3_emotion_analysis/ on sys.path for the import below)
 from emotion_common import EMOTIONS, LABELS, MODEL_NAME, load_gold, per_class_recall, predict, score
 
 

@@ -2,7 +2,7 @@
 Fine-tune DistilBERT on the same splits as the Naive Bayes baseline.
 
     pip install torch transformers
-    python3 4_sentiment_analysis/training/bert_sentiment.py
+    python3 2_sentiment_analysis/training/bert_sentiment.py
 
 Trains on the amazon + imdb review sentences and tests on yelp (see sentiment_analysis.py), so the score says
 how well the method works, not how well it reads Harry Potter. Uses raw text (no stopword removal or lemmatizing).
@@ -13,7 +13,7 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(next(p for p in Path(__file__).resolve().parents if (p / "paths.py").exists())))
-import paths  # noqa: E402,F401  (puts 4_sentiment_analysis/ on sys.path for the import below)
+import paths  # noqa: E402,F401  (puts 2_sentiment_analysis/ on sys.path for the import below)
 
 import torch
 from transformers import (AutoModelForSequenceClassification, AutoTokenizer,

@@ -1,0 +1,234 @@
+﻿#,From,Type,Speaker,Just before,SENTENCE TO LABEL,Just after,Emotion,Also 1,Also 2,Notes,uid,first_labels
+1,"Book: Sorcerer’s Stone, Chapter 13",narration,,"Clearly not wanting to be seen, it walked as fast as possible toward the forbidden forest.
+Harry’s victory faded from his mind as he watched.
+He recognized the figure’s prowling walk.","Snape, sneaking into the forest while everyone else was at dinner — what was going on?","Harry jumped back on his Nimbus Two Thousand and took off.
+Gliding silently over the castle he saw Snape enter the forest at a run.",curiosity,,,,B1-005548,curiosity
+2,"Book: Chamber of Secrets, Chapter 10",narration,,"The bell rang and Lockhart got to his feet.
+Homework — compose a poem about my defeat of the Wagga Wagga Werewolf!
+Signed copies of Magical Me to the author of the best one!",The class began to leave.,"Harry returned to the back of the room, where Ron and Hermione were waiting.
+Harry: Ready?",neutral,,,,B2-004008,neutral
+3,"Movie: Prisoner of Azkaban, Scene 38",dialogue,Professor Trelawney,"Professor Trelawney: Mr. Longbottom, after you've broken your first cup...
+CA-CHINK!
+Neville fumbles the cup in his hands and the brittle CRASH of CHINA is heard.",... would you be so kind as to select one of the blue ones?,"Professor Trelawney: I'm rather partial to the pink.
+(pausing by Ron)",annoyance,,,,M3-000798,annoyance
+4,"Movie: Order of the Phoenix, Scene 49",dialogue,Hermione,"Hermione: And did you see Cho, Harry?
+(stiffly)
+Harry: What about her?","Well, she couldn’t keep her eyes off you, could she?!",Harry gives a little smile.,annoyance,,,,M5-001499,annoyance
+5,"Book: Goblet of Fire, Chapter 26",narration,,"‘Too late, it’s gone, it won’t come back.’
+Dobby — what’ve I got to do?
+You has to eat this, sir!","squeaked the elf, and he put his hand in the pocket of his shorts and drew out a ball of what looked like slimy, grayish-green rat tails.","Right before you go into the lake, sir — gillyweed!
+Harry: What’s it do?",neutral,,,,B4-012079,neutral
+6,"Movie: Deathly Hallows - Part 1, Scene 162",stage direction,,"Hermione: Stop it!
+Scabior: Your boyfriend’ll get worse than that if he doesn’t behave, lovely.
+Scabior paints her face with light then casts it on Harry.","Harry peers up, his eyes SWOLLEN to slits, his face HORRIBLY MISSHAPEN.","Scabior: What happened to you, ugly?
+Harry’s hand finds his face, feels the lumps.",pain,,,,M7-003511,fear
+7,"Movie: Chamber of Secrets, Scene 34",dialogue,Ron,"Harry blinks.
+They hang dreamily, BALANCED on the HIGHEST LIMB.
+Ron: My wand!",Look at my wand!,"Harry: Be thankful it's not your neck.
+THWUNMP!",despair,,,,M2-000779,despair
+8,"Movie: Half-Blood Prince, Scene 16",dialogue,Dumbledore,"Dumbledore: I think I know a lost cause when I see one.
+Dumbledore: Regrettable.
+Dumbledore: I would have considered it a personal triumph had you consented to return to Hogwarts, Horace.","You are, like my friend Mr. Potter --one of a kind.",,admiration,approval,caring,,M6-000349,"admiration, approval, caring"
+9,"Book: Goblet of Fire, Chapter 6",narration,,"They all stood there, in a tight circle, as a chill breeze swept over the hilltop.
+Nobody spoke.
+It suddenly occurred to Harry how odd this would look if a Muggle were to walk up here now . . .","nine people, two of them grown men, clutching this manky old boot in the semidarkness, waiting. . . .","Mr. Weasley: Three . . .
+muttered Mr. Weasley, one eye still on his watch,",neutral,,,,B4-001637,"neutral, doubt"
+10,"Movie: Deathly Hallows - Part 2, Scene 10",dialogue,Bellatrix,"Harry turns, sees Bellatrix raging at Dobby.
+The elf stands fearlessly across from her, defiant.
+Dobby: Dobby meant only to maim or seriously injure, not kill.","For God’s sake, Cissy, you’ve got a wand!","Bellatrix: Use it!
+Narcissa hesitates.",anger,annoyance,,,M8-000322,"disgust, annoyance"
+11,"Movie: Order of the Phoenix, Scene 155",stage direction,,"Harry leaps off of the DAIS, landing next to Neville.
+Harry: Are you all right?
+Neville: Yeah...",He and Harry begin making their way away from the fighting.,"A Man grabs Harry from behind, his large, sweaty arm around Harry’s throat.
+Death Eater: Give me the prophesy!",fear,nervousness,,,M5-003985,"fear, nervousness"
+12,"Movie: Half-Blood Prince, Scene 43",stage direction,,"He glances back to his book, considers the instruction again.
+As ARROW has been drawn from the word “Cut” to the margin, where a modification has been written in the tight scrawl:
+“Crush with blade -- releases juice better.”","Harry considers the dagger in his hand, then places the flat of the blade against the bean and presses.","Instantly, the protective parchment covering the desk runs RED with juice.
+Hermione: How did you do that?",curiosity,calmness,,,M6-000986,"curiosity, calmness"
+13,"Movie: Sorcerer’s Stone, Scene 4",stage direction,,"Uncle Vernon pitches a. handful of LETTERS into the flames, turns.
+Harry stands watching.
+As the CHIMNEY SMOKES, FIVE OWLS sit in black silhouette against a full moon.",- Bunt Petunia cracks-an EGG.,"Inside is a LETTER.
+She cracks another.",neutral,,,,M1-000216,"neutral, frustration"
+14,"Book: Sorcerer’s Stone, Chapter 4",dialogue,,"Shouldn’ta lost me temper,
+he said ruefully,
+but it didn’t work anyway.","Meant ter turn him into a pig, but I suppose he was so much like a pig anyway there wasn’t much left ter do.","He cast a sideways look at Harry under his bushy eyebrows.
+Be grateful if yeh didn’t mention that ter anyone at Hogwarts,",sadness,embarrassment,,,B1-001442,"sadness, embarrassment"
+15,"Movie: Deathly Hallows - Part 1, Scene 155",dialogue,Hermione,"We see a wizard, in shadow, slip into a room, KNIFE in hand.
+Hermione: ... another wizard crept upon him as he lay sleeping.
+Hermione: He took the Elder Wand... and slit the brother’s throat for good measure.",And so Death took the first brother for his own...,"We see the second brother approach a cottage.
+Hermione: Meanwhile, the second brother journeyed to his home, where he took out the stone and turned it thrice in hand.",neutral,,,,M7-003287,neutral
+16,"Book: Order of the Phoenix, Chapter 27",narration,,"I’ll take him from here. . . .
+Stand up, Potter!
+Harry got to his feet, glaring at the pair of them.",He had never seen Umbridge looking so happy.,"She seized his arm in a vicelike grip and turned, beaming broadly, to Malfoy.
+You hop along and see if you can round up anymore of them, Draco,",joy,,,,B5-016870,anger
+17,"Book: Prisoner of Azkaban, Chapter 21",narration,,"He had no thought in his head except his father. . . .
+If it was him .
+if it really was him .","he had to know, had to find out. . . .","The lake was coming nearer and nearer, but there was no sign of anybody.
+On the opposite bank, he could see tiny glimmers of silver — his own attempts at a Patronus —",curiosity,desire,,,B3-010768,"curiosity, desire"
+18,"Book: Chamber of Secrets, Chapter 6",dialogue,Lockhart,"Neville was cowering in his front row seat.
+Lockhart: I must ask you not to scream,
+said Lockhart in a low voice.",It might provoke them.,"As the whole class held its breath, Lockhart whipped off the cover.
+Yes,",nervousness,,,,B2-002422,nervousness
+19,"Movie: Goblet of Fire, Scene 29",dialogue,Sirius,"Sirius: As is your future.
+Sirius: Don't you see...
+Sirius’ face crumbles, decaying into something monstrous as he HISSES:",He's out there somewhere.,"Sirius: Watting.
+Sirius: You have to get stronger because he's getting stronger!",fear,,,,M4-001082,fear
+20,"Book: Chamber of Secrets, Chapter 8",narration,,"Wooden filing cabinets stood around the walls; from their labels, Harry could see that they contained details of every pupil Filch had ever punished.
+Fred and George Weasley had an entire drawer to themselves.
+A highly polished collection of chains and manacles hung on the wall behind Filch’s desk.",It was common knowledge that he was always begging Dumbledore to let him suspend students by their ankles from the ceiling.,"Filch grabbed a quill from a pot on his desk and began shuffling around looking for parchment.
+Dung,",neutral,,,,B2-003057,"neutral, disapproval"
+21,"Movie: Goblet of Fire, Scene 50",stage direction,,"Weville: I've killed Harry Potter...
+VEINS erupt in Harry's temples.
+BLOOD VESSELS ake through the whites of his eyes.",His fingers s ip—frbs his throat.,"Someone SCREAMS.
+Harry has GILLS",fear,disgust,,,M4-002327,"fear, disgust"
+22,"Book: Order of the Phoenix, Chapter 20",dialogue,,"Ran inter a couple o’ mad trolls on the Polish border, an’ I had a sligh’ disagreement with a vampire in a pub in Minsk, but apart from tha’, couldn’t’a bin smoother.
+An’ then we reached the place, an’ we started trekkin’ up through the mountains, lookin’ fer signs of ’em . . .
+We had ter lay off the magic once we got near ’em.","Partly ’cause they don’ like wizards an’ we didn’ want ter put their backs up too soon, and partly ’cause Dumbledore had warned us You-Know-Who was bound ter be after the giants","an’ all.
+Said it was odds on he’d sent a messenger off ter them already.",calmness,courage,,,B5-011694,"calmness, courage"
+23,"Movie: Chamber of Secrets, Scene 84",stage direction,,"Ron: Tell us, have you been setting anything mad and hairy loose in the castle lately?
+Hagrid: Mad an' hairy?
+Hagrid: Wouldn' be talkin' 'bou me, now would yeh?","The trio wheels, spots Hagrid grinning at them.","They instantly look guilty.
+Harry/Ron/Hermione: No!",embarrassment,,,,M2-002434,embarrassment
+24,"Movie: Deathly Hallows - Part 2, Scene 2",stage direction,,"The Quidditch Pitch stands silent, untended, faded House flags hanging limply...
+Under the slate sky, the CASTLE stands like a dark fortress, its quirky angles and gleaming windows diminished in the gray light...
+FIGURES COME INTO VIEW, STUDENTS, marching in lines, like GRIM REGIMENTS, across the BRIDGE, chivvied on by a pair of DEATH EATERS (ALECTO and AMYCUS CARROW) while high upon a ballustrade, his face a mask, SEVERUS SNAPE looks on.","We DRAW CLOSER, but nothing more is revealed.","His face remains a mask, his eyes untelling.
+Finally, he turns away, his CLOAK wiping our field, pitching us once more into...",fear,,,,M8-000036,"fear, neutral"
+25,"Book: Deathly Hallows, Chapter 26",narration,,"Half buried in a rising tide of red-hot treasure, they struggled and yelled as Harry thrust the sword through the handle of Hufflepuff’s cup, hooking it onto the blade.
+Impervius!
+screeched Hermione in an attempt to protect herself, Ron, and the goblins from the burning metal.","Then the worst scream yet made Harry look down: Ron and Hermione were waist-deep in treasure, struggling to keep Bogrod from slipping beneath the rising tide, but Griphook had sunk out of sight and nothing but the tips of a few long fingers were left in view.","Harry seized Griphook’s fingers and pulled.
+The blistered goblin emerged by degrees, howling.",fear,frustration,,,B7-013159,"fear, frustration"
+26,"Movie: Deathly Hallows - Part 2, Scene 52",dialogue,Seamus,"He frowns, speaks to Hermione.
+Ron: Six months she hasn’t seen me and it’s like I’m Frankie First Year.
+Ron: I mean, I’m only her brother.","Got loads of those, though, doesn’t she?","Seamus: There’s only one Harry.
+Ron: Shut up, Seamus.",amusement,,,,M8-001457,excitement
+27,"Book: Goblet of Fire, Chapter 25",dialogue,,"she said.
+He lay there talking to himself for ages about it.
+Ages and ages . . .",nearly all the bubbles had gone. . . .,"Harry: Underwater . . .
+Harry said slowly.",neutral,,,,B4-011346,neutral
+28,"Book: Deathly Hallows, Chapter 10",dialogue,Harry,"Harry: but it’s not here.
+Hermione glanced around.
+Did you make all this mess, or was some of it done when you got here?","Someone had searched before me,","said Harry.
+I thought so.",surprise,,,,B7-004404,surprise
+29,"Book: Prisoner of Azkaban, Chapter 3",narration,,"Stan: Take ’er away, Ern,
+said Stan, sitting down in the armchair next to Ernie’s.
+There was another tremendous BANG, and the next moment Harry found himself flat on his bed, thrown backward by the speed of the Knight Bus.","Pulling himself up, Harry stared out of the dark window and saw that they were now bowling along a completely different street.","Stan was watching Harry’s stunned face with great enjoyment.
+This is where we was before you flagged us down,",neutral,,,,B3-000733,neutral
+30,"Movie: Sorcerer’s Stone, Scene 18",stage direction,,"Nearly Headless Nick: : Then again, he’s always been unbearable.
+Ron: I know you.
+Ron: You’re Nearly Headless Nick.","I prefer Sir Nicolas, if you don’t mind.","Hermione: Nearly.
+Hermione: headless?",neutral,,,,M1-001147,neutral
+31,"Book: Deathly Hallows, Chapter 9",dialogue,Ron,"Hermione: Come on, I think we ought to keep moving,
+said Hermione.
+They moved back up the side street and onto the main road again, where a group of men on the opposite side was singing and weaving across the pavement.","Just as a matter of interest, why Tottenham Court Road?","Ron asked Hermione.
+I’ve no idea, it just popped into my head, but I’m sure we’re safer out in the Muggle world, it’s not where they’ll expect us to be.",curiosity,,,,B7-003950,curiosity
+32,"Book: Order of the Phoenix, Chapter 20",narration,,"Professor Umbridge was standing in the doorway wearing her green tweed cloak and a matching hat with earflaps.
+Lips pursed, she leaned back so as to see Hagrid’s face; she barely reached his navel.
+So,","she said slowly and loudly, as though speaking to somebody deaf.","You’re Hagrid, are you?
+Without waiting for an answer she strolled into the room, her bulging eyes rolling in every direction.",disapproval,annoyance,,,B5-012019,"disapproval, annoyance"
+33,"Book: Deathly Hallows, Chapter 7",narration,,"said Mrs. Weasley, watching him anxiously from beside the cooker.
+Mrs. Weasley: I’m afraid that one isn’t new like Ron’s, it was actually my brother Fabian’s
+Mrs. Weasley: and he wasn’t terribly careful with his possessions, it’s a bit dented on the back, but —",The rest of her speech was lost; Harry had got up and hugged her.,"He tried to put a lot of unsaid things into the hug and perhaps she understood them, because she patted his cheek clumsily when he released her, then waved her wand in a slightly random way, causing half a pack of bacon to flop out of the frying pan onto the floor.
+Hermione: Happy birthday, Harry!",love,joy,,,B7-002668,"love, joy"
+34,"Movie: Deathly Hallows - Part 1, Scene 156",stage direction,,"INT. LOVEGOOD HOUSE - PRESS ROOM - DUSK
+... to find Xenophilius Lovegood staring out the window.",The sun has nearly vanished over the lip of the hill.,"Xenophilius Lovegood: Well, there you are.
+Xenophilius Lovegood: Those are the Deathly Hallows.",unsure,,,,M7-003301,unsure
+35,"Book: Prisoner of Azkaban, Chapter 13",dialogue,Harry,"He used to really like them —
+Hermione burst into tears.
+Before Harry could say or do anything, she tucked the enormous book under her arm, and, still sobbing, ran toward the staircase to the girls’ dormitories and out of sight.",Can’t you give her a break?,"Harry asked Ron quietly.
+Ron: No,",annoyance,guilt,,,B3-006706,"annoyance, guilt"
+36,"Movie: Chamber of Secrets, Scene 68",dialogue,Hermione,"Harry and Ron hold up their hands.
+In each: a TUFT OF HAIR.
+Hermione points to a pair of SLYTHERIN ROBES.",I sneaked those out of the laundry.,"Harry and Ron nod, glance at the cauldron.
+The potion resembles a thick, dark, bubbling mud.",excitement,,,,M2-001998,excitement
+37,"Movie: Deathly Hallows - Part 1, Scene 88",dialogue,Hermione,"Harry: What’re you doing?
+Hermione: Protective enchantments.
+Hermione: I don’t fancy another visit like we had on Shaftesbury Avenue, do you?",Especially with Ron like this.,"Hermione: You can get going on the tent...
+Harry: Tent?",fear,nervousness,,,M7-001864,"fear, nervousness"
+38,"Movie: Goblet of Fire, Scene 15",dialogue,Barty Crouch,"Harry and the others turn, watch BARTY CROUCH man with a TOOTHBRUSH MUSTACHE and steely eyes_-- emerge through the haze.
+Arthur Weasley: Mr. Crouch, you can’t possibly --
+Barty Crouch: Do not lie!",You've been discovered at the scene of the erime!,"Harry: Crime?
+Crouch wheels, pointing his wand directly at Happy eves glittering lethally when...",anger,,,,M4-000312,disapproval
+39,"Movie: Prisoner of Azkaban, Scene 55",dialogue,Hermione,"Hermione: No one blames you, Harry.
+Hermione: The Dementors aren't meant to come on the grounds.
+Hermione: Dumbledore was furious.","After he saved you, he sent them straight off.","Harry nods grimly, stares at the RAIN LASHING the window.
+Ron: There's something else you should know, Harry.",neutral,,,,M3-001514,anger
+40,"Movie: Sorcerer’s Stone, Scene 31",dialogue,Ron,"‘Hermione walks: silently beside Harry and Ron.
+Harry: Good of her to get us out of trouble like that.
+Ron: Mind you, we did save ‘her from a full - grown mountain troll.","Mind you, she might.","Ron: not have needed saving if we hadn’t locked the thing in with her.
+Ron glances at Hermione, then away.",neutral,,,,M1-001789,neutral
+41,"Movie: Order of the Phoenix, Scene 158",dialogue,Harry,"Dumbledore: Fortunately he was discovered before he could hear the entire prophesy.
+Dumbledore: Voldemort had to act immediately, he didn’t know the rest of the prophesy.
+Dumbledore: All he knew was that he had to destroy the child who would grow to be a threat to his power.",But I don’t have any special powers.,"Dumbledore is silent for a moment.
+Dumbledore: There is a room in the Department of Mysteries which is kept locked at all times.",curiosity,,,,M5-004455,curiosity
+42,"Book: Sorcerer’s Stone, Chapter 3",narration,,"Harry didn’t trust himself to speak.
+He thought two of his ribs might already have cracked from trying not to laugh.
+There was a horrible smell in the kitchen the next morning when Harry went in for breakfast.",It seemed to be coming from a large metal tub in the sink.,"He went to have a look.
+The tub was full of what looked like dirty rags swimming in gray water.",disgust,curiosity,,,B1-000734,"disgust, curiosity"
+43,"Book: Half-Blood Prince, Chapter 6",narration,,"Mr. Borgin: If you’ve got one and a half thousand Galleons,
+said Mr. Borgin coldly.
+Hermione: Oh — er — no, I haven’t got quite that much,","said Hermione, walking on.","Hermione: And . . .
+Hermione: what about this lovely — um — skull?",neutral,,,,B6-003115,neutral
+44,"Book: Sorcerer’s Stone, Chapter 16",dialogue,Ron,"Ron: I’m going to be a knight,
+said Ron.
+The chessmen seemed to have been listening, because at these words a knight, a bishop, and a castle turned their backs on the white pieces and walked off the board, leaving three empty squares that Harry, Ron, and Hermione took.","White always plays first in chess,","said Ron, peering across the board.
+Ron: Yes . . .",neutral,,,,B1-007114,neutral
+45,"Movie: Order of the Phoenix, Scene 10",stage direction,,EXT. LONDON STREET - DAY,"The street is not very crowded, as the sun rises in the east.","Harry and Mr. Weasley hurry along the sidewalk and come to a PHONEBOOTH.
+Mr. Weasley looks around cautiously.",neutral,,,,M5-000482,neutral
+46,"Movie: Prisoner of Azkaban, Scene 86",stage direction,,"Harry: I solemnly swear that I am up to no good.
+The crooked corridors and serpentine passageways of Hogwarts radiate across the parchment, then... a TINY DOT catches Harry's eye.
+He frowns.","It reads: ""Peter Pettigrew.""",,fear,curiosity,,,M3-002102,"fear, curiosity"
+47,"Movie: Chamber of Secrets, Scene 33",stage direction,,"Ron: Uh oh.
+Ron: The Invisibility Booster must be faulty.
+CAMERA ZOOMS ALONG the ridge of a cliff.","The car reappears from above, gliding away FROM CAMERA.","Ron: Any sign of the train?
+Harry: There!",neutral,,,,M2-000711,neutral
+48,"Book: Half-Blood Prince, Chapter 23",dialogue,,"Don’t you see?
+Voldemort himself created his worst enemy, just as tyrants everywhere do!
+Have you any idea how much tyrants fear the people they oppress?","All of them realize that, one day, amongst their many victims, there is sure to be one who rises against them and strikes back!","Voldemort is no different!
+Always he was on the lookout for the one who would challenge him.",optimism,excitement,faith,,B6-012543,"optimism, excitement, faith"
+49,"Movie: Half-Blood Prince, Scene 111",dialogue,Slughorn,"Windowpanes rattle.
+Slughorn: It was a student who gave me Francis.
+Slughorn: One spring afternoon I discovered a bowl upon my desk with a few inches of clear water.",There was a flower petal floating upon the surface.,"Slughorn: As I watched, the petal sank, but just before it touched bottom...
+Slughorn: it transformed.",neutral,,,,M6-003090,neutral
+50,"Book: Prisoner of Azkaban, Chapter 22",dialogue,,"I’m going to see him,
+he said to Ron and Hermione.
+But if he’s resigned —",— doesn’t sound like there’s anything we can do —,"I don’t care.
+I still want to see him.",sadness,disappointment,,,B3-011135,"sadness, disappointment"
+51,"Book: Half-Blood Prince, Chapter 6",dialogue,Malfoy,"I think this left sleeve could come up a little bit more, dear, let me just —
+Malfoy: Ouch!
+bellowed Malfoy, slapping her hand away.","Watch where you’re putting your pins, woman!","Malfoy: Mother — I don’t think I want these anymore —
+He pulled the robes over his head and threw them onto the floor at Madam Malkin’s feet.",anger,annoyance,frustration,,B6-002778,"anger, annoyance, frustration"
+52,"Book: Order of the Phoenix, Chapter 27",dialogue,,"Dean: Did Hagrid breed you, like the thestrals?
+asked Dean eagerly.
+Firenze turned his head very slowly to face Dean, who seemed to realize at once that he had said something very offensive.","I didn’t — I meant — sorry,","he finished in a hushed voice.
+Firenze: Centaurs are not the servants or playthings of humans,",embarrassment,,,,B5-016651,grief
+53,"Movie: Deathly Hallows - Part 2, Scene 21",stage direction,,"(with utter disdain)
+Bellatrix: As difficult as that may be to imagine.
+Ron frowns, takes in the scene again.",The SCRATCH of goblin quills seems to grow louder.,"Ron fidgets, eyes the guard again, who is looking at him more closely now.
+Ron runs a finger under his collar, shifts his eyes to the Aged Goblin who continues to consult with the one known as Bogrod.",fear,,,,M8-000709,fear
+54,"Book: Half-Blood Prince, Chapter 14",narration,,"No . . .
+he would have to control that particular brotherly feeling. . . .
+Ron gave a great grunting snore.","She’s Ron’s sister, Harry told himself firmly.","Ron’s sister.
+She’s out-of-bounds.",neutral,,,,B6-007009,neutral
+55,"Book: Chamber of Secrets, Chapter 3",dialogue,George,"George: Percy’s been acting very oddly this summer,
+said George, frowning.
+George: And he has been sending a lot of letters and spending a load of time shut up in his room. . . .","I mean, there’s only so many times you can polish a prefect badge. . . .","George: You’re driving too far west, Fred,
+he added, pointing at a compass on the dashboard.",disapproval,curiosity,,,B2-000723,"disapproval, curiosity"
+56,"Movie: Goblet of Fire, Scene 51",stage direction,,"Har
+A
+transfixed, then kicks after the alithering cré RADIANCE blinding.","Slowly, it takes shape: It's the MERMAID from the painting in the Pre fy bathroom.","She gazes briefly back -- long golden tresses like smoke across her eyes -- then FLITS away.
+Harry kicks harder, closing the distance between oe she... --.",surprise,,,,M4-002350,surprise
+57,"Book: Goblet of Fire, Chapter 33",dialogue,,"You are still ready to take the lead in a spot of Muggle-torture, I believe?
+Yet you never tried to find me, Lucius. . . .
+Your exploits at the Quidditch World Cup were fun, I daresay . . .",but might not your energies have been better directed toward finding and aiding your master?,"My Lord, I was constantly on the alert,
+came Lucius Malfoy’s voice swiftly from beneath the hood.",disapproval,,,,B4-016226,disapproval
+58,"Movie: Sorcerer’s Stone, Scene 46",dialogue,Harry,"Firenze: You must leave.
+Firenze: The forest is not safe at this time.
+Firenze: Especially for you.",: What was that thing you saved me from?,"Firenze |: Only one who has nothing to lose would commit such a crime.
+Firenze |: It is a monstrous thing to slay a unicorn.",curiosity,gratitude,,,M1-002563,"curiosity, gratitude"
+59,"Movie: Half-Blood Prince, Scene 119",stage direction,,"Dumbledore: It’s there.
+Dumbledore: The only question is how do we get to it?
+Harry: We couldn’t, perhaps, just try a Summoning Charm, sir?","Dumbledore smiles, motions: Be my guest.","Harry lifts his wand.
+Harry: Accio Horcrux!",admiration,joy,,,M6-003426,"admiration, joy"
+60,"Movie: Prisoner of Azkaban, Scene 73",stage direction,,"INT. ASTRONOMY ROOM - DUSK
+The DYING SUN streams through high windows, painting Harry's face a fierce AMBER-RED as he stands opposite Lupin.",ANCIENT CHARTS drape the walls while gleaming SPHERES OF SPUN GLASS ORBIT one another silently.,"Lupin paces before a LARGE TRUNK.
+Professor Lupin: You're sure about this, Harry?",neutral,,,,M3-001840,neutral

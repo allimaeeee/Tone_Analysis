@@ -5,7 +5,7 @@ Combine three free emotion models and compare them with the hand labels.
 
   small       ready-made DistilRoBERTa, sees the sentences before
   large       ready-made RoBERTa-large, sees the sentences before
-  distilbert  the one we trained (3_emotion_analysis/models/emotion_distilbert), sentence only
+  distilbert  the one we trained (models/emotion_distilbert), sentence only
 
 The Harry Potter hand labels (labels/emotion_labels_done.csv) are the yardstick.
 

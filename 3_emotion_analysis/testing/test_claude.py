@@ -20,6 +20,7 @@ import anthropic
 import pandas as pd
 from pydantic import BaseModel, ValidationError
 
+import paths  # noqa: E402,F401  (puts 3_emotion_analysis/ on sys.path for the import below)
 from emotion_common import EMOTIONS, LABELS, load_gold, score
 
 MODEL = "claude-opus-5-6"

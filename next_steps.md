@@ -21,8 +21,8 @@ The old `next-steps.md` (hyphen) was a stale November to-do list and has been re
 | Preprocessing (`1_preprocessing/`) | **Done.** The combined dataset has 135,122 sentence rows: 7 books and 8 films (*Deathly Hallows* is two films). |
 | Book-to-film scene linking | **Done but weak.** See "Known problems". |
 | Emotion (`3_emotion_analysis/`) | **Code exists, but it was written for the Hunger Games pilot** and is not yet usable on Harry Potter. No Harry Potter gold labels exist. |
-| Sentiment (`4_sentiment_analysis/`) | Baseline only (Naive Bayes and DistilBERT on review data). It is out of domain for fiction. |
-| Tone (`2_tone_analysis/`) | **Not started.** There is no definition of tone yet. |
+| Sentiment (`2_sentiment_analysis/`) | Baseline only (Naive Bayes and DistilBERT on review data). It is out of domain for fiction. |
+| Tone (`4_tone_analysis/`) | **Not started.** There is no definition of tone yet. |
 | Comparison and charts (`5_output_analysis_and_visuals/`) | Pilot code, not ported to Harry Potter. |
 
 **The main dataset is `1_preprocessing/output/harrypotter_all_sentences.csv`.** Books and movies are stacked in one table. Key columns:
