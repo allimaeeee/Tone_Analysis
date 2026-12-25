@@ -1,0 +1,41 @@
+﻿#,Movie scene,Same scene?,Movie is...,spoken_book,spoken_movie,spoken_change,all_book,all_movie,all_change
+1,"Sorcerer’s Stone, Scene 8
+INT. GRINGOTTS - DAY",yes,lighter,-0.222,0.013,0.235,-0.002,0.042,0.044
+2,"Sorcerer’s Stone, Scene 39
+INT. LIBRARY CORRIDOR - NIGHT",yes,darker,-0.098,0.153,0.251,0.078,0.084,0.005
+3,"Chamber of Secrets, Scene 4
+INT. HARRY'S BEDROOM - DAY",yes,darker,0.293,0.101,-0.192,0.096,0.133,0.037
+4,"Chamber of Secrets, Scene 30
+INT. KING'S CROSS",yes,lighter,0.4,0.212,-0.188,0.257,0.061,-0.196
+5,"Chamber of Secrets, Scene 112
+INT. TUNNEL - NIGHT (LATER)",partly,about the same,0.146,0.212,0.065,0.115,0.103,-0.011
+6,"Prisoner of Azkaban, Scene 52
+INT. GRYFFINDOR COMMON ROOM - MORNING",partly,about the same,-0.169,0.041,0.21,0.028,0.049,0.021
+7,"Prisoner of Azkaban, Scene 55
+INT. HOSPITAL WING - DAY",partly,can't tell,0.149,0.157,0.008,0.097,0.179,0.082
+8,"Prisoner of Azkaban, Scene 56
+EXT. BLACK LAKE - LATE AFTERNOON",yes,lighter,0.329,0.145,-0.184,0.274,0.122,-0.152
+9,"Goblet of Fire, Scene 43
+EXT. COURTYARD - NIGHT (LATER)",yes,lighter,0.073,-0.134,-0.206,0.214,0.093,-0.121
+10,"Goblet of Fire, Scene 59
+INT. DUMBLEDORE'S OFPICE - NIGHT (MOMENTS LATE:",partly,darker,-0.079,-0.129,-0.05,-0.099,-0.134,-0.035
+11,"Order of the Phoenix, Scene 51
+INT. HOGWARTS HALLWAY - DAY",partly,lighter,-0.03,-0.026,0.004,0.065,0.059,-0.006
+12,"Order of the Phoenix, Scene 82
+INT. WARD —- DAY",yes,about the same,0.03,-0.055,-0.086,0.076,0.011,-0.065
+13,"Order of the Phoenix, Scene 137
+INT. ENTRY HALL - DAY",yes,about the same,-0.233,-0.224,0.009,-0.187,-0.165,0.022
+14,"Half-Blood Prince, Scene 5
+EXT. SPINNER’S END - LATE AFTERNOON (MOMENTS LATER)",yes,lighter,0.103,0.007,-0.096,0.103,0.09,-0.013
+15,"Half-Blood Prince, Scene 71
+EXT. DARK CORRIDOR - NIGHT (MOMENTS LATER)",yes,lighter,0.219,-0.269,-0.488,0.177,-0.107,-0.285
+16,"Deathly Hallows - Part 1, Scene 54
+INT. SECOND FLOOR LANDING - MORNING",no,,0.05,-0.085,-0.135,0.081,-0.113,-0.194
+17,"Deathly Hallows - Part 1, Scene 44
+EXT. LONDON STREET - NIGHT (MOMENTS LATER)",yes,lighter,0.168,-0.001,-0.169,0.038,0.082,0.043
+18,"Deathly Hallows - Part 1, Scene 158
+EXT. RIVERBANK - DUSK",partly,darker,0.242,-0.009,-0.251,0.299,0.045,-0.255
+19,"Deathly Hallows - Part 2, Scene 59
+INT./EXT. GREAT HALL/COURTYARD - SAME TIME - NIGHT",partly,lighter,-0.043,-0.088,-0.046,0.073,-0.084,-0.156
+20,"Deathly Hallows - Part 2, Scene 142
+EXT. HOGWARTS CASTLE - DAY",yes,lighter,-0.221,-0.167,0.054,-0.059,-0.19,-0.131

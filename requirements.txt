@@ -1,6 +1,7 @@
 # Core data handling
 pandas
 numpy
+scipy             # finding book passages (1_preprocessing/find_passages.py)
 openpyxl          # reading/writing the hand-label .xlsx files
 
 # Preprocessing (1_preprocessing/)

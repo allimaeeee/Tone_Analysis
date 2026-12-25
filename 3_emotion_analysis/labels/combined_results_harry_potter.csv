@@ -1,0 +1,60 @@
+﻿#,From,Type,SENTENCE TO LABEL,Emotion,label,always_neutral,emolit_0.5,emolit_cutoffs,distilbert,combined
+1,"Book: Sorcerer’s Stone, Chapter 13",narration,"Snape, sneaking into the forest while everyone else was at dinner — what was going on?",curiosity,surprise,neutral,surprise,surprise,surprise,surprise
+2,"Book: Chamber of Secrets, Chapter 10",narration,The class began to leave.,neutral,neutral,neutral,neutral,neutral,neutral,neutral
+3,"Movie: Prisoner of Azkaban, Scene 38",dialogue,... would you be so kind as to select one of the blue ones?,annoyance,anger,neutral,surprise,neutral,surprise,surprise
+4,"Movie: Order of the Phoenix, Scene 49",dialogue,"Well, she couldn’t keep her eyes off you, could she?!",annoyance,anger,neutral,joy,joy,surprise,joy
+5,"Book: Goblet of Fire, Chapter 26",narration,"squeaked the elf, and he put his hand in the pocket of his shorts and drew out a ball of what looked like slimy, grayish-green rat tails.",neutral,neutral,neutral,anger,anger,neutral,anger
+6,"Movie: Deathly Hallows - Part 1, Scene 162",stage direction,"Harry peers up, his eyes SWOLLEN to slits, his face HORRIBLY MISSHAPEN.",pain,sadness,neutral,sadness,disgust,sadness,disgust
+7,"Movie: Chamber of Secrets, Scene 34",dialogue,Look at my wand!,despair,sadness,neutral,joy,joy,neutral,joy
+8,"Movie: Half-Blood Prince, Scene 16",dialogue,"You are, like my friend Mr. Potter --one of a kind.",admiration,joy,neutral,joy,joy,joy,joy
+9,"Book: Goblet of Fire, Chapter 6",narration,"nine people, two of them grown men, clutching this manky old boot in the semidarkness, waiting. . . .",neutral,neutral,neutral,neutral,neutral,neutral,neutral
+10,"Movie: Deathly Hallows - Part 2, Scene 10",dialogue,"For God’s sake, Cissy, you’ve got a wand!",anger,anger,neutral,anger,anger,joy,joy
+11,"Movie: Order of the Phoenix, Scene 155",stage direction,He and Harry begin making their way away from the fighting.,fear,fear,neutral,neutral,neutral,neutral,neutral
+12,"Movie: Half-Blood Prince, Scene 43",stage direction,"Harry considers the dagger in his hand, then places the flat of the blade against the bean and presses.",curiosity,surprise,neutral,neutral,neutral,neutral,neutral
+13,"Movie: Sorcerer’s Stone, Scene 4",stage direction,- Bunt Petunia cracks-an EGG.,neutral,neutral,neutral,joy,joy,neutral,neutral
+14,"Book: Sorcerer’s Stone, Chapter 4",dialogue,"Meant ter turn him into a pig, but I suppose he was so much like a pig anyway there wasn’t much left ter do.",sadness,sadness,neutral,anger,anger,neutral,anger
+15,"Movie: Deathly Hallows - Part 1, Scene 155",dialogue,And so Death took the first brother for his own...,neutral,neutral,neutral,anger,anger,neutral,anger
+16,"Book: Order of the Phoenix, Chapter 27",narration,He had never seen Umbridge looking so happy.,joy,joy,neutral,joy,joy,joy,joy
+17,"Book: Prisoner of Azkaban, Chapter 21",narration,"he had to know, had to find out. . . .",curiosity,surprise,neutral,surprise,surprise,neutral,surprise
+18,"Book: Chamber of Secrets, Chapter 6",dialogue,It might provoke them.,nervousness,fear,neutral,neutral,neutral,neutral,neutral
+19,"Movie: Goblet of Fire, Scene 29",dialogue,He's out there somewhere.,fear,fear,neutral,fear,fear,neutral,fear
+20,"Book: Chamber of Secrets, Chapter 8",narration,It was common knowledge that he was always begging Dumbledore to let him suspend students by their ankles from the ceiling.,neutral,neutral,neutral,neutral,neutral,neutral,neutral
+21,"Movie: Goblet of Fire, Scene 50",stage direction,His fingers s ip—frbs his throat.,fear,fear,neutral,fear,disgust,neutral,disgust
+22,"Book: Order of the Phoenix, Chapter 20",dialogue,"Partly ’cause they don’ like wizards an’ we didn’ want ter put their backs up too soon, and partly ’cause Dumbledore had warned us You-Know-Who was bound ter be after the giants",calmness,neutral,neutral,fear,fear,neutral,fear
+23,"Movie: Chamber of Secrets, Scene 84",stage direction,"The trio wheels, spots Hagrid grinning at them.",embarrassment,sadness,neutral,joy,joy,neutral,joy
+24,"Movie: Deathly Hallows - Part 2, Scene 2",stage direction,"We DRAW CLOSER, but nothing more is revealed.",fear,fear,neutral,neutral,neutral,neutral,neutral
+25,"Book: Deathly Hallows, Chapter 26",narration,"Then the worst scream yet made Harry look down: Ron and Hermione were waist-deep in treasure, struggling to keep Bogrod from slipping beneath the rising tide, but Griphook had sunk out of sight and nothing but the tips of a few long fingers were left in view.",fear,fear,neutral,fear,fear,fear,fear
+26,"Movie: Deathly Hallows - Part 2, Scene 52",dialogue,"Got loads of those, though, doesn’t she?",amusement,joy,neutral,surprise,surprise,surprise,surprise
+27,"Book: Goblet of Fire, Chapter 25",dialogue,nearly all the bubbles had gone. . . .,neutral,neutral,neutral,neutral,neutral,neutral,neutral
+28,"Book: Deathly Hallows, Chapter 10",dialogue,"Someone had searched before me,",surprise,surprise,neutral,neutral,neutral,neutral,neutral
+29,"Book: Prisoner of Azkaban, Chapter 3",narration,"Pulling himself up, Harry stared out of the dark window and saw that they were now bowling along a completely different street.",neutral,neutral,neutral,neutral,neutral,neutral,neutral
+30,"Movie: Sorcerer’s Stone, Scene 18",stage direction,"I prefer Sir Nicolas, if you don’t mind.",neutral,neutral,neutral,joy,joy,joy,joy
+31,"Book: Deathly Hallows, Chapter 9",dialogue,"Just as a matter of interest, why Tottenham Court Road?",curiosity,surprise,neutral,surprise,surprise,surprise,surprise
+32,"Book: Order of the Phoenix, Chapter 20",narration,"she said slowly and loudly, as though speaking to somebody deaf.",disapproval,anger,neutral,neutral,neutral,neutral,neutral
+33,"Book: Deathly Hallows, Chapter 7",narration,The rest of her speech was lost; Harry had got up and hugged her.,love,joy,neutral,joy,joy,sadness,joy
+35,"Book: Prisoner of Azkaban, Chapter 13",dialogue,Can’t you give her a break?,annoyance,anger,neutral,anger,anger,surprise,anger
+36,"Movie: Chamber of Secrets, Scene 68",dialogue,I sneaked those out of the laundry.,excitement,joy,neutral,neutral,neutral,neutral,neutral
+37,"Movie: Deathly Hallows - Part 1, Scene 88",dialogue,Especially with Ron like this.,fear,fear,neutral,neutral,neutral,neutral,neutral
+38,"Movie: Goblet of Fire, Scene 15",dialogue,You've been discovered at the scene of the erime!,anger,anger,neutral,neutral,neutral,neutral,neutral
+39,"Movie: Prisoner of Azkaban, Scene 55",dialogue,"After he saved you, he sent them straight off.",neutral,neutral,neutral,neutral,neutral,neutral,neutral
+40,"Movie: Sorcerer’s Stone, Scene 31",dialogue,"Mind you, she might.",neutral,neutral,neutral,neutral,neutral,neutral,neutral
+41,"Movie: Order of the Phoenix, Scene 158",dialogue,But I don’t have any special powers.,curiosity,surprise,neutral,neutral,neutral,anger,neutral
+42,"Book: Sorcerer’s Stone, Chapter 3",narration,It seemed to be coming from a large metal tub in the sink.,disgust,disgust,neutral,neutral,neutral,neutral,neutral
+43,"Book: Half-Blood Prince, Chapter 6",narration,"said Hermione, walking on.",neutral,neutral,neutral,neutral,neutral,neutral,neutral
+44,"Book: Sorcerer’s Stone, Chapter 16",dialogue,"White always plays first in chess,",neutral,neutral,neutral,neutral,neutral,neutral,neutral
+45,"Movie: Order of the Phoenix, Scene 10",stage direction,"The street is not very crowded, as the sun rises in the east.",neutral,neutral,neutral,neutral,neutral,neutral,neutral
+46,"Movie: Prisoner of Azkaban, Scene 86",stage direction,"It reads: ""Peter Pettigrew.""",fear,fear,neutral,neutral,neutral,neutral,neutral
+47,"Movie: Chamber of Secrets, Scene 33",stage direction,"The car reappears from above, gliding away FROM CAMERA.",neutral,neutral,neutral,neutral,neutral,neutral,neutral
+48,"Book: Half-Blood Prince, Chapter 23",dialogue,"All of them realize that, one day, amongst their many victims, there is sure to be one who rises against them and strikes back!",optimism,joy,neutral,neutral,neutral,neutral,neutral
+49,"Movie: Half-Blood Prince, Scene 111",dialogue,There was a flower petal floating upon the surface.,neutral,neutral,neutral,neutral,neutral,neutral,neutral
+50,"Book: Prisoner of Azkaban, Chapter 22",dialogue,— doesn’t sound like there’s anything we can do —,sadness,sadness,neutral,anger,anger,anger,anger
+51,"Book: Half-Blood Prince, Chapter 6",dialogue,"Watch where you’re putting your pins, woman!",anger,anger,neutral,neutral,neutral,neutral,neutral
+52,"Book: Order of the Phoenix, Chapter 27",dialogue,"I didn’t — I meant — sorry,",embarrassment,sadness,neutral,sadness,sadness,sadness,sadness
+53,"Movie: Deathly Hallows - Part 2, Scene 21",stage direction,The SCRATCH of goblin quills seems to grow louder.,fear,fear,neutral,joy,joy,neutral,joy
+54,"Book: Half-Blood Prince, Chapter 14",narration,"She’s Ron’s sister, Harry told himself firmly.",neutral,neutral,neutral,joy,joy,neutral,joy
+55,"Book: Chamber of Secrets, Chapter 3",dialogue,"I mean, there’s only so many times you can polish a prefect badge. . . .",disapproval,anger,neutral,neutral,neutral,neutral,neutral
+56,"Movie: Goblet of Fire, Scene 51",stage direction,"Slowly, it takes shape: It's the MERMAID from the painting in the Pre fy bathroom.",surprise,surprise,neutral,neutral,neutral,neutral,neutral
+57,"Book: Goblet of Fire, Chapter 33",dialogue,but might not your energies have been better directed toward finding and aiding your master?,disapproval,anger,neutral,joy,neutral,surprise,neutral
+58,"Movie: Sorcerer’s Stone, Scene 46",dialogue,: What was that thing you saved me from?,curiosity,surprise,neutral,surprise,surprise,surprise,surprise
+59,"Movie: Half-Blood Prince, Scene 119",stage direction,"Dumbledore smiles, motions: Be my guest.",admiration,joy,neutral,joy,joy,joy,joy
+60,"Movie: Prisoner of Azkaban, Scene 73",stage direction,ANCIENT CHARTS drape the walls while gleaming SPHERES OF SPUN GLASS ORBIT one another silently.,neutral,neutral,neutral,neutral,neutral,neutral,neutral

@@ -4,6 +4,12 @@ flagged 123 movie rows as ocr_noise (mostly symbols, under 8 letters)
 flagged 2735 rows as fragment (3 letters or fewer, e.g. 'No,'); they are real, kept
 set 20 implausible speaker names to empty (more than 3 words or contains punctuation); examples: ['= ---—}]-.~ — = Ae 2 Awe Ee', 'So, | Ea', '“Ghooting Draft White 11/09/00 64', 'It Was Hogwarts Business', 'Harry / Ron / Fred/ George']
 split 192 sentences longer than 350 characters into 392 pieces (longest piece now 350 characters)
+moved 13 spoken lines from stage direction to dialogue
+trimmed stray marks from 89 movie lines
+cleaned 133 speaker names, e.g. '‘Harry' -> 'Harry'
+flagged 290 movie rows as ocr_garbled (misread words); kept, but leave them out of scoring
+flagged 84 movie rows as camera (only a camera move); kept, but leave them out of scoring
+flagged 4 movie rows as credits (end page); kept, but leave them out of scoring
 rows: 134989 -> 135122
 
 movie scenes matched to a book scene:
@@ -20,4 +26,4 @@ Harry Potter and the Sorcerer’s Stone              53       52        0.26
 
 wrote 135,122 rows, 552 distinct scene_ids (176 shared by a book and a movie scene)
 
-flags: Counter({'fragment': 2735, 'split_long': 392, 'ocr_noise': 123, 'speaker_suspect': 20})
+flags: Counter({'fragment': 2735, 'split_long': 392, 'ocr_garbled': 290, 'ocr_noise': 123, 'camera': 84, 'speaker_suspect': 20, 'credits': 4})

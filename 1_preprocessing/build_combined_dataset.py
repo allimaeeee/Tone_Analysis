@@ -35,7 +35,10 @@ Anomalies handled (details in the report file)
   * very long cells: sentences over MAX_CHARS are cut at dashes, semicolons or commas into pieces (split_part = "1/3")
   * OCR junk in the movie scripts (rows with no real words) is dropped; weak ones are flagged
   * speaker names that are really sentence fragments (OCR) are set empty
-  * flags column: split_long, fragment, ocr_noise, speaker_suspect (can hold several, separated by ;)
+  * stray scanning marks (| » = ~) are trimmed from movie lines and speaker names
+  * a few spoken lines filed as stage directions are put right (MISFILED)
+  * flags column: split_long, fragment, ocr_noise, speaker_suspect (can hold several, separated by ;), and for movies
+    ocr_garbled (scanned script with misread words), camera (only a camera move), credits (the studio's end page)
 """
 import re
 import sys
@@ -62,6 +65,32 @@ ours ourselves out over own same she should so some such than that the their the
 this those through to too under until up very was we were what when where which while who whom why will with would you your
 yours yourself yourselves said say says one back like get got go going know see well oh yes right come look think want
 int ext day night continued cont""".split())
+
+SCANNED = {"Harry Potter and the Sorcerer’s Stone", "Harry Potter and the Goblet of Fire",
+           "Harry Potter and the Order of the Phoenix"}      # the scripts that were read with OCR
+GARBLED_SHARE = 0.15  # flag a scanned line when this share of its words are not real words
+DICTIONARY = Path("/usr/share/dict/words")  # comes with macOS; without it a few more lines get flagged
+CAMERA_MAX_WORDS = 12
+CAMERA = re.compile(r"(?<!BOX )\bCAMERA\b|\b(?:ANGLE|CLOSE ON|WIDER|CLOSER|POV|DISSOLVE|FADE|CRANE|TRACKING|CLOSEUP|"
+                    r"PULL BACK|PUSH IN|MOMENTS LATER|MINUTES LATER|HELICOPTER SHOT)\b|^We (?:[A-Z]{3,})\b")
+PERSON = re.compile(r"\b(?:he|she|they|his|her|their|him|them|face|faces|eyes)\b", re.I)
+
+# spoken lines the script parser filed as stage directions: (film, line) -> speaker, checked by reading the scene
+MISFILED = {
+    ("Sorcerer’s Stone", "Seventeen Sickles an ounce for Dragon Liver, can you imagine?"): "Plump Woman",
+    ("Sorcerer’s Stone", "They’re mad!"): "Plump Woman",
+    ("Sorcerer’s Stone", "I prefer Sir Nicolas, if you don’t mind."): "Nearly Headless Nick",
+    ("Sorcerer’s Stone", "I know what you're."): "Oliver Wood",
+    ("Sorcerer’s Stone", "thinking, Harry."): "Oliver Wood",
+    ("Sorcerer’s Stone", "I’m"): "Harry",
+    ("Sorcerer’s Stone", "_...I have strength enough...for this."): "Voldemort",
+    ("Sorcerer’s Stone", ": blood can sustain me, but it cannot"): "Voldemort",
+    ("Sorcerer’s Stone", "ee since then I’m afraid I’ve lost my liking"): "Dumbledore",
+    ("Prisoner of Azkaban", "I could've killed him."): "Harry",
+    ("Prisoner of Azkaban", "There are stories about him and your mother, you know."): "Professor Lupin",
+    ("Prisoner of Azkaban", "Some are even true."): "Professor Lupin",
+    ("Prisoner of Azkaban", "But I think it's safe to say, in the end, you'll know them best by getting to know yourself."): "Professor Lupin",
+}
 
 COMBINED_COLUMNS = [
     "sentence_id", "uid", "source", "book_num", "book_title", "chapter", "chapter_num", "chapter_title",
@@ -152,8 +181,72 @@ def clean_rows(df, report):
     report.append(f"split {n_split_rows} sentences longer than {MAX_CHARS} characters into {n_split_rows + n_new} pieces "
                   f"(longest piece now {df['sentence'].str.len().max()} characters)")
     df["flags"] = df["flags"].str.rstrip(";")
+    df = clean_movie_rows(df, report)
     report.append(f"rows: {n_start} -> {len(df)}")
     return df.reset_index(drop=True)
+
+
+def words(text):
+    return [w.lower().replace("’", "'") for w in re.findall(r"[A-Za-z]+(?:['’][a-z]+)?", text) if len(w) > 1]
+
+
+def clean_speaker(name):
+    """'‘Harry' -> 'Harry', 'Firenze |' -> 'Firenze'. None if no real word is left."""
+    name = re.sub(r"[^\w\s.'’&/#()-]|_|\b\d+\b", " ", name)
+    name = re.sub(r"(?<!\w)['’.&/-]+|['’&/-]+(?!\w)", lambda m: m.group() if m.group() in "&/" else " ", name)
+    name = " ".join(name.split()).strip(" &/-")
+    return name if re.search(r"[A-Za-z]{2}", name) else None
+
+
+def clean_movie_rows(df, report):
+    """Movie lines only: trim scanning marks, fix misfiled speech, and flag lines not to score. No row is dropped."""
+    movie, scanned = df["source"] == "movie", df["book_title"].isin(SCANNED)
+
+    n = 0
+    for (film, line), speaker in MISFILED.items():
+        hit = movie & (df["book_title"] == f"Harry Potter and the {film}") & (df["sentence"] == line) & (df["type"] == "stage_direction")
+        df.loc[hit, ["type", "speaker"]] = ["dialogue", speaker]
+        n += int(hit.sum())
+    report.append(f"moved {n} spoken lines from stage direction to dialogue")
+
+    trimmed = df["sentence"].str.replace(r"^[\s|»«=~_:;©°•]+|[\s|»«=~_]+$", "", regex=True)
+    change = movie & (trimmed != df["sentence"]) & (trimmed.map(letters) > 0)
+    df.loc[change, "sentence"] = trimmed[change]
+    report.append(f"trimmed stray marks from {int(change.sum())} movie lines")
+
+    spk = df["speaker"].fillna("").astype(str)
+    odd = movie & scanned & spk.str.contains(r"[^\w\s.'’&/#()-]|_|^\W|\W$", regex=True)
+    new = spk[odd].map(clean_speaker)
+    change = new[new.fillna("") != spk[odd]]
+    df.loc[change.index, "speaker"] = change
+    report.append(f"cleaned {len(change)} speaker names, e.g. '‘Harry' -> 'Harry'")
+
+    # real words: in a book, a clean script, the computer's dictionary, or 3+ times in the scanned scripts (names, spells)
+    known = {w for s in df.loc[~(movie & scanned), "sentence"] for w in words(s)}
+    known |= {w for w, c in Counter(w for s in df.loc[movie & scanned, "sentence"] for w in words(s)).items() if c >= 3 and len(w) > 3}
+    if DICTIONARY.exists():
+        known |= {w.lower() for w in DICTIONARY.read_text().split()}
+    def real(w):
+        w = w.split("'")[0]
+        return any(x in known for x in (w, *(re.sub(end + "$", new, w) for end, new in
+                   (("s", ""), ("es", ""), ("d", ""), ("ed", ""), ("ing", ""), ("ing", "e"), ("ly", ""), ("er", "")))))
+    def share(text):
+        w = words(text)
+        return sum(not real(x) for x in w) / len(w) if w else 0
+    text_rows = movie & (df["type"] != "scene_heading")
+    garbled = text_rows & scanned & (df["sentence"].map(share) >= GARBLED_SHARE)
+
+    names = {n.lower() for s in df.loc[movie, "speaker"].dropna() for n in re.findall(r"[A-Z][a-z]{2,}", s)}
+    def only_camera(text):
+        return (bool(CAMERA.search(text)) and len(text.split()) <= CAMERA_MAX_WORDS
+                and not PERSON.search(text) and not names.intersection(words(text)))
+    camera = movie & (df["type"] == "stage_direction") & df["sentence"].map(only_camera)
+    credits = movie & (df["speaker"] == "The End")
+    for flag, rows, what in (("ocr_garbled", garbled, "misread words"), ("camera", camera, "only a camera move"),
+                             ("credits", credits, "end page")):
+        df.loc[rows, "flags"] = (df.loc[rows, "flags"] + ";" + flag).str.lstrip(";")
+        report.append(f"flagged {int(rows.sum())} movie rows as {flag} ({what}); kept, but leave them out of scoring")
+    return df
 
 
 # ---------------------------------------------------------------- scene matching
