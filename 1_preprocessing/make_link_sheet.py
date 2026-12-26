@@ -44,12 +44,15 @@ RULES = [
 ]
 
 
-def paragraphs(book, first_uid):
-    """Paragraph number (within its story) of every book row, taken from the stage 1 table."""
+def paragraphs(book):
+    """Paragraph number (within its story) of every book row, taken from the stage 1 table (same rows, same order,
+    except that long sentences were split into pieces)."""
     own = read_sentences(BOOK_SENTENCES)
-    text = dict(zip(zip(own["book_num"], own["sentence"]), own["paragraph"]))
-    found = pd.Series([text.get(k) for k in zip(book["book_num"], book["sentence"])], index=book.index)
-    return found.ffill().astype(int)          # pieces of a split sentence are not in the table: same paragraph
+    whole = book["split_part"].eq("") | book["split_part"].str.startswith("1/")
+    assert whole.sum() == len(own), "the combined dataset is out of date: rebuild it"
+    found = pd.Series(np.nan, index=book.index)
+    found[whole] = own["paragraph"].astype(int).to_numpy()
+    return found.ffill().astype(int)
 
 
 def windows(part):
@@ -77,7 +80,7 @@ def make(old_path):
     assert data["old"]["uid"].tolist() == data["new"]["uid"].tolist(), "the two files do not have the same rows"
     new = data["new"]
     book = new[new["source"] == "book"].copy()
-    book["para"] = paragraphs(book, None)
+    book["para"] = paragraphs(book)
 
     movie = usable(new[(new["source"] == "movie") & ~new["type"].isin(["scene_heading", "transition"])])
     scenes = []
