@@ -183,6 +183,26 @@ def all_scenes(df):
                 "last_uid", "sentences", "cross_reference_id", "scene_match_score", "scene_text"]]
 
 
+def scene_matches(df, matches):
+    """One row per movie scene with the columns of both linked scenes side by side (book_* empty if unlinked).
+    dialogue_sentiment_score is the mean over the scene's dialogue rows, leaving out rows not fit for scoring."""
+    scenes = all_scenes(df).set_index("scene_id")
+    talk = df[(df["type"] == "dialogue") & ~df["flags"].fillna("").str.contains(LEAVE_OUT)]
+    scenes["dialogue_sentiment_score"] = pd.to_numeric(talk["sentiment_score"]).groupby(talk["scene_id"]).mean().round(4)
+    side = ["book_title", "chapter_num", "chapter_title", "first_uid", "last_uid", "sentences",
+            "dialogue_sentiment_score", "scene_text"]
+    movie = scenes[scenes["source"] == "movie"].sort_index()
+    link = pd.to_numeric(movie["cross_reference_id"]).astype("Int64")
+    book = scenes.reindex(link)[side].set_axis(movie.index)
+    out = movie[["book_num"]].assign(movie_scene_id=movie.index, book_scene_id=link,
+                                     scene_match_score=movie["scene_match_score"])
+    out["script_paragraphs"] = matches.set_index("movie_scene_id")["script_paragraphs"].reindex(movie.index)
+    out = out.join(movie[side].add_prefix("movie_"))
+    book = book.rename(columns={"book_title": "title"}).add_prefix("book_")
+    book["book_sentences"] = book["book_sentences"].astype("Int64")
+    return out.join(book)
+
+
 # ---------------------------------------------------------------- both
 def split_and_match(df, report):
     """Fill scene_id, cross_reference_id and scene_match_score. Returns the frame and one row per movie scene."""

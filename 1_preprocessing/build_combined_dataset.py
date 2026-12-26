@@ -10,7 +10,7 @@ Reads   output/harrypotter_book_sentences.csv      (harrypotter_to_sentences.py)
 Writes  output/harrypotter_all_sentences.csv       (utf-8-sig so Excel shows curly quotes correctly), with
                                                    sentiment columns from 2_sentiment_analysis/label_sentiment.py
         output/harrypotter_allscenes.csv           one row per book or movie scene, with its link (if any)
-        output/harrypotter_scene_matches.csv       one row per movie scene: which book scene it was matched to
+        output/harrypotter_scene_matches.csv       one row per movie scene, side by side with its book scene
         output/harrypotter_anomaly_report.txt      what was changed and why
 
 IDs
@@ -51,7 +51,7 @@ MOVIES_CSV = OUT / "harrypotter_movie_sentences.csv"
 
 sys.path.insert(0, str(HERE.parent / "2_sentiment_analysis"))
 from label_sentiment import add_sentiment  # noqa: E402
-from scene_split import all_scenes, split_and_match  # noqa: E402
+from scene_split import all_scenes, scene_matches, split_and_match  # noqa: E402
 
 MAX_CHARS = 350       # longer cells are split
 SPLIT_AT = [r"\s—\s|—", r";\s", r":\s", r",\s", r"\s"]  # preferred cut points, strongest first
@@ -291,7 +291,7 @@ def main():
 
     df.to_csv(OUT / "harrypotter_all_sentences.csv", index=False, encoding="utf-8-sig")
     all_scenes(df).to_csv(OUT / "harrypotter_allscenes.csv", index=False, encoding="utf-8-sig")
-    matches.to_csv(OUT / "harrypotter_scene_matches.csv", index=False, encoding="utf-8-sig")
+    scene_matches(df, matches).to_csv(OUT / "harrypotter_scene_matches.csv", index=False, encoding="utf-8-sig")
     report.append(f"\nwrote {len(df):,} rows, {df['scene_id'].nunique():,} distinct scene_ids "
                   f"({int(matches['book_scene_id'].nunique())} book scenes and {int(matches['book_scene_id'].count())} movie scenes "
                   "are cross-referenced)")
