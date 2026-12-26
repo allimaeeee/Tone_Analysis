@@ -32,6 +32,7 @@ SCENE_MATCHES = PREPROCESSING / "output" / "harrypotter_scene_matches.csv"
 # stage 3: emotion
 GOEMOTIONS = EMOTION / "training" / "goemotions"
 EMOTION_MODEL = ROOT / "models" / "emotion_distilbert"             # fine-tuned DistilBERT (git-ignored, ~270 MB)
+EMOLIT_MODEL = ROOT / "models" / "emolit_distilbert"                # the same model trained further on EmoLit (38 emotions)
 GOLD_LABELS = EMOTION / "labels"                                   # hand labels and every model's scores on them
 GOLD_FILE = GOLD_LABELS / "emotion_labels_done.csv"                # the Harry Potter hand labels (to be made)
 EMOTION_OUT = EMOTION / "output"
