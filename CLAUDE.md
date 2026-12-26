@@ -60,12 +60,12 @@ Scripts in stages 2 to 5 take their paths from `paths.py`. See `plan.md` for the
 
 Book and movie sentence CSVs share one layout (`1_preprocessing/output/`), so they can be stacked:
 
-- Identity: `sentence_id, source (book|movie), book_title, book_num, chapter_num, chapter_title, sequence_num, sentence` (the per-source CSVs also have `chapter`)
+- Identity: `sentence_id, source (book|movie), book_title, book_num, chapter_num, chapter_title, sequence_num, sentence` (the per-source CSVs also have `chapter`, and the book CSV has `paragraph`)
 - `type`: books use `narration | dialogue`. Movies use `dialogue | stage_direction | parenthetical | scene_heading | transition`. For movies, "chapter" columns hold the **scene**. A book row is one sentence, except that a quote is never split and stays with its dialogue tag; spoken words keep their quote marks, and `paths.spoken_text()` removes the tag for dialogue-to-dialogue comparison.
 - `speaker` is a heuristic and will contain errors. Movies also have `voice` (V.O. / O.S.).
 - The combined CSV also has `uid, scene_id, scene_match_score, cross_reference_id, flags`, and `sentiment, sentiment_score` (-1 to 1, empty for scene headings and transitions).
 - Empty, to be filled by later layers: `characters_involved, primary_emotion, secondary_emotions, tone, intensity, method, confidence_score, alignment`.
-- `scene_id` is unique to one book scene or one movie scene. `cross_reference_id` is the `scene_id` of the match in the other medium (book rows may list several, separated by `;`; empty means unmatched).
+- A book scene is a "book unit" after Pial et al. 2023 (`1_preprocessing/scene_split.py`): a few paragraphs on one subject, not a true scene. `scene_id` is unique to one book scene or one movie scene. `cross_reference_id` is the `scene_id` of the match in the other medium (book rows may list several, separated by `;`; empty means unmatched). Matching has no cut-off, so nearly every movie scene gets a link; treat links as unverified.
 - Film 7 appears as `book_num` 7 for both Deathly Hallows films. Tell them apart by `book_title` ("Part 1" / "Part 2").
 - Files are `utf-8-sig`, so open them with `encoding="utf-8-sig"` or pandas will keep a BOM in the first column name.
 

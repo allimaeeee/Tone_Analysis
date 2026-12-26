@@ -77,7 +77,7 @@ def find(df):
                         "rows": len(g), "dialogue": int((g["type"] == "dialogue").sum()), "linked": g["cross_reference_id"].iloc[0] != "",
                         "likeness": round(float(likeness[i, j]), 2), "same_lines": int(same[i, j]),
                         "book_chapter": f"Chapter {passage['chapter_num'].iloc[0]}", "first": passage["uid"].iloc[0], "last": passage["uid"].iloc[-1],
-                        "in_linked_chapter": passage["scene_id"].iloc[0] == g["cross_reference_id"].iloc[0]})
+                        "in_linked_chapter": passage["chapter_num"].iloc[0] in set(book.loc[book["scene_id"] == g["cross_reference_id"].iloc[0], "chapter_num"])})
     return pd.DataFrame(out)
 
 

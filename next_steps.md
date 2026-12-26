@@ -29,7 +29,7 @@ The old `next-steps.md` (hyphen) was a stale November to-do list and has been re
 - `source` is `book` or `movie`.
 - `type` is `narration`, `dialogue`, `stage_direction`, `parenthetical`, `scene_heading`, or `transition`.
 - `scene_id` is unique to each book or movie scene. `cross_reference_id` holds the matching scene's `scene_id`.
-- `scene_match_score` shows how confident that link is.
+- `scene_match_score` is the share of a movie scene's paragraphs that aligned to that book scene. It is not a confidence measure: short scenes often score 1.0.
 - `flags` marks `ocr_noise`, `fragment`, `split_long`, and `speaker_suspect`.
 - The columns `primary_emotion`, `secondary_emotions`, `tone`, `intensity`, `method`, `confidence_score`, and `alignment` are empty. Later layers fill them.
 
@@ -53,7 +53,7 @@ It should print 97,342 rows. Always read the CSVs with `encoding="utf-8-sig"`.
 
 ## 4. Known problems to understand before building
 
-1. **Scene links are low confidence.** Mean cosine similarity per film is only about 0.15 to 0.26 (`output/harrypotter_anomaly_report.txt`). Only 176 of 312 book scenes have a movie scene cross-referenced to them. Every book-vs-film number depends on this alignment, so spot-check it before trusting any result. Open `harrypotter_scene_matches.csv` and read about 30 matches by hand.
+1. **Scene links are low confidence.** The matcher (`scene_split.py`) has no cut-off, so 1,018 of 1,021 movie scenes get a link, many of them doubtful. Every book-vs-film number depends on this alignment, so spot-check it before trusting any result. Open `harrypotter_scene_matches.csv` and read about 30 matches by hand.
 2. **Pilot scripts are broken in the new layout.** Files in `3_emotion_analysis/` and `5_output_analysis_and_visuals/` use old paths and imports (`from test_emotion_model import ...`), and Hunger Games prompts and column names (`pov_character`). Do not run them until Phase 0 below is done.
 3. **OCR noise.** *Sorcerer's Stone*, *Goblet of Fire*, and *Order of the Phoenix* were read with tesseract. Some junk rows are already dropped or flagged, but filter on `flags` before scoring.
 4. **Speaker labels are heuristics** and contain errors.
@@ -71,7 +71,7 @@ Each step ends with something you can check. Longer detail is in `plan.md`.
 
 ### Step 2: Check the alignment (half a day to a day)
 - Hand-check 30 or more scene matches across different films. Record how many are correct.
-- Decide a minimum `scene_match_score` below which a scene is excluded from book-vs-film comparisons.
+- Decide which links to exclude from book-vs-film comparisons (for example by requiring shared spoken lines, as `find_passages.py` does).
 - **Done when:** you have a written precision estimate and a threshold, saved in `considerations.md`.
 
 ### Step 3: Make Harry Potter gold labels (1 to 2 days)

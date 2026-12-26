@@ -1,17 +1,27 @@
-# Core data handling
+# pip install -r requirements.txt
+#
+# Also needed, not installable from this file:
+#   python -m spacy download en_core_web_sm      spaCy's English model (sentence splitting, lemmas)
+#   brew install tesseract                       only to re-run the OCR of the scanned screenplays
+#
+# The sentence-transformers package is not needed: transformers loads the SBERT model directly.
+# The first run downloads models from Hugging Face.
+
+# Data handling
 pandas
 numpy
-scipy             # finding book passages (1_preprocessing/find_passages.py)
+scipy             # book scene breaks and finding book passages (1_preprocessing/)
 openpyxl          # reading/writing the hand-label .xlsx files
 
 # Preprocessing (1_preprocessing/)
 pymupdf           # PDF text extraction
-spacy             # sentence splitting; also run: python -m spacy download en_core_web_sm
-# OCR for the scanned screenplays needs the tesseract binary: brew install tesseract
+spacy
 
-# Sentiment / emotion models (3_emotion_analysis/, 2_sentiment_analysis/)
+# Models. Building the combined dataset needs these too (sentiment scores and book-to-film matching).
 torch
 transformers
+
+# Sentiment and emotion scripts (2_sentiment_analysis/, 3_emotion_analysis/)
 nltk
 certifi           # fixes nltk.download SSL errors on macOS
 
