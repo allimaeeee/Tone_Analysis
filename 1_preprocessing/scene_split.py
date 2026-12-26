@@ -161,6 +161,28 @@ def align(score):
     return pairs
 
 
+# ---------------------------------------------------------------- one row per scene
+def all_scenes(df):
+    """One row per book scene and movie scene, linked or not (cross_reference_id empty). Story by story, each book
+    scene is followed by the movie scenes linked to it; unlinked movie scenes come at the end of their story."""
+    d = df.assign(_row=np.arange(len(df)))
+    out = d.groupby("scene_id", sort=False).agg(
+        source=("source", "first"), book_num=("book_num", "first"), book_title=("book_title", "first"),
+        chapter_num=("chapter_num", "first"), chapter_title=("chapter_title", "first"), first_uid=("uid", "first"),
+        last_uid=("uid", "last"), sentences=("sentence", "size"), cross_reference_id=("cross_reference_id", "first"),
+        scene_match_score=("scene_match_score", "first"), _row=("_row", "first")).reset_index()
+    text = d.groupby("scene_id", sort=False)["sentence"].agg(" ".join)
+    out["scene_text"] = out["scene_id"].map(text)
+    movie = out["source"] == "movie"
+    link = pd.to_numeric(out["cross_reference_id"].where(movie))        # a movie scene's book scene
+    place = out["_row"].where(~movie)
+    place = place.fillna(link.map(out.set_index("scene_id")["_row"])).fillna(np.inf)
+    out = out.assign(_story=pd.to_numeric(out["book_num"]), _place=place, _movie=movie)
+    out = out.sort_values(["_story", "_place", "_movie", "_row"])
+    return out[["scene_id", "source", "book_num", "book_title", "chapter_num", "chapter_title", "first_uid",
+                "last_uid", "sentences", "cross_reference_id", "scene_match_score", "scene_text"]]
+
+
 # ---------------------------------------------------------------- both
 def split_and_match(df, report):
     """Fill scene_id, cross_reference_id and scene_match_score. Returns the frame and one row per movie scene."""
