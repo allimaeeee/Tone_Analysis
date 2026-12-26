@@ -22,8 +22,11 @@ Per chapter
   * Paragraphs are the PDF's text blocks; one that runs over a page break is stitched back together.
   * subsection = scene break counter inside the chapter. A scene break is an unusually large vertical gap
     between two paragraphs on the same page. A break that falls exactly on a page boundary can't be seen.
-  * Quotes: text inside curly quotes is "dialogue", everything else "narration". Rowling leaves multi-paragraph
-    speeches unclosed until the last paragraph, so an unclosed quote ends with its paragraph.
+  * Rows: one sentence each, except that a quote is never split, and a quote stays in one row with its dialogue tag
+    ('“Hey!” he yelled.', '“I think,” said Harry, “that we should go.”'). A quote with no tag is a row of its own.
+  * Quotes: a row holding a spoken quote is "dialogue" (quote marks kept, so the spoken words can be taken back out),
+    everything else "narration". Rowling leaves multi-paragraph speeches unclosed until the last paragraph, so an
+    unclosed quote ends with its paragraph.
   * speaker (dialogue only): a name next to a speech verb in the narration just before or after the quote
     ("said Hermione", "Ron muttered"); otherwise, in a back-and-forth of two speakers, the speaker from two
     paragraphs earlier. Left empty when neither applies. This is a heuristic: expect some errors.
@@ -53,7 +56,8 @@ THE_END_RE = re.compile(r"^\s*THE END\s*$")
 
 SCENE_GAP = 30  # points; paragraphs are normally 13 apart, scene breaks are 60 or more
 END_PUNCT = tuple('.!?”"’…—:;')
-QUOTE_SPLIT_RE = re.compile(r"([“”])")
+QUOTE_SPLIT_RE = re.compile(r"[“”]")
+STOPS = (".", "?", "!", "…")
 
 SPEECH_VERBS = (
     "said|asked|replied|answered|whispered|shouted|cried|yelled|muttered|snapped|called|exclaimed|added|"
@@ -67,10 +71,12 @@ NAME_THEN_VERB = re.compile(rf"\b{NAME}\s+(?:\w+ly\s+)?(?:{SPEECH_VERBS})\b")
 VERB_THEN_NAME = re.compile(rf"\b(?:{SPEECH_VERBS})\s+{NAME}")
 NOT_NAMES = {"He", "She", "It", "They", "We", "I", "You", "The", "There", "Then", "But", "And", "As", "When",
              "Now", "What", "That", "This", "His", "Her", "Their", "Who", "How", "Why", "So", "If", "Not"}
+# a tag that starts with a capital after ? or !: 'Harry said', 'said Harry'. ('He said nothing.' is its own sentence.)
+TAG = re.compile(rf"(?!(?:{'|'.join(NOT_NAMES)})\b)(?:{NAME}\s+(?:\w+ly\s+)?(?:{SPEECH_VERBS})\b|(?:{SPEECH_VERBS})\s+{NAME})")
 
 COLUMNS = [
     "sentence_id", "source", "book_title", "book_num", "chapter", "chapter_num", "chapter_title", "subsection",
-    "sequence_num", "sentence", "type", "speaker", "characters_involved", "primary_emotion",
+    "paragraph", "sequence_num", "sentence", "type", "speaker", "characters_involved", "primary_emotion",
     "secondary_emotions", "tone", "intensity", "method", "confidence_score", "cross_reference_id", "alignment",
 ]
 
@@ -182,28 +188,67 @@ def chapter_paragraphs(doc, ch):
 
 
 # ---------------------------------------------------------------- paragraph -> typed pieces -> speakers
-def split_quotes(paragraph):
-    """[(kind, text)] with kind 'dialogue' or 'narration', in reading order."""
-    pieces, cur, inside = [], [], False
+def quote_spans(paragraph):
+    """[(kind, start, end)] with kind 'dialogue' or 'narration', in reading order. Dialogue includes its quote marks."""
+    spans, start, inside = [], 0, False
 
-    def flush():
-        text = "".join(cur).strip()
-        cur.clear()
-        if re.search(r"\w", text):
-            pieces.append(("dialogue" if inside else "narration", text))
+    def flush(end):
+        if re.search(r"\w", paragraph[start:end]):
+            spans.append(("dialogue" if inside else "narration", start, end))
 
-    for tok in QUOTE_SPLIT_RE.split(paragraph):
-        if tok == "“":
-            flush()          # an unclosed earlier quote ends here
-            inside = True
-        elif tok == "”":
-            if inside:
-                flush()
-                inside = False
+    for m in QUOTE_SPLIT_RE.finditer(paragraph):
+        if m.group() == "“":
+            flush(m.start())          # an unclosed earlier quote ends here
+            start, inside = m.start(), True
+        elif inside:
+            flush(m.end())
+            start, inside = m.end(), False
+    flush(len(paragraph))
+    return spans
+
+
+def joins(kind, text, next_kind, next_text):
+    """Do two neighbouring units (quotes and narration sentences) belong to the same sentence?"""
+    if kind == "narration":           # 'Harry said, “...' or a quoted word in the middle of a sentence
+        return next_kind == "dialogue" and not text.endswith(STOPS)
+    if next_kind == "dialogue":       # two quotes in a row are two utterances
+        return False
+    said = text.rstrip("”")
+    if said.endswith(",") or not said.endswith(STOPS + ("—", "–")) or next_text[0].islower():
+        return True
+    return not said.endswith(".") and bool(TAG.match(next_text))      # '“Really?” Harry said.'
+
+
+def paragraph_rows(paragraph, spans, speakers, sentences):
+    """[(kind, speaker, text)]: one row per sentence, a quote kept whole and together with its dialogue tag.
+
+    `sentences` holds spaCy's sentences for each narration span, in order."""
+    units = []                        # (kind, start, end, speaker)
+    sentences = iter(sentences)
+    for (kind, start, end), speaker in zip(spans, speakers):
+        if kind == "dialogue":
+            units.append((kind, start, end, speaker))
         else:
-            cur.append(tok)
-    flush()
-    return pieces
+            units += [(kind, start + s.start_char, start + s.end_char, None) for s in next(sentences).sents
+                      if s.text.strip()]
+    groups = []
+    for u in units:
+        if groups:
+            last = groups[-1][-1]
+            if joins(last[0], paragraph[last[1]:last[2]].strip(), u[0], paragraph[u[1]:u[2]].strip()):
+                groups[-1].append(u)
+                continue
+        groups.append([u])
+    rows = []
+    for group in groups:
+        text = paragraph[group[0][1]:group[-1][2]].strip()
+        # a quoted word such as the “Boy Who Lived” has no punctuation of its own and is not speech
+        spoken = any(k == "dialogue" and paragraph[a:b].strip().rstrip("”").endswith(STOPS + (",", "—", "–", ";", ":", "-"))
+                     for k, a, b, _ in group)
+        speaker = next((s for *_, s in group if s), None) if spoken else None
+        if re.search(r"\w", text):
+            rows.append(("dialogue" if spoken else "narration", speaker, text))
+    return rows
 
 
 def find_name(text, last=False):
@@ -242,11 +287,14 @@ def build(pdf_path, only_books=None):
         if only_books and book["book_num"] not in only_books:
             continue
         print(f"{book['book_num']}. {book['book_title']}: {len(book['chapters'])} chapters", flush=True)
+        paragraph_num = 0             # counts through the whole book
         for ch in book["chapters"]:
             # paragraph -> pieces -> speakers (with the two-paragraphs-back rule for unattributed speeches)
             para_info = []  # (subsection, pieces, speakers)
-            for text, subsection in chapter_paragraphs(doc, ch):
-                pieces = split_quotes(text)
+            paragraphs = chapter_paragraphs(doc, ch)
+            all_spans = [quote_spans(text) for text, _ in paragraphs]
+            for (text, subsection), spans in zip(paragraphs, all_spans):
+                pieces = [(kind, text[a:b].strip()) for kind, a, b in spans]
                 speakers = attribute_speakers(pieces)
                 para_info.append((subsection, pieces, speakers))
             for n, (subsection, pieces, speakers) in enumerate(para_info):
@@ -257,19 +305,21 @@ def build(pdf_path, only_books=None):
                     if s1 and s2 and s1 != s2 and all(k == "dialogue" for k, _ in prev1[1] + prev2[1]):
                         speakers = [s2] * len(pieces)
                         para_info[n] = (subsection, pieces, speakers)
-            # sentence split every piece of the chapter in one spaCy pass
-            flat = [(sub, kind, spk, text) for sub, pcs, spks in para_info
-                    for (kind, text), spk in zip(pcs, spks)]
-            for (sub, kind, spk, _), spacy_doc in zip(flat, nlp.pipe([f[3] for f in flat], batch_size=256)):
-                for sent in spacy_doc.sents:
-                    s = sent.text.strip()
-                    if re.search(r"\w", s):
-                        rows.append({
-                            "source": SOURCE, "book_title": book["book_title"],
-                            "book_num": book["book_num"], "chapter": ch["label"], "chapter_num": ch["num"],
-                            "chapter_title": ch["title"].title() if ch["title"] else None,
-                            "subsection": sub, "sentence": s, "type": kind, "speaker": spk,
-                        })
+            # sentence split the narration of the chapter in one spaCy pass, then join quotes with their tags
+            narration = nlp.pipe([text for _, pcs, _ in para_info for kind, text in pcs if kind == "narration"],
+                                 batch_size=256)
+            for (text, sub), spans, (_, pieces, speakers) in zip(paragraphs, all_spans, para_info):
+                paragraph_num += 1
+                # spaCy saw the stripped narration, so move each span's start past its leading spaces
+                spans = [(k, a + len(text[a:b]) - len(text[a:b].lstrip()), b) for k, a, b in spans]
+                sentences = [next(narration) for kind, _ in pieces if kind == "narration"]
+                for kind, spk, s in paragraph_rows(text, spans, speakers, sentences):
+                    rows.append({
+                        "source": SOURCE, "book_title": book["book_title"],
+                        "book_num": book["book_num"], "chapter": ch["label"], "chapter_num": ch["num"],
+                        "chapter_title": ch["title"].title() if ch["title"] else None,
+                        "subsection": sub, "paragraph": paragraph_num, "sentence": s, "type": kind, "speaker": spk,
+                    })
     if not rows:
         sys.exit("No sentences were produced.")
     df = pd.DataFrame(rows)

@@ -94,7 +94,7 @@ def context(df, i, steps):
     """The neighbouring lines, as long as they are in the same chapter or scene."""
     here = df.loc[i]
     rows = [df.loc[i + s] for s in steps if i + s in df.index]
-    return "\n".join(line(r) for r in rows if (r["uid_group"], r["chapter"]) == (here["uid_group"], here["chapter"]))
+    return "\n".join(line(r) for r in rows if (r["uid_group"], r["chapter_num"]) == (here["uid_group"], here["chapter_num"]))
 
 
 def main():
@@ -124,7 +124,7 @@ def main():
     ws.append(header)
     for k, (i, r) in enumerate(chosen.iterrows(), 1):
         title = r["book_title"].replace("Harry Potter and the ", "")
-        ws.append([k, f"{r['source'].title()}: {title}, {r['chapter']}", r["type"].replace("_", " "), r["speaker"],
+        ws.append([k, f"{r['source'].title()}: {title}, {'Chapter' if r['source'] == 'book' else 'Scene'} {r['chapter_num']}", r["type"].replace("_", " "), r["speaker"],
                    context(df, i, (-3, -2, -1)), r["sentence"], context(df, i, (1, 2)), None, None, None, None, r["uid"]])
     for row in ws.iter_rows():
         for c in row:

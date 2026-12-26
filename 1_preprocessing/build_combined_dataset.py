@@ -1,13 +1,14 @@
 """
 build_combined_dataset.py - stack the Harry Potter book sentences and movie sentences into one dataset, clean up
-anomalies, give every row a unique ID, and link each movie scene to the book scene it comes from through a shared
-scene_id.
+anomalies, give every row a unique ID, and link each movie scene to the book scene it comes from through
+cross_reference_id.
 
     python3 1_preprocessing/build_combined_dataset.py
 
 Reads   output/harrypotter_book_sentences.csv      (harrypotter_to_sentences.py)
         output/harrypotter_movie_sentences.csv     (harrypotter_scripts_to_sentences.py)
-Writes  output/harrypotter_all_sentences.csv       (utf-8-sig so Excel shows curly quotes correctly)
+Writes  output/harrypotter_all_sentences.csv       (utf-8-sig so Excel shows curly quotes correctly), with
+                                                   sentiment columns from 2_sentiment_analysis/label_sentiment.py
         output/harrypotter_scene_matches.csv       one row per movie scene: which book scene it was matched to
         output/harrypotter_anomaly_report.txt      what was changed and why
 
@@ -18,21 +19,15 @@ IDs
   sequence_num  position inside its own book / film, 1 = first sentence (unchanged by the clean-up; it is
                 renumbered after rows are split or dropped, so it always runs 1..n without gaps).
 
-scene_id (links books and movies)
-  Every book scene (a chapter, or a subsection of it when the chapter has scene breaks) gets a scene_id.
-  Every movie scene is compared with the book scenes of the same story and gets the scene_id of its best match.
-  A movie scene with no believable match gets a scene_id of its own (scene_match = "unmatched"), so no row is empty.
-  How a movie scene is matched:
-    1. Words: TF-IDF vectors of the scene text (names, places and spells are what tie a movie scene to the book).
-    2. Cosine similarity between every movie scene (plus half of each neighbouring scene, as context) and every
-       book scene of that book.
-    3. Order: the films follow the books in order, so the best path is picked with dynamic programming:
-       movie scenes in order may only move forward (or stay) through the book's scenes. Scenes whose best
-       similarity is below MIN_SCORE stay unmatched. The two Deathly Hallows films are one book, aligned in sequence.
-  scene_match_score is the cosine similarity of the chosen pair (0-1). Many movie scenes can map to one book scene.
+scene_id and cross_reference_id (link books and movies; see scene_split.py)
+  Every scene has its own scene_id. A book scene is a "book unit" (Pial et al. 2023): a few paragraphs on one subject.
+  A movie scene is a script scene.
+  cross_reference_id holds the scene_id of the matching scene in the other medium. On a movie row that is one book
+  scene; on a book row it can be several movie scenes, separated by ";". It is empty when there is no match.
+  scene_match_score (movie rows) is the share of the scene's script paragraphs that aligned to that book scene.
 
 Anomalies handled (details in the report file)
-  * very long cells: sentences over MAX_CHARS are cut at dashes, semicolons or commas into pieces (split_part = "1/3")
+  * very long cells: sentences over MAX_CHARS (book dialogue excepted, so a quote stays with its tag) are cut at dashes, semicolons or commas into pieces (split_part = "1/3")
   * OCR junk in the movie scripts (rows with no real words) is dropped; weak ones are flagged
   * speaker names that are really sentence fragments (OCR) are set empty
   * stray scanning marks (| » = ~) are trimmed from movie lines and speaker names
@@ -53,9 +48,11 @@ OUT = HERE / "output"
 BOOKS_CSV = OUT / "harrypotter_book_sentences.csv"
 MOVIES_CSV = OUT / "harrypotter_movie_sentences.csv"
 
+sys.path.insert(0, str(HERE.parent / "2_sentiment_analysis"))
+from label_sentiment import add_sentiment  # noqa: E402
+from scene_split import split_and_match  # noqa: E402
+
 MAX_CHARS = 350       # longer cells are split
-MIN_SCORE = 0.12      # cosine below this = no match
-CONTEXT_WEIGHT = 0.5  # share of each neighbouring movie scene mixed into a scene before matching
 SPLIT_AT = [r"\s—\s|—", r";\s", r":\s", r",\s", r"\s"]  # preferred cut points, strongest first
 
 STOPWORDS = set("""a about above after again all also am an and any are as at be because been before being below between both
@@ -93,9 +90,9 @@ MISFILED = {
 }
 
 COMBINED_COLUMNS = [
-    "sentence_id", "uid", "source", "book_num", "book_title", "chapter", "chapter_num", "chapter_title",
-    "subsection", "scene_id", "scene_match", "scene_match_score", "sequence_num", "sentence", "type", "speaker",
-    "voice", "pdf_page", "split_part", "flags", "characters_involved", "primary_emotion", "secondary_emotions",
+    "sentence_id", "uid", "source", "book_num", "book_title", "chapter_num", "chapter_title",
+    "subsection", "scene_id", "scene_match_score", "sequence_num", "sentence", "type", "speaker",
+    "voice", "split_part", "flags", "sentiment", "sentiment_score", "characters_involved", "primary_emotion", "secondary_emotions",
     "tone", "intensity", "method", "confidence_score", "cross_reference_id", "alignment",
 ]
 
@@ -166,7 +163,7 @@ def clean_rows(df, report):
     # 5. split very long cells
     rows, n_split_rows, n_new = [], 0, 0
     for rec in df.to_dict("records"):
-        if len(rec["sentence"]) > MAX_CHARS:
+        if len(rec["sentence"]) > MAX_CHARS and not (rec["source"] == "book" and rec["type"] == "dialogue"):
             pieces = split_long(rec["sentence"])
             n_split_rows += 1
             n_new += len(pieces) - 1
@@ -179,7 +176,7 @@ def clean_rows(df, report):
             rows.append(rec)
     df = pd.DataFrame(rows)
     report.append(f"split {n_split_rows} sentences longer than {MAX_CHARS} characters into {n_split_rows + n_new} pieces "
-                  f"(longest piece now {df['sentence'].str.len().max()} characters)")
+                  f"(book dialogue is never split; longest row now {df['sentence'].str.len().max()} characters)")
     df["flags"] = df["flags"].str.rstrip(";")
     df = clean_movie_rows(df, report)
     report.append(f"rows: {n_start} -> {len(df)}")
@@ -249,122 +246,9 @@ def clean_movie_rows(df, report):
     return df
 
 
-# ---------------------------------------------------------------- scene matching
 def tokens(text):
+    """Distinctive words of a text (used by find_passages.py)."""
     return [w for w in re.findall(r"[a-z][a-z’']{2,}", text.lower().replace("’", "'")) if w not in STOPWORDS]
-
-
-def tfidf(docs):
-    """docs: list of token lists -> L2-normalised TF-IDF matrix (docs x vocab)."""
-    vocab = {}
-    for d in docs:
-        for w in d:
-            vocab.setdefault(w, len(vocab))
-    tf = np.zeros((len(docs), len(vocab)), dtype=np.float32)
-    for i, d in enumerate(docs):
-        for w, c in Counter(d).items():
-            tf[i, vocab[w]] = 1 + np.log(c)
-    df_ = (tf > 0).sum(axis=0)
-    idf = np.log((1 + len(docs)) / (1 + df_)) + 1
-    m = tf * idf
-    norm = np.linalg.norm(m, axis=1, keepdims=True)
-    norm[norm == 0] = 1
-    return m / norm
-
-
-def align(sim, min_score=MIN_SCORE):
-    """sim[i, j]: movie scene i vs book scene j. Best order-preserving matching (j never goes back).
-    Returns list with the matched j (or -1) for each i."""
-    n, k = sim.shape
-    gain = sim - min_score
-    G = np.zeros((n + 1, k + 1))           # G[i][j]: best total for scenes < i using book scenes < j
-    choice = np.zeros((n + 1, k + 1), dtype=np.int8)  # 0 = skip scene, 1 = match scene i-1 to j-1, 2 = skip book scene
-    for i in range(1, n + 1):
-        for j in range(1, k + 1):
-            best, c = G[i - 1][j], 0                       # scene i-1 unmatched
-            if G[i][j - 1] > best:
-                best, c = G[i][j - 1], 2                   # book scene j-1 unused
-            # matching scene i-1 to book scene j-1: later scenes may still use j-1 again (many-to-one)
-            m = G[i - 1][j] + gain[i - 1, j - 1]
-            if gain[i - 1, j - 1] > 0 and m > best:
-                best, c = m, 1
-            G[i][j], choice[i][j] = best, c
-    out = [-1] * n
-    i, j = n, k
-    while i > 0 and j > 0:
-        c = choice[i][j]
-        if c == 1:
-            out[i - 1] = j - 1
-            i -= 1                      # stay on the same book scene: the next movie scene may match it too
-        elif c == 2:
-            j -= 1
-        else:
-            i -= 1
-    return out
-
-
-def assign_scene_ids(df, report):
-    """Fill scene_id / scene_match / scene_match_score for books and movies."""
-    # book scenes
-    books = df[df["source"] == "book"]
-    unit_keys = books[["book_num", "chapter_num", "subsection"]].drop_duplicates().sort_values(
-        ["book_num", "chapter_num", "subsection"]).reset_index(drop=True)
-    unit_keys["scene_id"] = np.arange(1, len(unit_keys) + 1)
-    df = df.merge(unit_keys, on=["book_num", "chapter_num", "subsection"], how="left")
-    df["scene_match"] = np.where(df["source"] == "book", "book scene", None)
-    df["scene_match_score"] = np.nan
-    next_id = int(unit_keys["scene_id"].max()) + 1
-
-    unit_text = books.groupby(["book_num", "chapter_num", "subsection"])["sentence"].apply(" ".join).reset_index()
-    unit_text = unit_text.merge(unit_keys, on=["book_num", "chapter_num", "subsection"])
-
-    movies = df[df["source"] == "movie"]
-    film_order = {t: i for i, t in enumerate(movies["book_title"].drop_duplicates())}
-    match_rows = []
-    for book_num, mv in movies.groupby("book_num"):
-        units = unit_text[unit_text["book_num"] == book_num].sort_values("scene_id").reset_index(drop=True)
-        scenes = (mv.assign(_film=mv["book_title"].map(film_order))
-                  .groupby(["_film", "book_title", "chapter_num", "chapter_title"], dropna=False)["sentence"]
-                  .apply(" ".join).reset_index().sort_values(["_film", "chapter_num"]).reset_index(drop=True))
-        mat = tfidf([tokens(t) for t in units["sentence"]] + [tokens(t) for t in scenes["sentence"]])
-        movie_vec = mat[len(units):]
-        # a short scene says little on its own: borrow half of each neighbouring scene (same film) as context
-        ctx = movie_vec.copy()
-        same_film = scenes["_film"].to_numpy()
-        for i in range(len(scenes)):
-            for nb in (i - 1, i + 1):
-                if 0 <= nb < len(scenes) and same_film[nb] == same_film[i]:
-                    ctx[i] += CONTEXT_WEIGHT * movie_vec[nb]
-        norm = np.linalg.norm(ctx, axis=1, keepdims=True)
-        norm[norm == 0] = 1
-        sim = (ctx / norm) @ mat[:len(units)].T
-        best = align(sim)
-        for (idx, sc), j in zip(scenes.iterrows(), best):
-            if j >= 0:
-                sid, status, score = int(units.loc[j, "scene_id"]), "matched", float(sim[idx, j])
-                label = f"Chapter {int(units.loc[j, 'chapter_num'])}.{int(units.loc[j, 'subsection'])}"
-            else:
-                sid, status, score = next_id, "unmatched", float(sim[idx].max())
-                next_id += 1
-                label = ""
-            match_rows.append({"book_num": book_num, "book_title": sc["book_title"], "movie_scene_num": sc["chapter_num"],
-                               "movie_scene": sc["chapter_title"], "scene_id": sid, "scene_match": status,
-                               "score": round(score, 3), "book_chapter_subsection": label,
-                               "scene_text": sc["sentence"][:80]})
-    matches = pd.DataFrame(match_rows)
-    key = matches.set_index(["book_title", "movie_scene_num"])
-    is_movie = df["source"] == "movie"
-    idx = pd.MultiIndex.from_arrays([df.loc[is_movie, "book_title"], df.loc[is_movie, "chapter_num"]])
-    df.loc[is_movie, "scene_id"] = key["scene_id"].reindex(idx).to_numpy()
-    df.loc[is_movie, "scene_match"] = key["scene_match"].reindex(idx).to_numpy()
-    df.loc[is_movie, "scene_match_score"] = key["score"].reindex(idx).to_numpy()
-    df["scene_id"] = df["scene_id"].astype("Int64")
-
-    summ = matches.groupby("book_title").agg(scenes=("scene_id", "size"),
-                                              matched=("scene_match", lambda s: (s == "matched").sum()),
-                                              mean_score=("score", "mean"))
-    report.append("\nmovie scenes matched to a book scene:\n" + summ.round(2).to_string())
-    return df, matches
 
 
 # ---------------------------------------------------------------- build
@@ -377,7 +261,7 @@ def main():
     report = [f"books: {len(books)} rows, movies: {len(movies)} rows"]
 
     df = pd.concat([books, movies], ignore_index=True)
-    for col in ("book_num", "chapter_num", "subsection", "pdf_page", "sequence_num"):
+    for col in ("book_num", "chapter_num", "subsection", "paragraph", "pdf_page", "sequence_num"):
         df[col] = pd.to_numeric(df[col].replace("", np.nan), errors="coerce")
     df = df.replace({"": None})
     df = clean_rows(df, report)
@@ -389,7 +273,7 @@ def main():
     df = df.sort_values("_order").drop(columns="_order")
 
     df["subsection"] = df["subsection"].where(df["source"] == "book")
-    df, matches = assign_scene_ids(df, report)
+    df, matches = split_and_match(df, report)
 
     df["sentence_id"] = np.arange(1, len(df) + 1)
     prefix = np.where(df["source"] == "book", "B", "M")
@@ -397,6 +281,7 @@ def main():
                     df["book_title"].map({t: str(i + 1) for i, t in enumerate(df.loc[df["source"] == "movie", "book_title"].drop_duplicates())}))
     part = df["split_part"].fillna("").map(lambda s: "" if not s or s.startswith("1/") else "." + s.split("/")[0])
     df["uid"] = pd.Series(prefix, index=df.index) + pd.Series(unit, index=df.index) + "-" + df["sequence_num"].astype(str).str.zfill(6) + part
+    df = add_sentiment(df)
     for col in COMBINED_COLUMNS:
         if col not in df:
             df[col] = None
@@ -406,7 +291,8 @@ def main():
     df.to_csv(OUT / "harrypotter_all_sentences.csv", index=False, encoding="utf-8-sig")
     matches.to_csv(OUT / "harrypotter_scene_matches.csv", index=False, encoding="utf-8-sig")
     report.append(f"\nwrote {len(df):,} rows, {df['scene_id'].nunique():,} distinct scene_ids "
-                  f"({int(df.groupby('scene_id')['source'].nunique().eq(2).sum())} shared by a book and a movie scene)")
+                  f"({int(matches['book_scene_id'].nunique())} book scenes and {int(matches['book_scene_id'].count())} movie scenes "
+                  "are cross-referenced)")
     report.append("\nflags: " + str(Counter(f for fl in df["flags"].fillna("") for f in fl.split(";") if f)))
     text = "\n".join(report)
     (OUT / "harrypotter_anomaly_report.txt").write_text(text, encoding="utf-8")

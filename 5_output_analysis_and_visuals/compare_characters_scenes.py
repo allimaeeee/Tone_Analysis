@@ -164,7 +164,7 @@ def matched(df):
     b, m = [], []
     for k in keep.itertuples():
         bb = df[at.between(k.a, k.b) & (df["source"] == "book")]
-        mm = df[(df["source"] == "movie") & (df["book_title"] == k.book_title) & (df["chapter"] == k.scene)]
+        mm = df[(df["source"] == "movie") & (df["book_title"] == k.book_title) & (df["chapter_num"] == k.scene.removeprefix("Scene "))]
         if len(bb) and len(mm):
             b.append(bb.assign(part=k.group))
             m.append(mm.assign(part=k.group))
@@ -221,7 +221,7 @@ def main():
     feelings_chart(by_feeling, CHARTS / "characters_feelings.png")
 
     b, m, scenes = matched(df)
-    count = lambda x: x.drop_duplicates(["book_title", "chapter"]).shape[0]
+    count = lambda x: x.drop_duplicates(["book_title", "chapter_num"]).shape[0]
     print(f"\nMATCHED SCENES: {count(m)} of {scenes} movie scenes, {len(m):,} movie lines and {b['uid'].nunique():,} different book lines")
     rows = [{"story": "All seven stories", "scenes": count(m)} | paired(b, m, ["darkness"]).iloc[0].to_dict()]
     for n, story in STORIES.items():

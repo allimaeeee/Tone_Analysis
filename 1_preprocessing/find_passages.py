@@ -17,7 +17,7 @@ import pandas as pd
 from scipy.sparse import csr_matrix, diags
 
 from build_combined_dataset import tokens
-from paths import read_sentences
+from paths import read_sentences, spoken_text
 
 WINDOW, STEP = 24, 4
 SAME_LINE = 0.55        # how alike a movie line and a book sentence must be to count as the same line (0 to 1)
@@ -49,8 +49,8 @@ def find(df):
     for book_num, part in df.groupby("book_num"):
         book = part[part["source"] == "book"].reset_index(drop=True)
         movie = usable(part[part["source"] == "movie"])
-        scenes = [(k, g) for k, g in movie.groupby(["book_title", "chapter"], sort=False)]
-        starts = [i for _, g in book.groupby("chapter", sort=False)
+        scenes = [(k, g) for k, g in movie.groupby(["book_title", "chapter_num"], sort=False)]
+        starts = [i for _, g in book.groupby("chapter_num", sort=False)
                   for i in range(g.index[0], max(g.index[0] + 1, g.index[-1] - WINDOW + 2), STEP)]
         ends = [min(s + WINDOW, len(book)) for s in starts]
         words = [tokens(s) for s in book["sentence"]]
@@ -59,7 +59,8 @@ def find(df):
 
         lines = [(i, tokens(s)) for i, (_, g) in enumerate(scenes) for s in g.loc[g["type"] == "dialogue", "sentence"]]
         lines = [(i, w) for i, w in lines if len(set(w)) >= MIN_LINE_WORDS]
-        lm = tfidf(words + [w for _, w in lines])
+        spoken = [tokens(spoken_text(s)) for s in book["sentence"]]      # without the dialogue tags
+        lm = tfidf(spoken + [w for _, w in lines])
         same = np.zeros((len(scenes), len(starts)))
         sims = (lm[len(words):] @ lm[:len(words)].T).tocsr()
         for k, (i, _) in enumerate(lines):
@@ -71,12 +72,12 @@ def find(df):
         for i, ((title, chapter), g) in enumerate(scenes):
             j = int(total[i].argmax())
             passage = book.iloc[starts[j]:ends[j]]
-            passage = passage[passage["chapter"] == passage["chapter"].iloc[0]]
-            out.append({"book_num": book_num, "book_title": title, "scene": chapter, "heading": g["chapter_title"].iloc[0],
-                        "rows": len(g), "dialogue": int((g["type"] == "dialogue").sum()), "linked": g["scene_match"].iloc[0] == "matched",
+            passage = passage[passage["chapter_num"] == passage["chapter_num"].iloc[0]]
+            out.append({"book_num": book_num, "book_title": title, "scene": f"Scene {chapter}", "heading": g["chapter_title"].iloc[0],
+                        "rows": len(g), "dialogue": int((g["type"] == "dialogue").sum()), "linked": g["cross_reference_id"].iloc[0] != "",
                         "likeness": round(float(likeness[i, j]), 2), "same_lines": int(same[i, j]),
-                        "book_chapter": passage["chapter"].iloc[0], "first": passage["uid"].iloc[0], "last": passage["uid"].iloc[-1],
-                        "in_linked_chapter": passage["scene_id"].iloc[0] == g["scene_id"].iloc[0]})
+                        "book_chapter": f"Chapter {passage['chapter_num'].iloc[0]}", "first": passage["uid"].iloc[0], "last": passage["uid"].iloc[-1],
+                        "in_linked_chapter": passage["scene_id"].iloc[0] == g["cross_reference_id"].iloc[0]})
     return pd.DataFrame(out)
 
 

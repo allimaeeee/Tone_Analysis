@@ -40,6 +40,8 @@ SENTENCES_WITH_EMOTIONS = EMOTION_OUT / "harrypotter_sentences_with_emotions.csv
 
 # stage 2: sentiment
 SENTIMENT_DATA = SENTIMENT / "training" / "data" / "sentiment_sent"
+SENTIMENT_MODEL = ROOT / "models" / "sentiment_distilbert"        # saved by bert_sentiment.py (git-ignored)
+SENTIMENT_OUT = SENTIMENT / "output"
 
 # stage 5: results
 CHARTS = OUTPUTS / "charts"
@@ -54,6 +56,14 @@ STORIES = {
 for _folder in (EMOTION, SENTIMENT, OUTPUTS):
     if str(_folder) not in sys.path:
         sys.path.insert(0, str(_folder))
+
+
+def spoken_text(sentence):
+    """The words inside the quote marks of a book dialogue row, without the dialogue tag. Text with no quote marks
+    (movie lines) comes back unchanged."""
+    import re
+    quotes = re.findall(r"“([^“”]*)", sentence)
+    return " ".join(q.strip() for q in quotes).strip() or sentence
 
 
 def read_sentences(path=ALL_SENTENCES):

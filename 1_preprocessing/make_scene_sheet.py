@@ -39,7 +39,7 @@ RULES = [
 
 
 def book_text(rows):
-    return " ".join(f"“{r.sentence}”" if r.type == "dialogue" else r.sentence for r in rows.itertuples())
+    return " ".join(rows["sentence"])
 
 
 def movie_text(rows):
@@ -67,8 +67,8 @@ def main():
     found = found[found["rows"].between(*ROWS) & (found["dialogue"] >= DIALOGUE) & (found["same_lines"] >= MIN_SAME_LINES)
                   & (found["likeness"] >= MIN_LIKENESS)]
     movie = usable(df[(df["source"] == "movie") & ~df["type"].isin(["scene_heading", "transition"])])
-    scenes = dict(list(movie.groupby(["book_title", "chapter"])))
-    found["movie"] = [movie_text(scenes[t, s]) for t, s in zip(found["book_title"], found["scene"])]
+    scenes = dict(list(movie.groupby(["book_title", "chapter_num"])))
+    found["movie"] = [movie_text(scenes[t, s.removeprefix("Scene ")]) for t, s in zip(found["book_title"], found["scene"])]
     found["book"] = [book_text(df.iloc[place[a]:place[b] + 1]) for a, b in zip(found["first"], found["last"])]
     found = found[(found["movie"].map(lines) <= MAX_LINES) & (found["book"].map(lines) <= MAX_LINES)]
     # at most one movie scene per book passage, then take turns between the films until there are enough

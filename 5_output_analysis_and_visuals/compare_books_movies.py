@@ -17,7 +17,7 @@ sys.path.insert(0, str(next(p for p in Path(__file__).resolve().parents if (p / 
 import numpy as np
 import pandas as pd
 
-from paths import CHARTS, EMOTION, EMOTION_OUT, COMPATIBILITY, STORIES, read_sentences
+from paths import CHARTS, EMOTION, EMOTION_OUT, COMPATIBILITY, STORIES, read_sentences, spoken_text
 
 SCORES = EMOTION_OUT / "emolit_spoken_lines.csv"
 FEELINGS = ["joy", "sadness", "anger", "fear", "disgust", "surprise"]
@@ -114,13 +114,14 @@ def load():
     """Every usable spoken line with its scores."""
     lines = read_sentences()
     lines = lines[(lines["type"] == "dialogue") & ~lines["flags"].str.contains("ocr_garbled|camera|credits")]
+    lines["sentence"] = lines["sentence"].map(spoken_text)       # drop the dialogue tags, as film lines have none
     if not SCORES.exists():
         score_lines(lines)
     df = lines.merge(pd.read_csv(SCORES), on="uid", how="left", validate="one_to_one")
     if df[FEELINGS].isna().any().any():
         sys.exit(f"Some lines have no score: the dataset changed. Delete {SCORES} and run this again.")
     df["darkness"] = df[DARK].max(axis=1) - df["joy"]
-    df["part"] = df["book_title"] + " | " + df["chapter"]
+    df["part"] = df["book_title"] + " | " + df["chapter_num"]
     df["bin"] = pd.cut(df["sentence"].str.split().str.len().clip(lower=1), BINS, labels=False)
     for f in FEELINGS:
         df[f"has_{f}"] = (df[f] >= 0.5).astype(float)

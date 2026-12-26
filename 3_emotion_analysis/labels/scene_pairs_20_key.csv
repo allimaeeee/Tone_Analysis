@@ -1,21 +1,21 @@
 ﻿#,book_num,book_title,scene,heading,rows,dialogue,linked,likeness,same_lines,book_chapter,first,last,in_linked_chapter
-1,1,Harry Potter and the Sorcerer’s Stone,Scene 8,INT. GRINGOTTS - DAY,21,14,True,0.3,2,Chapter 5,B1-001784,B1-001807,True
-2,1,Harry Potter and the Sorcerer’s Stone,Scene 39,INT. LIBRARY CORRIDOR - NIGHT,25,12,True,0.3,4,Chapter 13,B1-005565,B1-005588,False
-3,2,Harry Potter and the Chamber of Secrets,Scene 4,INT. HARRY'S BEDROOM - DAY,29,22,True,0.46,5,Chapter 2,B2-000259,B2-000282,True
-4,2,Harry Potter and the Chamber of Secrets,Scene 30,INT. KING'S CROSS,22,14,True,0.28,5,Chapter 5,B2-001604,B2-001627,True
-5,2,Harry Potter and the Chamber of Secrets,Scene 112,INT. TUNNEL - NIGHT (LATER),28,17,True,0.37,2,Chapter 17,B2-008108,B2-008131,True
-6,3,Harry Potter and the Prisoner of Azkaban,Scene 52,INT. GRYFFINDOR COMMON ROOM - MORNING,16,12,True,0.29,2,Chapter 6,B3-002359,B3-002382,False
-7,3,Harry Potter and the Prisoner of Azkaban,Scene 55,INT. HOSPITAL WING - DAY,25,17,True,0.14,2,Chapter 10,B3-004619,B3-004642,False
-8,3,Harry Potter and the Prisoner of Azkaban,Scene 56,EXT. BLACK LAKE - LATE AFTERNOON,30,21,True,0.28,2,Chapter 10,B3-004639,B3-004662,True
-9,4,Harry Potter and the Goblet of Fire,Scene 43,EXT. COURTYARD - NIGHT (LATER),19,9,True,0.18,2,Chapter 23,B4-010361,B4-010384,True
-10,4,Harry Potter and the Goblet of Fire,Scene 59,INT. DUMBLEDORE'S OFPICE - NIGHT (MOMENTS LATE:,30,20,True,0.24,2,Chapter 36,B4-017490,B4-017513,True
-11,5,Harry Potter and the Order of the Phoenix,Scene 51,INT. HOGWARTS HALLWAY - DAY,13,7,True,0.44,2,Chapter 17,B5-009653,B5-009676,False
-12,5,Harry Potter and the Order of the Phoenix,Scene 82,INT. WARD —- DAY,14,11,True,0.45,4,Chapter 22,B5-013634,B5-013657,True
-13,5,Harry Potter and the Order of the Phoenix,Scene 137,INT. ENTRY HALL - DAY,25,13,True,0.3,3,Chapter 29,B5-018720,B5-018743,False
-14,6,Harry Potter and the Half-Blood Prince,Scene 5,EXT. SPINNER’S END - LATE AFTERNOON (MOMENTS LATER),11,6,True,0.29,3,Chapter 2,B6-000475,B6-000498,True
-15,6,Harry Potter and the Half-Blood Prince,Scene 71,EXT. DARK CORRIDOR - NIGHT (MOMENTS LATER),24,15,True,0.24,2,Chapter 15,B6-007834,B6-007857,True
-16,7,Harry Potter and the Deathly Hallows - Part 1,Scene 54,INT. SECOND FLOOR LANDING - MORNING,30,20,True,0.17,3,Chapter 8,B7-003823,B7-003846,False
-17,7,Harry Potter and the Deathly Hallows - Part 1,Scene 44,EXT. LONDON STREET - NIGHT (MOMENTS LATER),20,16,True,0.24,2,Chapter 9,B7-004074,B7-004097,True
-18,7,Harry Potter and the Deathly Hallows - Part 1,Scene 158,EXT. RIVERBANK - DUSK,21,6,True,0.15,2,Chapter 22,B7-010122,B7-010145,False
-19,7,Harry Potter and the Deathly Hallows - Part 2,Scene 59,INT./EXT. GREAT HALL/COURTYARD - SAME TIME - NIGHT,27,20,True,0.16,2,Chapter 30,B7-014597,B7-014620,True
-20,7,Harry Potter and the Deathly Hallows - Part 2,Scene 142,EXT. HOGWARTS CASTLE - DAY,16,11,True,0.22,3,Chapter 33,B7-016522,B7-016545,True
+1,1,Harry Potter and the Sorcerer’s Stone,Scene 8,INT. GRINGOTTS - DAY,21,14,True,0.3,2,Chapter 5,B1-001247,B1-001264,True
+2,1,Harry Potter and the Sorcerer’s Stone,Scene 39,INT. LIBRARY CORRIDOR - NIGHT,25,12,True,0.3,4,Chapter 13,B1-003949,B1-003964,False
+3,2,Harry Potter and the Chamber of Secrets,Scene 4,INT. HARRY'S BEDROOM - DAY,29,22,True,0.46,5,Chapter 2,B2-000185,B2-000197,True
+4,2,Harry Potter and the Chamber of Secrets,Scene 30,INT. KING'S CROSS,22,14,True,0.28,5,Chapter 5,B2-001082,B2-001100,True
+5,2,Harry Potter and the Chamber of Secrets,Scene 112,INT. TUNNEL - NIGHT (LATER),28,17,True,0.37,2,Chapter 17,B2-005355,B2-005368,True
+6,3,Harry Potter and the Prisoner of Azkaban,Scene 52,INT. GRYFFINDOR COMMON ROOM - MORNING,16,12,True,0.29,2,Chapter 6,B3-001598,B3-001611,False
+7,3,Harry Potter and the Prisoner of Azkaban,Scene 55,INT. HOSPITAL WING - DAY,25,17,True,0.14,2,Chapter 10,B3-003056,B3-003066,False
+8,3,Harry Potter and the Prisoner of Azkaban,Scene 56,EXT. BLACK LAKE - LATE AFTERNOON,30,21,True,0.28,2,Chapter 10,B3-003064,B3-003075,True
+9,4,Harry Potter and the Goblet of Fire,Scene 43,EXT. COURTYARD - NIGHT (LATER),19,9,True,0.18,2,Chapter 23,B4-006672,B4-006689,True
+10,4,Harry Potter and the Goblet of Fire,Scene 59,INT. DUMBLEDORE'S OFPICE - NIGHT (MOMENTS LATE:,30,20,True,0.24,2,Chapter 36,B4-011060,B4-011071,True
+11,5,Harry Potter and the Order of the Phoenix,Scene 51,INT. HOGWARTS HALLWAY - DAY,13,7,True,0.44,2,Chapter 17,B5-006174,B5-006193,False
+12,5,Harry Potter and the Order of the Phoenix,Scene 82,INT. WARD —- DAY,14,11,True,0.45,4,Chapter 22,B5-008611,B5-008622,True
+13,5,Harry Potter and the Order of the Phoenix,Scene 137,INT. ENTRY HALL - DAY,25,13,True,0.3,3,Chapter 29,B5-011858,B5-011870,False
+14,6,Harry Potter and the Half-Blood Prince,Scene 5,EXT. SPINNER’S END - LATE AFTERNOON (MOMENTS LATER),11,6,True,0.29,3,Chapter 2,B6-000275,B6-000291,True
+15,6,Harry Potter and the Half-Blood Prince,Scene 71,EXT. DARK CORRIDOR - NIGHT (MOMENTS LATER),24,15,True,0.24,2,Chapter 15,B6-004844,B6-004858,True
+16,7,Harry Potter and the Deathly Hallows - Part 1,Scene 54,INT. SECOND FLOOR LANDING - MORNING,30,20,True,0.17,3,Chapter 8,B7-002418,B7-002431,False
+17,7,Harry Potter and the Deathly Hallows - Part 1,Scene 44,EXT. LONDON STREET - NIGHT (MOMENTS LATER),20,16,True,0.24,2,Chapter 9,B7-002582,B7-002597,True
+18,7,Harry Potter and the Deathly Hallows - Part 1,Scene 158,EXT. RIVERBANK - DUSK,21,6,True,0.15,2,Chapter 22,B7-006598,B7-006610,False
+19,7,Harry Potter and the Deathly Hallows - Part 2,Scene 59,INT./EXT. GREAT HALL/COURTYARD - SAME TIME - NIGHT,27,20,True,0.16,2,Chapter 30,B7-009430,B7-009443,True
+20,7,Harry Potter and the Deathly Hallows - Part 2,Scene 142,EXT. HOGWARTS CASTLE - DAY,16,11,True,0.22,3,Chapter 33,B7-010701,B7-010711,True

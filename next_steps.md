@@ -18,7 +18,7 @@ The old `next-steps.md` (hyphen) was a stale November to-do list and has been re
 
 | Layer | Status |
 |---|---|
-| Preprocessing (`1_preprocessing/`) | **Done.** The combined dataset has 135,122 sentence rows: 7 books and 8 films (*Deathly Hallows* is two films). |
+| Preprocessing (`1_preprocessing/`) | **Done.** The combined dataset has 97,342 rows: 7 books and 8 films (*Deathly Hallows* is two films). |
 | Book-to-film scene linking | **Done but weak.** See "Known problems". |
 | Emotion (`3_emotion_analysis/`) | **Code exists, but it was written for the Hunger Games pilot** and is not yet usable on Harry Potter. No Harry Potter gold labels exist. |
 | Sentiment (`2_sentiment_analysis/`) | Baseline only (Naive Bayes and DistilBERT on review data). It is out of domain for fiction. |
@@ -28,8 +28,8 @@ The old `next-steps.md` (hyphen) was a stale November to-do list and has been re
 **The main dataset is `1_preprocessing/output/harrypotter_all_sentences.csv`.** Books and movies are stacked in one table. Key columns:
 - `source` is `book` or `movie`.
 - `type` is `narration`, `dialogue`, `stage_direction`, `parenthetical`, `scene_heading`, or `transition`.
-- `scene_id` links a movie scene to its matched book scene.
-- `scene_match` and `scene_match_score` show how confident that link is.
+- `scene_id` is unique to each book or movie scene. `cross_reference_id` holds the matching scene's `scene_id`.
+- `scene_match_score` shows how confident that link is.
 - `flags` marks `ocr_noise`, `fragment`, `split_long`, and `speaker_suspect`.
 - The columns `primary_emotion`, `secondary_emotions`, `tone`, `intensity`, `method`, `confidence_score`, and `alignment` are empty. Later layers fill them.
 
@@ -49,16 +49,16 @@ You don't need to rebuild the data, because the outputs are already in `1_prepro
 ```bash
 python3 -c "import pandas as pd; d=pd.read_csv('1_preprocessing/output/harrypotter_all_sentences.csv', encoding='utf-8-sig'); print(len(d)); print(d.groupby(['source','type']).size())"
 ```
-It should print 135,122 rows. Always read the CSVs with `encoding="utf-8-sig"`.
+It should print 97,342 rows. Always read the CSVs with `encoding="utf-8-sig"`.
 
 ## 4. Known problems to understand before building
 
-1. **Scene links are low confidence.** Mean cosine similarity per film is only about 0.15 to 0.26 (`output/harrypotter_anomaly_report.txt`). Only 176 of 552 scene IDs are shared by a book and a movie scene. Every book-vs-film number depends on this alignment, so spot-check it before trusting any result. Open `harrypotter_scene_matches.csv` and read about 30 matches by hand.
+1. **Scene links are low confidence.** Mean cosine similarity per film is only about 0.15 to 0.26 (`output/harrypotter_anomaly_report.txt`). Only 176 of 312 book scenes have a movie scene cross-referenced to them. Every book-vs-film number depends on this alignment, so spot-check it before trusting any result. Open `harrypotter_scene_matches.csv` and read about 30 matches by hand.
 2. **Pilot scripts are broken in the new layout.** Files in `3_emotion_analysis/` and `5_output_analysis_and_visuals/` use old paths and imports (`from test_emotion_model import ...`), and Hunger Games prompts and column names (`pov_character`). Do not run them until Phase 0 below is done.
 3. **OCR noise.** *Sorcerer's Stone*, *Goblet of Fire*, and *Order of the Phoenix* were read with tesseract. Some junk rows are already dropped or flagged, but filter on `flags` before scoring.
 4. **Speaker labels are heuristics** and contain errors.
 5. **Nothing is committed yet.** The reorganisation is untracked, the old flat files show as deleted, and `__pycache__` and `.DS_Store` are tracked. Don't run `git add .` until `.gitignore` exists.
-6. **Books and films are not like for like.** Books have narration, and films have stage directions. Films cut most of the book (about 105k book sentences against about 30k film rows). Compare dialogue to dialogue first.
+6. **Books and films are not like for like.** Books have narration, and films have stage directions. Films cut most of the book (about 67k book rows against about 30k film rows). Compare dialogue to dialogue first.
 
 ## 5. What to do, in order
 
