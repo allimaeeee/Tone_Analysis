@@ -1,95 +1,119 @@
 # Plan
 
-Assessment of where the project stands as of 2026-12-23, and what to do next. See `CLAUDE.md` for goals and conventions.
-Modelling trade-offs and decisions are tracked in `considerations.md`.
+Where the project stands as of 2026-12-26, and what to do next. See `CLAUDE.md` for goals, the pipeline and conventions. Modelling trade-offs are in `considerations.md`.
+
+The pipeline is **sentiment → emotion → tone**. Each stage is tuned before its output feeds the next.
 
 ## Where we are
 
-**Preprocessing: done for Harry Potter.**
-- Books: 104,798 sentences across 7 books, split into narration and dialogue, with chapter, scene-break, and heuristic speaker columns.
-- Films: 30,190 rows across 8 films, with dialogue, stage directions, parentheticals, scene headings, and transitions. Three films went through OCR.
-- Known weak spots: speaker attribution is heuristic, OCR text is noisy, and a scene break that falls on a page boundary is invisible.
+| Area | State |
+|---|---|
+| Preprocessing | **Done.** 97,342 rows (67,214 book, 30,128 film), 7 books and 8 films. |
+| Scene matching | **Built, precision not measured.** Book units plus SBERT and Smith-Waterman (`scene_split.py`). 1,018 of 1,021 movie scenes get a link, because there is no cut-off. A blind old-vs-new check sheet can be made with `make_link_sheet.py`; no filled sheet is in the repo. |
+| Sentiment | **Every scorable row labelled** (SST-2 DistilBERT, 96,128 rows). Not validated on Harry Potter, and no neutral class. |
+| Emotion | **Code ported, not yet run in full.** `primary_emotion` is empty. The fine-tuned DistilBERT is not in this checkout (`models/` is git-ignored), so it must be trained before `label_all.py` can run. |
+| Tone | **Not started.** No label set, unit or metric. |
+| Comparison | **Preliminary results** from EmoLit on spoken lines. `compatibility.py` and `make_charts.py` wait on `label_all.py`. |
 
-**Emotion layer: pipeline exists, but only for Hunger Games.**
-- The pilot hand-labelled about 590 sentences, fine-tuned DistilBERT on GoEmotions, and combined it with two off-the-shelf models (DistilRoBERTa and RoBERTa-large) by 2-of-3 vote. Disagreement becomes `uncertain`.
-- `label_all.py` labels every row with resumable progress.
-- The scripts are not yet ported. They hard-code Hunger Games prompts, paths, and column names (`scene_id`, `pov_character`). The folder reorganisation also broke their imports and data paths.
-- There are **no Harry Potter gold labels**, so there is no valid accuracy figure for HP.
+### What we have learned so far
 
-**Sentiment layer: baseline only.**
-- From-scratch Naive Bayes and a DistilBERT baseline, trained on amazon/imdb/yelp review data (binary). It is useful for learning the method, but it is out-of-domain for fiction.
-- `sentiment_analysis.py` ends in pseudocode for a K-class version. We have not decided whether sentiment stays a standalone layer or becomes a derived feature (for example, valence from the emotion output).
+These come from unvalidated models. They are leads to test, not findings.
 
-**Tone layer: not started.**
-- `tone.py` is a 20-line design sketch. There is **no operational definition of tone**: no label set, no features, and no way to measure it. This is the biggest risk to the project.
+**EmoLit is weak on our hand labels.** On 59 Harry Potter sentences (`labels/combined_results_harry_potter.csv`), scored on 7 classes:
 
-**Comparison and visuals: built on Hunger Games.**
-- `compatibility.py` aligns movie dialogue to book chapters by rare shared words, then compares chapter-level emotion profiles against a shuffle baseline. The pilot matched roughly 52 to 64% of movie lines to chapters and compared 14 to 23 chapters per story.
-- It assumes one film per book and `scene_id` columns, and it has not been run on HP.
+| Model | Macro F1 | Accuracy |
+|---|---|---|
+| Always neutral | 0.07 | 0.32 |
+| DistilBERT (GoEmotions) | 0.30 | 0.46 |
+| EmoLit + DistilBERT | 0.33 | 0.44 |
+| EmoLit, tuned cut-offs | 0.35 | 0.44 |
+| EmoLit, 0.5 threshold | 0.40 | 0.48 |
 
-**Repo hygiene.**
-- The working tree shows the old flat layout deleted and the new folders untracked, so nothing from the reorganisation is committed.
-- `__pycache__` and `.DS_Store` are tracked, and there is no `.gitignore`.
-- `requirements.txt` is missing `numpy`, `matplotlib`, `pydantic`, and `openpyxl`, which the scripts import.
-- `next-steps.md` is stale. It is a list of to-dos from November.
+The set is too small to rank the models (`disgust` has 1 example).
+
+**Darker or lighter, by story:** no story shows a clear change on EmoLit's darkness score. All seven ranges include zero.
+
+**Feelings, averaged over stories:** films have less joy, sadness and surprise, more fear, and more lines with no strong feeling. On the 76 strongly matched scenes, only the drop in surprise and the rise in "no strong feeling" remain clear. The other differences may come from which scenes the films cut or added.
+
+**Hand-checked scene pairs (20):** 12 were the same scene, 7 partly, 1 not. Where the reader called the movie darker or lighter (14 pairs), EmoLit agreed on 8 using spoken lines and 10 using all text. Always answering "lighter" would also score 10. These pairs came from `find_passages.py`, not from the `scene_id` links.
 
 ## Risks
 
 | Risk | Why it matters | Mitigation |
 |---|---|---|
-| Tone is undefined | Without a definition, the project's headline claim cannot be measured or checked | Phase 3 starts with a written definition and a small human-labelled tone set before any modelling |
-| Emotion models trained on Reddit/GoEmotions may not read fantasy prose | Wizards, spells, and British narration differ from the pilot's domain | Re-validate on HP gold labels, and compare per-class recall with the pilot |
-| Alignment is partial and uneven | Films cut most of the book, and later books are cut hardest, so "tone lost" may just mean "scene absent" | Report coverage beside every result, and compare only matched passages |
-| Narration vs. stage direction is not like for like | Part of the medium effect is built into the data | Compare dialogue first, and treat narration to stage direction as a separate labelled analysis |
-| OCR noise in 3 of 8 films | Garbage rows pollute emotion labels | Filter rows, spot-check OCR, and report results with and without the OCR'd films |
-| API cost and text leaving the machine | The Claude labeller sends book and script passages | Preview, cap spend, and confirm before each run |
+| Tone is undefined | The headline claim cannot be measured, and stages 1 and 2 have no target | Write the definition before tuning anything |
+| No tuning target | No Harry Potter gold set is large enough to tune or test on | Phase 1 |
+| Models do not read this text well | Macro F1 is 0.40 at best so far | Compare candidates on the gold set, and fine-tune on Harry Potter labels if needed |
+| A positive/negative label loses information | It cannot separate fear, anger, sadness and disgust | Pass the sentence, its context and probabilities downstream |
+| Errors carry forward | A bad sentiment score can mislead emotion and tone | Run each stage with and without the upstream input |
+| Unverified scene links | Every book-vs-film number depends on them | Measure precision and set a cut-off |
+| Partial coverage | Films cut most of the book | Report matched counts, and never call a cut scene "tone lost" |
+| Medium bias and OCR noise | Length, style and scan errors can create differences by themselves | Score by `source` and `type`, filter on `flags`, and report with and without the three OCR'd films |
+| API cost and text leaving the machine | The Claude labeller sends book and script passages | Preview, cap spend, confirm each run |
 
 ## Next steps
 
-Phases run in order, and each ends with something checkable.
+Phases 0 and 1 come first. Phase 2 can run alongside them.
 
-### Phase 0: Housekeeping (about half a day)
-1. Commit the reorganisation. Add `.gitignore` (`__pycache__/`, `.DS_Store`, `models/`, `ocr_cache/`) and untrack the tracked junk.
-2. Complete `requirements.txt`. Note the spaCy model and tesseract as external installs in the README or `requirements.txt`.
-3. Fix imports and paths in `3_emotion_analysis/` and `5_output_analysis_and_visuals/` so they run from the new layout. Use one shared `paths.py` or `config.py`.
-4. Replace `next-steps.md` with this plan, and delete `emotion-training.py` if it is still a stub.
-5. Sanity-check the preprocessing: spot-check 20 random book chapters and 20 random scenes per film for correct splits, and measure the share of OCR garbage rows in the three scanned films.
+### Phase 0: Write the tone definition
+1. One page: the label set (for example dark, tense, warm, whimsical, melancholic, neutral, or valence by arousal), the unit (a scene or window, not a sentence), how it differs from emotion, and how it is scored.
+2. State what tone needs from the sentiment and emotion stages.
 
-### Phase 1: Harry Potter gold labels (about 1 to 2 days)
-1. Draw a stratified sample, about 600 sentences. Cover all 7 books and 8 films, both types, and balance the likely emotions. Oversample non-neutral candidates so rare classes have enough examples, and keep the natural distribution for a second, smaller set.
-2. Label with the pilot's guidelines: label the speaker, use surrounding sentences as context, and choose `neutral` when unclear. Have a second person label about 100 of them, and report inter-annotator agreement (Cohen's kappa).
-3. Split into **tuning** and **test** halves. Do not touch the test half until Phase 2 ends.
+**Done when:** both collaborators agree and it is in `CLAUDE.md`.
 
-### Phase 2: Emotion on Harry Potter (about 2 to 3 days)
-1. Port the Hunger Games-specific prompts, column names, and context windows to the HP schema.
-2. Run all three models on the gold set. Report macro F1 and per-class recall and precision, the confusion matrix, and coverage after the 2-of-3 vote (the `uncertain` rate).
-3. Evaluate EmoLit as a fourth candidate voter and as a feature source for tone. See `considerations.md` (summary) and `3_emotion_analysis/emolit_evaluation.md` (full write-up); it needs a mapping from its 38 labels to our 7 and a multi-label threshold.
-4. Decide what to tune using the tuning half: the vote rule, a confidence threshold, and whether to fine-tune on HP labels. The Claude labeller is a candidate as a fourth voter or an adjudicator, but cost-check it first.
-5. Label all sentences (resumable), and save `confidence_score` and `method`.
-6. Exit criterion: per-class recall on the held-out test half is acceptable for the classes we plan to analyse. If `disgust` or `surprise` are too rare to score, merge or drop them and say so.
+### Phase 1: Harry Potter gold labels
+1. Sample about 600 sentences across all books, films and types, leaving out flagged rows. Oversample likely non-neutral ones, and keep a smaller set with the natural mix.
+2. Label sentiment (positive, negative, neutral) and emotion (7 classes) on the same sentences.
+3. Have a second person label about 100, and report Cohen's kappa.
+4. Split into tuning and test halves, and record the split.
+5. Set a metric and stopping rule for each stage.
 
-### Phase 3: Tone (the core, and the least certain; about 1 to 2 weeks)
-1. **Define tone** in one page: the label set (for example dark / tense / warm / whimsical / melancholic / neutral, or valence x arousal), the unit of analysis (scene or chapter window, not a single sentence), and how it differs from emotion. Get the other collaborator to agree before building.
-2. Build features from the emotion layer: emotion mix, **trajectory** over a window (rise, fall, volatility), narration-to-dialogue ratio, intensity, and lexical cues. Do not use the emotion average alone.
-3. Hand-label tone for about 100 to 150 windows, and score a baseline (emotion-mean) against the trajectory-aware version. If trajectory does not beat the mean, that is itself a finding.
-4. Options for the tone labeller, in order of cost: rules and features, then a classifier on the hand labels, then an LLM judge validated against the hand labels.
+**Done when:** `labels/emotion_labels_done.csv` (the file the scripts expect) and the split are saved.
 
-### Phase 4: Sentiment and the layered story (about 2 to 3 days)
-1. Decide the role of sentiment: a derived valence from emotion (recommended, since the amazon/imdb/yelp baseline does not transfer to fiction), or a separately validated model.
-2. Show the three layers together on one passage as a worked example, so readers can see how sentiment, emotion, and tone differ.
+### Phase 2: Check the scene links
+1. Run `make_link_sheet.py`, fill it in, and score it.
+2. Hand-check at least 30 links across films, including weak ones, and record precision.
+3. Choose a cut-off or extra filter for comparisons.
 
-### Phase 5: Book to film comparison (about 1 week)
-1. Port `compatibility.py` to HP. Handle 8 films to 7 books (Deathly Hallows in two parts), scene-based film units, and the HP column names.
-2. Evaluate alignment itself: hand-check a sample of matches for precision, and report coverage per film. Expect lower coverage for the later books.
-3. Compare book and film at three levels: sentiment, emotion, and tone. Report preserved, darker, lighter, and "no clear difference", each with a chance baseline and the matched count.
-4. Produce the charts: emotions through each story, tone kept by chapter, and per-film summaries.
+**Done when:** precision and the cut-off are in `considerations.md`.
 
-### Phase 6: Cross-medium analysis (stretch)
-Only if Phases 1 to 5 land. Compare the same events across narration, dialogue, and stage direction, and ask which shifts come from the medium (interior thought becomes silence or score) and which from adaptation choices (cuts and additions). Treat this as exploratory unless the earlier layers are validated.
+### Phase 3: Sentiment
+1. Score SST-2 and the review-trained baseline on the tuning half, by `source` and `type`.
+2. Fine-tune on Harry Potter or literary data. Decide how to handle neutral.
+3. Score the test half once, then relabel every sentence.
 
-## Open questions for the team
-- What is the intended label set for tone? This blocks Phase 3.
-- Is a second annotator available for agreement checks?
-- What is the API budget for LLM labelling, if any?
-- Do we analyse all 7 books, or start with 2 or 3 (for example 1, 3, 7) for a first full pass, then extend? Starting smaller reduces labelling and OCR risk.
-- Is the pilot's "Hunger Games" work kept in the repo as a documented pilot, or removed once HP is running?
+**Done when:** the stopping rule is met and the scores are recorded.
+
+### Phase 4: Emotion
+1. Train the DistilBERT model, then run the three-model vote on the tuning half. Add EmoLit as a fourth candidate (`3_emotion_analysis/emolit_evaluation.md`).
+2. Test with and without the sentiment input.
+3. Tune the vote rule, thresholds and context window. Consider fine-tuning on Harry Potter labels.
+4. Report macro F1, per-class recall and precision, and the share left `uncertain`. Score the test half once.
+5. Label all sentences (`label_all.py --trial` first to estimate the time).
+
+**Done when:** every eligible sentence has an emotion or `uncertain`, and recall is acceptable for the classes we plan to analyse. Merge or drop classes too rare to score.
+
+### Phase 5: Tone
+1. Hand-label about 100 to 150 windows, split into tuning and test.
+2. Build features from the text and the emotion output: emotion mix, trajectory (rise, fall, volatility), narration share, intensity, word choice.
+3. Compare against an average-of-emotions baseline, and test with and without the upstream input. Try rules, then a classifier, then an LLM judge.
+
+**Done when:** the test windows are scored once and `tone` and `intensity` are filled.
+
+### Phase 6: Book-to-film comparison
+1. Rerun the comparisons at all three levels using the validated labels and filtered links.
+2. Run `compatibility.py` and `make_charts.py`.
+3. Report preserved, darker, lighter or no clear difference, each with a chance baseline and the matched count.
+
+**Done when:** there is one chart per layer, each with its sample size.
+
+### Phase 7: Cross-medium analysis (stretch)
+Compare the same events across narration, dialogue and stage direction, and ask which shifts come from the medium and which from adaptation choices. Exploratory unless the earlier stages are validated.
+
+## Open questions
+
+- What are the tone labels?
+- Is a second annotator available?
+- Is there an API budget for LLM labelling?
+- Do we tune on all seven books, or start with a few (for example 1, 3 and 7)?
+- Does the legacy Hunger Games code stay in the repo?

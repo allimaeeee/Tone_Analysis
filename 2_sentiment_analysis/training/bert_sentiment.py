@@ -13,7 +13,7 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(next(p for p in Path(__file__).resolve().parents if (p / "paths.py").exists())))
-import paths  # noqa: E402,F401  (puts 2_sentiment_analysis/ on sys.path for the import below)
+import paths  # noqa: E402  (puts 2_sentiment_analysis/ on sys.path for the import below)
 
 import torch
 from transformers import (AutoModelForSequenceClassification, AutoTokenizer,
@@ -93,6 +93,8 @@ def main():
                 break
 
     model.load_state_dict(best_state)
+    model.save_pretrained(paths.SENTIMENT_MODEL)
+    tokenizer.save_pretrained(paths.SENTIMENT_MODEL)
     metrics, probabilities = evaluate(model, dev_df, tokenizer, device)
     print("\ndev: ", format_metrics(metrics))
     print("\nConfidence cutoffs (dev):")

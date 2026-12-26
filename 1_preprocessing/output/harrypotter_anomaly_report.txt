@@ -1,29 +1,31 @@
-books: 104798 rows, movies: 30191 rows
+books: 67028 rows, movies: 30191 rows
 dropped 67 movie rows with fewer than 2 letters (OCR junk such as 'S]', '(CS)', '~ - ~')
 flagged 123 movie rows as ocr_noise (mostly symbols, under 8 letters)
-flagged 2735 rows as fragment (3 letters or fewer, e.g. 'No,'); they are real, kept
+flagged 1020 rows as fragment (3 letters or fewer, e.g. 'No,'); they are real, kept
 set 20 implausible speaker names to empty (more than 3 words or contains punctuation); examples: ['= ---—}]-.~ — = Ae 2 Awe Ee', 'So, | Ea', '“Ghooting Draft White 11/09/00 64', 'It Was Hogwarts Business', 'Harry / Ron / Fred/ George']
-split 192 sentences longer than 350 characters into 392 pieces (longest piece now 350 characters)
+split 179 sentences longer than 350 characters into 369 pieces (book dialogue is never split; longest row now 1295 characters)
 moved 13 spoken lines from stage direction to dialogue
 trimmed stray marks from 89 movie lines
 cleaned 133 speaker names, e.g. '‘Harry' -> 'Harry'
 flagged 290 movie rows as ocr_garbled (misread words); kept, but leave them out of scoring
 flagged 84 movie rows as camera (only a camera move); kept, but leave them out of scoring
 flagged 4 movie rows as credits (end page); kept, but leave them out of scoring
-rows: 134989 -> 135122
+rows: 97219 -> 97342
 
-movie scenes matched to a book scene:
+book units: 5080, paragraphs per unit median 7 (10th to 90th percentile 4 to 11)
+
+movie scenes matched to a book unit:
                                                scenes  matched  mean_score
 book_title                                                                
-Harry Potter and the Chamber of Secrets           116      114        0.26
-Harry Potter and the Deathly Hallows - Part 1     164      116        0.17
-Harry Potter and the Deathly Hallows - Part 2     180      114        0.15
-Harry Potter and the Goblet of Fire                61       48        0.18
-Harry Potter and the Half-Blood Prince            148       99        0.16
-Harry Potter and the Order of the Phoenix         160      133        0.20
-Harry Potter and the Prisoner of Azkaban          139      105        0.17
-Harry Potter and the Sorcerer’s Stone              53       52        0.26
+Harry Potter and the Chamber of Secrets           116      116        0.38
+Harry Potter and the Deathly Hallows - Part 1     164      164        0.53
+Harry Potter and the Deathly Hallows - Part 2     180      180        0.59
+Harry Potter and the Goblet of Fire                61       58        0.36
+Harry Potter and the Half-Blood Prince            148      148        0.48
+Harry Potter and the Order of the Phoenix         160      160        0.38
+Harry Potter and the Prisoner of Azkaban          139      139        0.49
+Harry Potter and the Sorcerer’s Stone              53       53        0.32
 
-wrote 135,122 rows, 552 distinct scene_ids (176 shared by a book and a movie scene)
+wrote 97,342 rows, 6,101 distinct scene_ids (823 book scenes and 1018 movie scenes are cross-referenced)
 
-flags: Counter({'fragment': 2735, 'split_long': 392, 'ocr_garbled': 290, 'ocr_noise': 123, 'camera': 84, 'speaker_suspect': 20, 'credits': 4})
+flags: Counter({'fragment': 1020, 'split_long': 369, 'ocr_garbled': 290, 'ocr_noise': 123, 'camera': 84, 'speaker_suspect': 20, 'credits': 4})

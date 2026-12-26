@@ -14,7 +14,7 @@ sys.path.insert(0, str(next(p for p in Path(__file__).resolve().parents if (p / 
 import pandas as pd
 
 from combine_emolit import EMOLIT, FEELINGS, scores
-from paths import GOLD_LABELS, ROOT
+from paths import GOLD_LABELS, ROOT, spoken_text
 
 DATA = ROOT / "1_preprocessing" / "output" / "harrypotter_all_sentences.csv"
 DARK = [FEELINGS.index(f) for f in ("sadness", "anger", "fear", "disgust")]
@@ -30,10 +30,11 @@ def main():
     parts = []
     for _, k in key.iterrows():
         b = book[book["uid"].between(k["first"], k["last"])]
-        m = movie[(movie["book_title"] == k["book_title"]) & (movie["chapter"] == k["scene"])]
+        m = movie[(movie["book_title"] == k["book_title"]) & (movie["chapter_num"] == k["scene"].removeprefix("Scene "))]
         assert len(b) and len(m), k["#"]
         parts += [b.assign(pair=k["#"], side="book"), m.assign(pair=k["#"], side="movie")]
     rows = pd.concat(parts)
+    rows["sentence"] = rows["sentence"].map(spoken_text).where(rows["type"] == "dialogue", rows["sentence"])
     p = scores(EMOLIT, rows["sentence"].tolist())
     rows["darkness"] = p[:, DARK].max(1) - p[:, JOY]
 
