@@ -1,0 +1,155 @@
+﻿#,From,Type,SENTENCE TO LABEL,Emotion,set,truth,sst2,fiction,hp,emolit
+1,"Book: Sorcerer’s Stone, Chapter 13",narration,"Snape, sneaking into the forest while everyone else was at dinner — what was going on?",curiosity,Harry Potter,neutral,negative,negative,neutral,positive
+2,"Book: Chamber of Secrets, Chapter 10",narration,The class began to leave.,neutral,Harry Potter,neutral,negative,neutral,neutral,neutral
+3,"Movie: Prisoner of Azkaban, Scene 38",dialogue,... would you be so kind as to select one of the blue ones?,annoyance,Harry Potter,negative,negative,neutral,neutral,neutral
+4,"Movie: Order of the Phoenix, Scene 49",dialogue,"Well, she couldn’t keep her eyes off you, could she?!",annoyance,Harry Potter,negative,negative,negative,negative,positive
+5,"Book: Goblet of Fire, Chapter 26",narration,"squeaked the elf, and he put his hand in the pocket of his shorts and drew out a ball of what looked like slimy, grayish-green rat tails.",neutral,Harry Potter,neutral,negative,negative,neutral,negative
+6,"Movie: Deathly Hallows - Part 1, Scene 162",stage direction,"Harry peers up, his eyes SWOLLEN to slits, his face HORRIBLY MISSHAPEN.",pain,Harry Potter,negative,negative,negative,negative,negative
+7,"Movie: Chamber of Secrets, Scene 34",dialogue,Look at my wand!,despair,Harry Potter,negative,positive,positive,negative,positive
+8,"Movie: Half-Blood Prince, Scene 16",dialogue,"You are, like my friend Mr. Potter --one of a kind.",admiration,Harry Potter,positive,positive,positive,positive,positive
+9,"Book: Goblet of Fire, Chapter 6",narration,"nine people, two of them grown men, clutching this manky old boot in the semidarkness, waiting. . . .",neutral,Harry Potter,neutral,negative,negative,negative,neutral
+10,"Movie: Deathly Hallows - Part 2, Scene 10",dialogue,"For God’s sake, Cissy, you’ve got a wand!",anger,Harry Potter,negative,positive,negative,negative,negative
+11,"Movie: Order of the Phoenix, Scene 155",stage direction,He and Harry begin making their way away from the fighting.,fear,Harry Potter,negative,positive,positive,neutral,neutral
+12,"Movie: Half-Blood Prince, Scene 43",stage direction,"Harry considers the dagger in his hand, then places the flat of the blade against the bean and presses.",curiosity,Harry Potter,neutral,neutral,neutral,neutral,neutral
+13,"Movie: Sorcerer’s Stone, Scene 4",stage direction,- Bunt Petunia cracks-an EGG.,neutral,Harry Potter,neutral,negative,negative,neutral,positive
+14,"Book: Sorcerer’s Stone, Chapter 4",dialogue,"Meant ter turn him into a pig, but I suppose he was so much like a pig anyway there wasn’t much left ter do.",sadness,Harry Potter,negative,negative,negative,negative,negative
+15,"Movie: Deathly Hallows - Part 1, Scene 155",dialogue,And so Death took the first brother for his own...,neutral,Harry Potter,neutral,negative,negative,neutral,negative
+16,"Book: Order of the Phoenix, Chapter 27",narration,He had never seen Umbridge looking so happy.,joy,Harry Potter,positive,positive,positive,positive,positive
+17,"Book: Prisoner of Azkaban, Chapter 21",narration,"he had to know, had to find out. . . .",curiosity,Harry Potter,neutral,negative,neutral,neutral,neutral
+18,"Book: Chamber of Secrets, Chapter 6",dialogue,It might provoke them.,nervousness,Harry Potter,negative,positive,positive,neutral,neutral
+19,"Movie: Goblet of Fire, Scene 29",dialogue,He's out there somewhere.,fear,Harry Potter,negative,neutral,positive,neutral,negative
+20,"Book: Chamber of Secrets, Chapter 8",narration,It was common knowledge that he was always begging Dumbledore to let him suspend students by their ankles from the ceiling.,neutral,Harry Potter,neutral,negative,neutral,neutral,neutral
+21,"Movie: Goblet of Fire, Scene 50",stage direction,His fingers s ip—frbs his throat.,fear,Harry Potter,negative,neutral,negative,negative,negative
+22,"Book: Order of the Phoenix, Chapter 20",dialogue,"Partly ’cause they don’ like wizards an’ we didn’ want ter put their backs up too soon, and partly ’cause Dumbledore had warned us You-Know-Who was bound ter be after the giants",calmness,Harry Potter,neutral,negative,negative,negative,negative
+23,"Movie: Chamber of Secrets, Scene 84",stage direction,"The trio wheels, spots Hagrid grinning at them.",embarrassment,Harry Potter,negative,positive,positive,positive,positive
+24,"Movie: Deathly Hallows - Part 2, Scene 2",stage direction,"We DRAW CLOSER, but nothing more is revealed.",fear,Harry Potter,negative,neutral,neutral,neutral,neutral
+25,"Book: Deathly Hallows, Chapter 26",narration,"Then the worst scream yet made Harry look down: Ron and Hermione were waist-deep in treasure, struggling to keep Bogrod from slipping beneath the rising tide, but Griphook had sunk out of sight and nothing but the tips of a few long fingers were left in view.",fear,Harry Potter,negative,neutral,negative,negative,negative
+26,"Movie: Deathly Hallows - Part 2, Scene 52",dialogue,"Got loads of those, though, doesn’t she?",amusement,Harry Potter,positive,negative,positive,positive,neutral
+27,"Book: Goblet of Fire, Chapter 25",dialogue,nearly all the bubbles had gone. . . .,neutral,Harry Potter,neutral,negative,neutral,neutral,neutral
+28,"Book: Deathly Hallows, Chapter 10",dialogue,"Someone had searched before me,",surprise,Harry Potter,neutral,negative,negative,neutral,neutral
+29,"Book: Prisoner of Azkaban, Chapter 3",narration,"Pulling himself up, Harry stared out of the dark window and saw that they were now bowling along a completely different street.",neutral,Harry Potter,neutral,positive,neutral,neutral,neutral
+30,"Movie: Sorcerer’s Stone, Scene 18",stage direction,"I prefer Sir Nicolas, if you don’t mind.",neutral,Harry Potter,neutral,positive,positive,positive,positive
+31,"Book: Deathly Hallows, Chapter 9",dialogue,"Just as a matter of interest, why Tottenham Court Road?",curiosity,Harry Potter,neutral,negative,neutral,neutral,neutral
+32,"Book: Order of the Phoenix, Chapter 20",narration,"she said slowly and loudly, as though speaking to somebody deaf.",disapproval,Harry Potter,negative,negative,neutral,neutral,neutral
+33,"Book: Deathly Hallows, Chapter 7",narration,The rest of her speech was lost; Harry had got up and hugged her.,love,Harry Potter,positive,negative,neutral,neutral,positive
+35,"Book: Prisoner of Azkaban, Chapter 13",dialogue,Can’t you give her a break?,annoyance,Harry Potter,negative,negative,negative,negative,negative
+36,"Movie: Chamber of Secrets, Scene 68",dialogue,I sneaked those out of the laundry.,excitement,Harry Potter,positive,negative,negative,neutral,neutral
+37,"Movie: Deathly Hallows - Part 1, Scene 88",dialogue,Especially with Ron like this.,fear,Harry Potter,negative,positive,positive,neutral,neutral
+38,"Movie: Goblet of Fire, Scene 15",dialogue,You've been discovered at the scene of the erime!,anger,Harry Potter,negative,neutral,neutral,neutral,neutral
+39,"Movie: Prisoner of Azkaban, Scene 55",dialogue,"After he saved you, he sent them straight off.",neutral,Harry Potter,neutral,negative,positive,neutral,neutral
+40,"Movie: Sorcerer’s Stone, Scene 31",dialogue,"Mind you, she might.",neutral,Harry Potter,neutral,positive,positive,neutral,neutral
+41,"Movie: Order of the Phoenix, Scene 158",dialogue,But I don’t have any special powers.,curiosity,Harry Potter,neutral,negative,negative,neutral,neutral
+42,"Book: Sorcerer’s Stone, Chapter 3",narration,It seemed to be coming from a large metal tub in the sink.,disgust,Harry Potter,negative,negative,neutral,neutral,neutral
+43,"Book: Half-Blood Prince, Chapter 6",narration,"said Hermione, walking on.",neutral,Harry Potter,neutral,positive,positive,positive,neutral
+44,"Book: Sorcerer’s Stone, Chapter 16",dialogue,"White always plays first in chess,",neutral,Harry Potter,neutral,positive,neutral,neutral,neutral
+45,"Movie: Order of the Phoenix, Scene 10",stage direction,"The street is not very crowded, as the sun rises in the east.",neutral,Harry Potter,neutral,negative,neutral,neutral,neutral
+46,"Movie: Prisoner of Azkaban, Scene 86",stage direction,"It reads: ""Peter Pettigrew.""",fear,Harry Potter,negative,neutral,neutral,neutral,neutral
+47,"Movie: Chamber of Secrets, Scene 33",stage direction,"The car reappears from above, gliding away FROM CAMERA.",neutral,Harry Potter,neutral,positive,positive,neutral,neutral
+48,"Book: Half-Blood Prince, Chapter 23",dialogue,"All of them realize that, one day, amongst their many victims, there is sure to be one who rises against them and strikes back!",optimism,Harry Potter,positive,positive,negative,negative,neutral
+49,"Movie: Half-Blood Prince, Scene 111",dialogue,There was a flower petal floating upon the surface.,neutral,Harry Potter,neutral,positive,neutral,neutral,neutral
+50,"Book: Prisoner of Azkaban, Chapter 22",dialogue,— doesn’t sound like there’s anything we can do —,sadness,Harry Potter,negative,negative,neutral,neutral,negative
+51,"Book: Half-Blood Prince, Chapter 6",dialogue,"Watch where you’re putting your pins, woman!",anger,Harry Potter,negative,positive,negative,negative,neutral
+52,"Book: Order of the Phoenix, Chapter 27",dialogue,"I didn’t — I meant — sorry,",embarrassment,Harry Potter,negative,negative,negative,negative,negative
+53,"Movie: Deathly Hallows - Part 2, Scene 21",stage direction,The SCRATCH of goblin quills seems to grow louder.,fear,Harry Potter,negative,neutral,neutral,neutral,positive
+54,"Book: Half-Blood Prince, Chapter 14",narration,"She’s Ron’s sister, Harry told himself firmly.",neutral,Harry Potter,neutral,positive,positive,positive,positive
+55,"Book: Chamber of Secrets, Chapter 3",dialogue,"I mean, there’s only so many times you can polish a prefect badge. . . .",disapproval,Harry Potter,negative,negative,neutral,neutral,neutral
+56,"Movie: Goblet of Fire, Scene 51",stage direction,"Slowly, it takes shape: It's the MERMAID from the painting in the Pre fy bathroom.",surprise,Harry Potter,neutral,positive,positive,neutral,neutral
+57,"Book: Goblet of Fire, Chapter 33",dialogue,but might not your energies have been better directed toward finding and aiding your master?,disapproval,Harry Potter,negative,negative,neutral,neutral,positive
+58,"Movie: Sorcerer’s Stone, Scene 46",dialogue,: What was that thing you saved me from?,curiosity,Harry Potter,neutral,negative,negative,negative,positive
+59,"Movie: Half-Blood Prince, Scene 119",stage direction,"Dumbledore smiles, motions: Be my guest.",admiration,Harry Potter,positive,positive,positive,positive,positive
+60,"Movie: Prisoner of Azkaban, Scene 73",stage direction,ANCIENT CHARTS drape the walls while gleaming SPHERES OF SPUN GLASS ORBIT one another silently.,neutral,Harry Potter,neutral,positive,neutral,neutral,neutral
+1,The Hunger Games (movie),stage direction,The little thing is trembling.,neutral,Hunger Games,neutral,neutral,negative,negative,negative
+2,Catching Fire (movie),stage direction,Peeta looks at Finnick as he walks away.,neutral,Hunger Games,neutral,neutral,negative,neutral,negative
+3,Catching Fire (book),narration,It’s vaguely familiar.,neutral,Hunger Games,neutral,positive,neutral,neutral,neutral
+4,Mockingjay (movie),dialogue,It’s gonna set him off.,fear,Hunger Games,negative,negative,positive,negative,negative
+5,The Hunger Games (book),narration,His friends call for my blood.,sadness,Hunger Games,negative,negative,positive,negative,negative
+6,Mockingjay (book),narration,He must know that the unthinkable has happened and to survive will require previously unthinkable acts.,sadness,Hunger Games,negative,negative,neutral,neutral,neutral
+7,Mockingjay (movie),dialogue,And what did you think?,neutral,Hunger Games,neutral,neutral,neutral,neutral,positive
+8,Catching Fire (book),dialogue,"So, we’ll go.",neutral,Hunger Games,neutral,positive,positive,positive,positive
+9,Catching Fire (movie),stage direction,She looks off at the sky...,neutral,Hunger Games,neutral,neutral,negative,neutral,neutral
+10,Mockingjay (book),narration,At bedtime they turn the lamps to near darkness and activate safety lights in each space.,neutral,Hunger Games,neutral,neutral,neutral,neutral,neutral
+11,The Hunger Games (movie),stage direction,No one replies.,surprise,Hunger Games,neutral,negative,neutral,neutral,neutral
+12,The Hunger Games (book),dialogue,He’s drunk every year.,neutral,Hunger Games,neutral,negative,negative,neutral,neutral
+13,Mockingjay (book),dialogue,Not even Gale?,fear,Hunger Games,negative,negative,neutral,neutral,neutral
+14,Catching Fire (book),dialogue,"This — this — game you two play, where you tell each other secrets but keep them from me like I’m too inconsequential or stupid or weak to handle them.",anger,Hunger Games,negative,negative,neutral,neutral,negative
+15,The Hunger Games (book),narration,Does she mean it?,neutral,Hunger Games,neutral,negative,neutral,neutral,neutral
+16,Mockingjay (movie),dialogue,Show them what it costs to be friends with Katniss Everdeen.,anger,Hunger Games,negative,positive,positive,neutral,neutral
+17,The Hunger Games (movie),stage direction,"CLOSE ON Katniss, jaw clenched, fingers crossed at her side.",fear,Hunger Games,negative,positive,negative,negative,negative
+18,Catching Fire (movie),dialogue,She was never going to make it.,sadness,Hunger Games,negative,negative,negative,negative,neutral
+19,Mockingjay (book),narration,"The reporter identifies Gale, Finnick, Boggs, Peeta, Cressida, and me by name.",neutral,Hunger Games,neutral,positive,neutral,neutral,neutral
+20,Catching Fire (book),narration,I sputter indignantly.,surprise,Hunger Games,neutral,negative,negative,negative,negative
+21,The Hunger Games (movie),stage direction,"Instead she grabs her WATER-JUG, fills it.",neutral,Hunger Games,neutral,negative,negative,positive,neutral
+22,Mockingjay (movie),dialogue,Drop your weapon!,anger,Hunger Games,negative,neutral,negative,negative,positive
+24,Catching Fire (movie),dialogue,Top left hand side.,neutral,Hunger Games,neutral,neutral,neutral,neutral,neutral
+25,The Hunger Games (movie),stage direction,"And Effie digs her hand into the GIRLS' GLASS BALL, and...",fear,Hunger Games,negative,neutral,negative,negative,positive
+26,Mockingjay (movie),dialogue,And our welcome guests from 12.,neutral,Hunger Games,neutral,positive,positive,neutral,neutral
+27,The Hunger Games (book),narration,They have actually cheered me up.,joy,Hunger Games,positive,positive,positive,positive,positive
+28,Mockingjay (book),narration,"Then, to my surprise, Pollux whistles a few notes of his own.",surprise,Hunger Games,neutral,positive,neutral,neutral,neutral
+29,Catching Fire (movie),stage direction,"Unsettled, she turns, sees Peeta now walking up.",surprise,Hunger Games,neutral,positive,negative,negative,negative
+30,Catching Fire (book),narration,He must have known that.,neutral,Hunger Games,neutral,negative,neutral,neutral,neutral
+31,Mockingjay (book),narration,Perhaps so anyone forced to come here on Capitol business would have somewhere decent to stay.,neutral,Hunger Games,neutral,negative,neutral,neutral,neutral
+32,Catching Fire (movie),stage direction,"Snow turns, stares at the frozen IMAGE of the young Woman holding the Mockingjay sing,",disgust,Hunger Games,negative,neutral,negative,negative,neutral
+33,Mockingjay (movie),dialogue,"Clearly, some alliances don’t last forever.",neutral,Hunger Games,neutral,negative,neutral,neutral,neutral
+34,The Hunger Games (book),narration,Fancy cakes with flowers and pretty things painted in frosting.,neutral,Hunger Games,neutral,positive,neutral,neutral,positive
+35,The Hunger Games (movie),stage direction,"Her eyes bounce open, instant vigilance.",neutral,Hunger Games,neutral,positive,positive,neutral,negative
+36,Catching Fire (book),narration,"This isn’t old Cray, though.",neutral,Hunger Games,neutral,negative,neutral,neutral,neutral
+37,Mockingjay (book),narration,"There are four parts: an obstacle course that assesses your physical condition, a written tactics exam, a test of weapons proficiency, and a simulated combat situation in the Block.",neutral,Hunger Games,neutral,neutral,neutral,neutral,neutral
+38,The Hunger Games (movie),stage direction,"...revealing a knife in his back - thrown from 20 yards away - by Clove, who has two more knives in hand.",disgust,Hunger Games,negative,negative,neutral,neutral,negative
+39,Catching Fire (movie),dialogue,That means every year they're going to drag you out and broadcast the details of your romance.,neutral,Hunger Games,neutral,negative,negative,neutral,positive
+40,The Hunger Games (book),dialogue,Unless you count baking bread.,neutral,Hunger Games,neutral,neutral,neutral,neutral,neutral
+41,Catching Fire (book),narration,"The drug causes sedation, not sleep, so I am trapped in fuzzy, dully aching misery for what seems like always.",sadness,Hunger Games,negative,negative,negative,negative,negative
+42,Mockingjay (movie),dialogue,I’m sorry so much burden fell on you.,sadness,Hunger Games,negative,negative,negative,negative,negative
+43,Catching Fire (movie),dialogue,"God, it's hot!",surprise,Hunger Games,neutral,positive,positive,negative,positive
+44,Catching Fire (book),narration,"We have a picnic of sorts, squatting on the ground, eating our jungle food, waiting for the bolt that signals noon.",neutral,Hunger Games,neutral,positive,positive,neutral,neutral
+45,The Hunger Games (book),narration,He turns to me.,neutral,Hunger Games,neutral,positive,positive,neutral,neutral
+46,The Hunger Games (movie),stage direction,"... by a rock the size of a volleyball, hurled from the darkness.",surprise,Hunger Games,neutral,negative,negative,neutral,neutral
+47,Mockingjay (movie),dialogue,Which makes it even more unbearable.,disgust,Hunger Games,negative,negative,negative,negative,negative
+48,Mockingjay (book),narration,Is it possible he can't see me?,surprise,Hunger Games,neutral,negative,neutral,negative,neutral
+49,Mockingjay (movie),dialogue,That still doesn’t mean I’m going in there.,fear,Hunger Games,negative,negative,neutral,neutral,neutral
+50,Catching Fire (movie),stage direction,Gloss is also coming.,neutral,Hunger Games,neutral,positive,neutral,neutral,negative
+51,Catching Fire (book),dialogue,I wish we had waited until the whole thing was done officially.,sadness,Hunger Games,negative,negative,negative,negative,negative
+52,Mockingjay (book),narration,"Fortunately, the people of 12 have never been wasteful.",joy,Hunger Games,positive,positive,positive,neutral,neutral
+53,The Hunger Games (book),narration,"I crawl into the cave, secure my glasses, and curl up next to Peeta.",joy,Hunger Games,positive,neutral,positive,positive,neutral
+54,The Hunger Games (movie),stage direction,A STAGE with 24 CHAIRS on it...,neutral,Hunger Games,neutral,neutral,neutral,neutral,neutral
+55,Mockingjay (movie),dialogue,Do you understand me?,anger,Hunger Games,negative,neutral,neutral,neutral,neutral
+56,Mockingjay (book),narration,"He takes a vial from his vest, shakes a few deep violet pills into his hand, and holds them out to us.",neutral,Hunger Games,neutral,positive,positive,neutral,neutral
+57,Catching Fire (book),narration,"I can see him, waiting for me to make the first move.",neutral,Hunger Games,neutral,positive,positive,neutral,neutral
+58,The Hunger Games (movie),stage direction,"Katniss and Gale hide behind a rock-shelf, watching, as the VOICE of an UNSEEN OFFICIAL booms from inside the craft:",fear,Hunger Games,negative,neutral,neutral,neutral,negative
+59,The Hunger Games (book),narration,"After the birds gathered words, they’d fly back to centers to be recorded.",neutral,Hunger Games,neutral,neutral,neutral,neutral,neutral
+60,Catching Fire (movie),stage direction,Effie misinterprets her apprehension...,fear,Hunger Games,negative,negative,negative,negative,negative
+62,The Hunger Games (movie),stage direction,"Gale just smiles a thin smile; Katniss has survived, that's all that matters.",joy,Hunger Games,positive,positive,positive,positive,positive
+63,Catching Fire (book),narration,"She became so famous for this act that, after she was a victor, she had her teeth cosmetically altered so each one ends in a sharp point like a fang and is inlaid with gold.",neutral,Hunger Games,neutral,neutral,neutral,neutral,neutral
+64,Catching Fire (movie),dialogue,"Made radioactive, and then buried in the dirt as if it never existed.",neutral,Hunger Games,neutral,negative,neutral,neutral,neutral
+65,The Hunger Games (book),dialogue,"I care, all right?",sadness,Hunger Games,negative,positive,positive,positive,positive
+66,Mockingjay (book),narration,"From the kitchen, we can hear the windows groan, shatter.",neutral,Hunger Games,neutral,negative,negative,negative,negative
+67,Catching Fire (movie),dialogue,Here are your speeches.,neutral,Hunger Games,neutral,neutral,neutral,neutral,neutral
+68,Mockingjay (book),dialogue,I don't have a month.,neutral,Hunger Games,neutral,neutral,neutral,neutral,neutral
+70,Mockingjay (movie),dialogue,"I’m sorry, Pollux.",sadness,Hunger Games,negative,negative,negative,negative,negative
+71,The Hunger Games (movie),dialogue,I never had a whole leg before.,joy,Hunger Games,positive,positive,positive,neutral,neutral
+72,Catching Fire (book),dialogue,"But you don’t go to the Capitol unless they invite you,",sadness,Hunger Games,negative,neutral,neutral,neutral,neutral
+73,The Hunger Games (book),narration,"I aim one of my last two arrows at Cato’s head, knowing it’ll have no effect on his trunk or limbs, which I can now see are clothed in a skintight, flesh-colored mesh.",neutral,Hunger Games,neutral,negative,negative,neutral,neutral
+74,Mockingjay (movie),dialogue,They do not share our values.,disgust,Hunger Games,negative,negative,neutral,neutral,negative
+75,Mockingjay (book),dialogue,"Stealing Gale away from you so much,",sadness,Hunger Games,negative,neutral,negative,negative,negative
+77,The Hunger Games (movie),stage direction,"Moving quietly, until she sees a RED smudge on a boulder:",neutral,Hunger Games,neutral,neutral,neutral,neutral,neutral
+78,Catching Fire (movie),dialogue,We are all of us united...,joy,Hunger Games,positive,positive,positive,positive,positive
+79,The Hunger Games (movie),stage direction,Instead... a shower.,neutral,Hunger Games,neutral,negative,positive,neutral,neutral
+80,Mockingjay (book),dialogue,Just how grimy can we make her without disgusting people?,disgust,Hunger Games,negative,negative,negative,negative,negative
+81,Catching Fire (book),narration,"I go into the study, a room I’ve pretty much avoided since my meeting with President Snow, and dial Peeta’s number.",neutral,Hunger Games,neutral,negative,negative,neutral,neutral
+82,Catching Fire (movie),stage direction,The spinning island begins to slow.,joy,Hunger Games,positive,negative,neutral,neutral,neutral
+83,Mockingjay (movie),dialogue,…any more than you could have run from the Games.,anger,Hunger Games,negative,positive,negative,neutral,neutral
+84,The Hunger Games (book),narration,I know this because as soon as the anthem finishes she snuggles up against me and falls asleep.,joy,Hunger Games,positive,negative,neutral,neutral,positive
+85,Mockingjay (movie),dialogue,Come back safe.,neutral,Hunger Games,neutral,positive,positive,positive,negative
+86,Catching Fire (movie),dialogue,Grandpa -- everyone at school wears it like this now!,disgust,Hunger Games,negative,positive,positive,neutral,positive
+88,The Hunger Games (movie),stage direction,"She rolls on to her stomach and starts to crawl, urgently, trying to find the source wetting this ground.",neutral,Hunger Games,neutral,negative,negative,negative,negative
+89,Mockingjay (book),dialogue,Sure there is.,neutral,Hunger Games,neutral,positive,positive,positive,neutral
+90,The Hunger Games (book),narration,The baker sits awkwardly on the edge of one of the plush chairs.,neutral,Hunger Games,neutral,negative,negative,negative,negative
+91,Mockingjay (book),narration,"The thought repulsed me at the time, since we consider mice vermin, unless cooked.",disgust,Hunger Games,negative,negative,negative,negative,negative
+92,Mockingjay (movie),dialogue,Why do you think he said that?,neutral,Hunger Games,neutral,negative,neutral,neutral,neutral
+93,Catching Fire (movie),dialogue,We have exactly one hour.,neutral,Hunger Games,neutral,neutral,neutral,neutral,neutral
+94,The Hunger Games (book),narration,Where is my little ally?,surprise,Hunger Games,neutral,neutral,negative,negative,negative
+95,Catching Fire (book),dialogue,"Just soak in the water and behave,",neutral,Hunger Games,neutral,neutral,positive,neutral,neutral
+96,The Hunger Games (movie),stage direction,"Packed - by the 8,000 RESIDENTS of District 12.",neutral,Hunger Games,neutral,positive,neutral,neutral,neutral
+97,The Hunger Games (book),narration,It takes me a moment to register that the,neutral,Hunger Games,neutral,negative,neutral,neutral,neutral
+98,Mockingjay (book),dialogue,Thirteen has been studying their aerodynamics here for years.,neutral,Hunger Games,neutral,neutral,neutral,neutral,neutral
+99,Mockingjay (movie),dialogue,It’s just a nightmare.,fear,Hunger Games,negative,negative,negative,negative,negative
+100,Catching Fire (movie),stage direction,Plutarch gazes down from on high.,neutral,Hunger Games,neutral,positive,positive,positive,neutral

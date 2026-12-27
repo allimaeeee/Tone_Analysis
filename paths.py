@@ -42,6 +42,8 @@ SENTENCES_WITH_EMOTIONS = EMOTION_OUT / "harrypotter_sentences_with_emotions.csv
 # stage 2: sentiment
 SENTIMENT_DATA = SENTIMENT / "training" / "data" / "sentiment_sent"
 SENTIMENT_MODEL = ROOT / "models" / "sentiment_distilbert"        # saved by bert_sentiment.py (git-ignored)
+SENTIMENT_FICTION_MODEL = ROOT / "models" / "sentiment_fiction"  # SST-2 model trained further on novels (git-ignored)
+SENTIMENT_HP_MODEL = ROOT / "models" / "sentiment_harrypotter"    # and then on Harry Potter lines labelled by EmoLit (git-ignored)
 SENTIMENT_OUT = SENTIMENT / "output"
 
 # stage 5: results
