@@ -69,6 +69,13 @@ def spoken_text(sentence):
     return " ".join(q.strip() for q in quotes).strip() or sentence
 
 
+def end_quote(text):
+    """A spoken line that ends in a comma ends in a full stop instead. Books write “Coming,” said Fred where a script
+    writes Coming. and EmoLit finds a feeling more often after the comma."""
+    import re
+    return re.sub(r",\s*$", ".", text)
+
+
 def read_sentences(path=ALL_SENTENCES):
     """Read a sentence table written by stage 1 (utf-8-sig, everything as text)."""
     import pandas as pd

@@ -17,7 +17,7 @@ sys.path.insert(0, str(next(p for p in Path(__file__).resolve().parents if (p / 
 import numpy as np
 import pandas as pd
 
-from paths import CHARTS, EMOTION, EMOTION_OUT, COMPATIBILITY, STORIES, read_sentences, spoken_text
+from paths import CHARTS, EMOTION, EMOTION_OUT, COMPATIBILITY, STORIES, end_quote, read_sentences, spoken_text
 
 SCORES = EMOTION_OUT / "emolit_spoken_lines.csv"
 FEELINGS = ["joy", "sadness", "anger", "fear", "disgust", "surprise"]
@@ -114,7 +114,7 @@ def load():
     """Every usable spoken line with its scores."""
     lines = read_sentences()
     lines = lines[(lines["type"] == "dialogue") & ~lines["flags"].str.contains("ocr_garbled|camera|credits")]
-    lines["sentence"] = lines["sentence"].map(spoken_text)       # drop the dialogue tags, as film lines have none
+    lines["sentence"] = lines["sentence"].map(spoken_text).map(end_quote)       # as film lines have no dialogue tags
     if not SCORES.exists():
         score_lines(lines)
     df = lines.merge(pd.read_csv(SCORES), on="uid", how="left", validate="one_to_one")

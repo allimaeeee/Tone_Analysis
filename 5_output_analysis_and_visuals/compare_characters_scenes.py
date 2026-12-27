@@ -3,7 +3,8 @@ Three more book-vs-movie comparisons, using the line scores saved by compare_boo
 
     python3 5_output_analysis_and_visuals/compare_characters_scenes.py       # about 30 seconds
 
-1. emotions overall: the share of spoken lines with each feeling, averaged over the seven stories
+1. emotions overall: the share of spoken lines with each feeling, averaged over the seven stories. A second version also
+   compares questions with questions and "!" with "!", as books have more of both and EmoLit finds more feelings there
 2. characters: mood and feelings of everyone with at least MIN_LINES spoken lines in the books and in the movies
 3. matched scenes: only movie scenes with a strong match in the book, against just that book passage
 
@@ -82,8 +83,8 @@ def ranges(df, tests):
     return df.assign(low=df["change"] - z * df["se"], high=df["change"] + z * df["se"])
 
 
-def overall(book, movie):
-    per = [spread(book[book["book_num"] == str(n)], movie[movie["book_num"] == str(n)], SHARES, ["bin"]) for n in STORIES]
+def overall(book, movie, groups=("bin",)):
+    per = [spread(book[book["book_num"] == str(n)], movie[movie["book_num"] == str(n)], SHARES, list(groups)) for n in STORIES]
     out = sum(p[["book", "movie", "change"]] for p in per) / len(per)
     out["se"] = np.sqrt(sum(p["se"] ** 2 for p in per)) / len(per)
     out["stories_up"] = sum((p["change"] > 0).astype(int) for p in per)
@@ -93,14 +94,14 @@ def overall(book, movie):
     return out.reset_index(drop=True)
 
 
-def characters(book, movie):
+def characters(book, movie, groups=("book_num", "length")):
     mood, feel = [], []
     b_all, m_all = book.groupby("person"), movie.groupby("person")
     names = [n for n, g in m_all if n and len(g) >= MIN_LINES and n in b_all.groups and len(b_all.get_group(n)) >= MIN_LINES]
     names.sort(key=lambda n: -len(m_all.get_group(n)))
     for n in names:
         b, m = b_all.get_group(n), m_all.get_group(n)
-        r = spread(b, m, ["darkness"] + SHARES, ["book_num", "length"])
+        r = spread(b, m, ["darkness"] + SHARES, list(groups))
         mood.append({"story": n, "book_lines": len(b), "movie_lines": len(m)} | r.loc["darkness"].to_dict())
         feel.append(r.loc[SHARES].rename_axis("feeling").reset_index().assign(character=n))
     feel = pd.concat(feel)
@@ -198,6 +199,8 @@ def main():
     df = load()
     df["person"] = df["speaker"].str.replace(r"[’']s$", "", regex=True).map(lambda s: PERSON.get(s, s))
     df["length"] = pd.cut(df["sentence"].str.split().str.len().clip(lower=1), [0, 3, 8, 10_000], labels=False)
+    last = df["sentence"].str.strip(" ”\"’'").str[-1]
+    df["ending"] = last.where(last.isin(["?", "!"]), "other")
     book, movie = df[df["source"] == "book"], df[df["source"] == "movie"]
     CHARTS.mkdir(parents=True, exist_ok=True)
     save = lambda t, name: t.round(4).to_csv(COMPATIBILITY / f"{name}.csv", index=False, encoding="utf-8-sig")
@@ -208,11 +211,21 @@ def main():
     chart(feel, CHARTS / "emotions_overall.png", "Harry Potter: which emotions differ between the books and the movies?", "% of spoken lines with each feeling",
           "← fewer lines        more lines →", 1, 6, "Average of the seven stories, comparing lines of similar length. EmoLit's guesses; "
           "a line can have more than one feeling.")
+    same = overall(book, movie, ("bin", "ending"))
+    print("\nThe same, also comparing only lines with the same ending (? or ! or neither)\n" + same.round(2).to_string(index=False))
+    save(same.rename(columns={"story": "feeling"}), "emotions_overall_same_ending")
+    chart(same, CHARTS / "emotions_overall_same_ending.png", "Harry Potter: which emotions differ, once questions and exclamations are matched?",
+          "% of spoken lines with each feeling", "← fewer lines        more lines →", 1, 6, "Average of the seven stories, comparing lines of similar length "
+          "that end the same way (?, ! or neither).\nEmoLit's guesses; a line can have more than one feeling.")
 
     mood, by_feeling = characters(book, movie)
     print("\nCHARACTERS: MOOD\n" + mood.round(3).to_string(index=False))
     clear = by_feeling[(by_feeling["low"] > 0) | (by_feeling["high"] < 0)]
     print(f"\nCHARACTERS: CLEAR FEELING DIFFERENCES ({len(clear)} of {len(by_feeling)})\n" + clear.round(3).to_string(index=False))
+    _, ended = characters(book, movie, ("book_num", "length", "ending"))
+    clear = ended[(ended["low"] > 0) | (ended["high"] < 0)]
+    print(f"\nThe same with matching endings ({len(clear)} of {len(ended)})\n" + clear.round(3).to_string(index=False))
+    save(ended, "characters_feelings_same_ending")
     save(mood.rename(columns={"story": "character"}), "characters_mood")
     save(by_feeling, "characters_feelings")
     chart(mood, CHARTS / "characters_mood.png", "Harry Potter: who is darker or lighter in the movies?", "Average mood of each character's lines",

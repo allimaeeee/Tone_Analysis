@@ -1,50 +1,50 @@
 ﻿story,feeling,book,movie,change,low,high
-Sorcerer’s Stone,joy,0.2752,0.2315,-0.0437,-0.0745,-0.0105
-Sorcerer’s Stone,sadness,0.1567,0.111,-0.0457,-0.0749,-0.02
-Sorcerer’s Stone,anger,0.1767,0.1478,-0.0288,-0.0635,0.005
-Sorcerer’s Stone,fear,0.0575,0.0579,0.0003,-0.0209,0.0228
-Sorcerer’s Stone,disgust,0.0449,0.0442,-0.0008,-0.0154,0.0121
-Sorcerer’s Stone,surprise,0.2848,0.1967,-0.0881,-0.1214,-0.0551
-Sorcerer’s Stone,none,0.2949,0.4329,0.138,0.0956,0.183
-Chamber of Secrets,joy,0.2808,0.2236,-0.0572,-0.086,-0.0274
-Chamber of Secrets,sadness,0.1414,0.1194,-0.0221,-0.0414,-0.0024
-Chamber of Secrets,anger,0.1741,0.1634,-0.0107,-0.0384,0.0182
-Chamber of Secrets,fear,0.0594,0.0872,0.0278,0.0068,0.0486
-Chamber of Secrets,disgust,0.0439,0.0493,0.0054,-0.0104,0.0218
-Chamber of Secrets,surprise,0.2831,0.1824,-0.1007,-0.1284,-0.0708
-Chamber of Secrets,none,0.3102,0.4173,0.1071,0.0758,0.1382
-Prisoner of Azkaban,joy,0.2913,0.2526,-0.0387,-0.0785,-0.0017
-Prisoner of Azkaban,sadness,0.157,0.1393,-0.0177,-0.0432,0.0064
-Prisoner of Azkaban,anger,0.1803,0.1705,-0.0098,-0.0501,0.0268
-Prisoner of Azkaban,fear,0.069,0.0734,0.0044,-0.0135,0.023
-Prisoner of Azkaban,disgust,0.0554,0.0566,0.0013,-0.0162,0.0177
-Prisoner of Azkaban,surprise,0.2814,0.1694,-0.112,-0.1441,-0.0812
-Prisoner of Azkaban,none,0.2834,0.3988,0.1154,0.0765,0.1582
-Goblet of Fire,joy,0.2957,0.2343,-0.0614,-0.1007,-0.0266
-Goblet of Fire,sadness,0.149,0.1178,-0.0312,-0.0581,-0.0071
-Goblet of Fire,anger,0.1606,0.1324,-0.0282,-0.0528,-0.0031
-Goblet of Fire,fear,0.0497,0.047,-0.0027,-0.0173,0.0105
-Goblet of Fire,disgust,0.045,0.0409,-0.0041,-0.0169,0.009
-Goblet of Fire,surprise,0.2951,0.1897,-0.1053,-0.1364,-0.0718
-Goblet of Fire,none,0.2939,0.4362,0.1423,0.1078,0.1833
-Order of the Phoenix,joy,0.2796,0.236,-0.0436,-0.0673,-0.0201
-Order of the Phoenix,sadness,0.1384,0.121,-0.0174,-0.0425,0.0068
-Order of the Phoenix,anger,0.1615,0.1576,-0.0038,-0.0331,0.0266
-Order of the Phoenix,fear,0.0562,0.0707,0.0145,-0.002,0.03
-Order of the Phoenix,disgust,0.0354,0.0473,0.0119,-0.0022,0.0264
-Order of the Phoenix,surprise,0.2873,0.1917,-0.0955,-0.1177,-0.0716
-Order of the Phoenix,none,0.3004,0.4014,0.1009,0.0718,0.1297
-Half-Blood Prince,joy,0.3124,0.2731,-0.0393,-0.0673,-0.0117
-Half-Blood Prince,sadness,0.1417,0.1072,-0.0345,-0.0562,-0.0125
-Half-Blood Prince,anger,0.1492,0.1195,-0.0297,-0.05,-0.0087
-Half-Blood Prince,fear,0.0432,0.0578,0.0146,0.0002,0.0296
-Half-Blood Prince,disgust,0.0374,0.0356,-0.0018,-0.0124,0.01
-Half-Blood Prince,surprise,0.2828,0.2048,-0.078,-0.1032,-0.0491
-Half-Blood Prince,none,0.2984,0.4007,0.1023,0.0708,0.1328
-Deathly Hallows,joy,0.2894,0.2697,-0.0198,-0.0423,0.0036
-Deathly Hallows,sadness,0.1652,0.123,-0.0423,-0.0623,-0.0224
-Deathly Hallows,anger,0.163,0.1345,-0.0285,-0.0487,-0.006
-Deathly Hallows,fear,0.0699,0.0653,-0.0046,-0.0203,0.0116
-Deathly Hallows,disgust,0.0377,0.0398,0.0021,-0.0087,0.0131
-Deathly Hallows,surprise,0.2922,0.1883,-0.1039,-0.1268,-0.0824
-Deathly Hallows,none,0.2772,0.3882,0.1109,0.0863,0.1354
+Sorcerer’s Stone,joy,0.2517,0.2315,-0.0203,-0.051,0.0107
+Sorcerer’s Stone,sadness,0.1325,0.111,-0.0215,-0.0478,0.0032
+Sorcerer’s Stone,anger,0.1728,0.1473,-0.0255,-0.059,0.0075
+Sorcerer’s Stone,fear,0.0544,0.0579,0.0035,-0.0172,0.026
+Sorcerer’s Stone,disgust,0.0397,0.0442,0.0045,-0.0098,0.0171
+Sorcerer’s Stone,surprise,0.2669,0.1962,-0.0706,-0.1023,-0.0399
+Sorcerer’s Stone,none,0.3329,0.4335,0.1006,0.0585,0.1466
+Chamber of Secrets,joy,0.2496,0.2236,-0.026,-0.0527,0.0006
+Chamber of Secrets,sadness,0.1174,0.1194,0.0019,-0.017,0.0208
+Chamber of Secrets,anger,0.1619,0.1634,0.0016,-0.0266,0.031
+Chamber of Secrets,fear,0.0588,0.0872,0.0283,0.0072,0.0492
+Chamber of Secrets,disgust,0.0405,0.0493,0.0088,-0.0071,0.0253
+Chamber of Secrets,surprise,0.2625,0.1824,-0.0802,-0.1091,-0.0501
+Chamber of Secrets,none,0.3563,0.4173,0.0611,0.027,0.0953
+Prisoner of Azkaban,joy,0.2739,0.2526,-0.0213,-0.0631,0.0183
+Prisoner of Azkaban,sadness,0.1358,0.1393,0.0035,-0.0219,0.0279
+Prisoner of Azkaban,anger,0.1745,0.1705,-0.004,-0.045,0.0337
+Prisoner of Azkaban,fear,0.0664,0.0734,0.007,-0.0102,0.0247
+Prisoner of Azkaban,disgust,0.052,0.0566,0.0046,-0.0125,0.0206
+Prisoner of Azkaban,surprise,0.2615,0.1694,-0.0921,-0.1242,-0.0615
+Prisoner of Azkaban,none,0.3159,0.3988,0.083,0.0412,0.1278
+Goblet of Fire,joy,0.2751,0.2337,-0.0414,-0.0797,-0.0068
+Goblet of Fire,sadness,0.1251,0.1178,-0.0073,-0.0342,0.0164
+Goblet of Fire,anger,0.1556,0.1324,-0.0232,-0.0474,0.0018
+Goblet of Fire,fear,0.0485,0.047,-0.0015,-0.0163,0.0123
+Goblet of Fire,disgust,0.0407,0.0409,0.0002,-0.0123,0.0128
+Goblet of Fire,surprise,0.2758,0.1891,-0.0866,-0.1176,-0.0524
+Goblet of Fire,none,0.3327,0.4369,0.1042,0.0691,0.1458
+Order of the Phoenix,joy,0.2605,0.236,-0.0245,-0.0476,-0.0015
+Order of the Phoenix,sadness,0.1174,0.121,0.0036,-0.021,0.0277
+Order of the Phoenix,anger,0.1545,0.1576,0.0031,-0.0265,0.0335
+Order of the Phoenix,fear,0.0542,0.0707,0.0165,0.0001,0.032
+Order of the Phoenix,disgust,0.0319,0.0473,0.0154,0.0015,0.0298
+Order of the Phoenix,surprise,0.2686,0.1917,-0.0769,-0.0986,-0.0537
+Order of the Phoenix,none,0.3356,0.4014,0.0658,0.0359,0.0953
+Half-Blood Prince,joy,0.2946,0.2731,-0.0215,-0.0496,0.0061
+Half-Blood Prince,sadness,0.1174,0.1072,-0.0102,-0.0319,0.012
+Half-Blood Prince,anger,0.1425,0.1195,-0.0231,-0.0433,-0.0025
+Half-Blood Prince,fear,0.0409,0.0578,0.0169,0.0025,0.0319
+Half-Blood Prince,disgust,0.033,0.0356,0.0026,-0.0078,0.0137
+Half-Blood Prince,surprise,0.2637,0.2048,-0.0589,-0.084,-0.0301
+Half-Blood Prince,none,0.3308,0.4007,0.0699,0.0376,0.1009
+Deathly Hallows,joy,0.2697,0.2697,-0.0,-0.0232,0.0237
+Deathly Hallows,sadness,0.1431,0.123,-0.0201,-0.0393,-0.0011
+Deathly Hallows,anger,0.1531,0.1345,-0.0185,-0.0386,0.0031
+Deathly Hallows,fear,0.0665,0.0653,-0.0012,-0.0166,0.0147
+Deathly Hallows,disgust,0.0355,0.0398,0.0043,-0.0063,0.015
+Deathly Hallows,surprise,0.2749,0.1883,-0.0866,-0.1097,-0.0645
+Deathly Hallows,none,0.3145,0.3882,0.0737,0.0489,0.0985
