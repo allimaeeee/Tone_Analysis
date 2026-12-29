@@ -10,7 +10,7 @@ Read these first, in order:
 
 1. `CLAUDE.md`: goals, key distinctions (emotion is not tone), data schema, conventions.
 2. `plan.md`: current results, risks, and the phased plan in full.
-3. `considerations.md`: modelling trade-offs, currently the EmoLit model.
+3. `considerations.md`: modelling trade-offs, including GoEmotions against EmoLit.
 
 ## 2. Where things stand
 
@@ -84,9 +84,21 @@ Steps 1 and 2 come first. Step 3 can run alongside them.
 ### Step 5: Emotion
 - [ ] Train the DistilBERT model (`training/train_emotion_model.py --trial` first).
 - [ ] Run the three-model vote on the validation rows, with EmoLit as a fourth candidate (`emolit_evaluation.md`).
+- [ ] Compare the GoEmotions DistilBERT with EmoLit on the validation rows, by narration, dialogue and stage direction (see below).
 - [ ] Test with and without the sentiment input. Tune the vote rule, thresholds and context window.
 - [ ] Report macro F1, per-class recall and precision, and the share left `uncertain`. Score the test rows once.
 - [ ] Label everything (`label_all.py --trial` first).
+
+**GoEmotions or EmoLit?** Both stay as candidates until the gold labels decide.
+
+| | GoEmotions | EmoLit |
+|---|---|---|
+| Text | Reddit comments | Project Gutenberg fiction |
+| Labels | Assigned by people | Machine-generated |
+| Emotions | 27 plus neutral | 38 plus neutral |
+| Macro F1 on 59 Harry Potter sentences | 0.30 (DistilBERT) | 0.40 (0.5 threshold) |
+
+59 sentences are too few to rank them. The trade-offs are in `considerations.md`.
 
 **Done when:** every eligible sentence has an emotion or `uncertain`.
 

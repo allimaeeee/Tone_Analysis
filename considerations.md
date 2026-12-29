@@ -47,9 +47,27 @@ Full definition: `1_preprocessing/goldlabel/tone_definition.md`. Not yet agreed 
 
 **Open:** not run yet (no sentiment gold labels), and "badly" has no number.
 
+## GoEmotions or EmoLit for emotion
+
+`train_emotion_model.py` fine-tunes DistilBERT on GoEmotions. EmoLit is a ready-made model compared against it.
+
+| | GoEmotions | EmoLit |
+|---|---|---|
+| Text | Reddit comments | Project Gutenberg fiction |
+| Labels | Assigned by people | Machine-generated (pseudo-labels), tested on a human-labelled set |
+| Emotions | 27 plus neutral | 38 plus neutral |
+| Fit to Harry Potter | Short, informal, internet writing | Literary prose, mostly older |
+| Screenplays | Not trained on them | Not trained on them |
+
+- **For GoEmotions:** human labels are more trustworthy to learn from, it includes neutral examples, and our seven classes follow its own grouping.
+- **Against:** book narration reads nothing like a Reddit comment. A model that handles dialogue better than narration could create a book-vs-film difference that isn't real.
+- **So far:** on 59 Harry Potter sentences, macro F1 on seven classes was 0.40 for EmoLit (0.5 threshold) and 0.30 for the GoEmotions DistilBERT (`plan.md`). Too small to rank them; `disgust` has one example.
+- **Decision (proposed):** not a replacement. Keep both as candidates and compare them on the validation rows, split by narration, dialogue and stage direction.
+- **Hand-labelling list:** a separate choice. We label with EmoLit's 38; GoEmotions' list is shorter and easier to use, but lacks labels such as despair and nostalgia, so EmoLit could not be scored label by label. Both group into the same seven. Any change should happen before labelling starts.
+
 ## EmoLit (`lrei/roberta-base-emolit`) for the emotion layer
 
-Full write-up: `3_emotion_analysis/emolit_evaluation.md`. Not yet run on our data.
+Full write-up: `3_emotion_analysis/emolit_evaluation.md`. Scored on 59 hand-labelled Harry Potter sentences only (`plan.md`); not yet on the new gold set.
 
 **What it is:** RoBERTa-base fine-tuned on Project Gutenberg sentences, with 38 emotions plus neutral, multi-label. Its labels are semi-supervised pseudo-labels. Reported macro F1 is 0.59 on the authors' human-labelled gold set. MIT licence, about 500 MB.
 
