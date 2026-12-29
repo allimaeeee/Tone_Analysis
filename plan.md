@@ -1,6 +1,6 @@
 # Plan
 
-Where the project stands as of 2026-12-26, and what to do next. See `CLAUDE.md` for goals, the pipeline and conventions. Modelling trade-offs are in `considerations.md`.
+Where the project stands as of 2026-12-29, and what to do next. See `CLAUDE.md` for goals, the pipeline and conventions. Modelling trade-offs are in `considerations.md`.
 
 The pipeline is **sentiment → emotion → tone**. Each stage is tuned before its output feeds the next.
 
@@ -116,4 +116,3 @@ Compare the same events across narration, dialogue and stage direction, and ask 
 - Is a second annotator available?
 - Is there an API budget for LLM labelling?
 - Do we tune on all seven books, or start with a few (for example 1, 3 and 7)?
-- Does the legacy Hunger Games code stay in the repo?

@@ -1,21 +1,68 @@
 # Tone analysis: Harry Potter books vs. movies
 
-Does the movie keep the emotional tone of the book? Pipeline folders are numbered in the order they run.
+Does a film keep the tone of its book? This project compares the seven Harry Potter books with the eight films (*Deathly Hallows* is two films) in three layers, each feeding the next: **sentiment**, then **emotion**, then **tone**.
+
+**Status:** the data is built and has sentiment labels, which are not yet validated on Harry Potter. Emotion labelling has not been run in full, and tone is not started. Current comparison results are preliminary.
+
+- [`next_steps.md`](next_steps.md): what to do next.
+- [`plan.md`](plan.md): results so far, risks and the phased plan.
+- [`CLAUDE.md`](CLAUDE.md): goals, data schema and conventions.
+- [`considerations.md`](considerations.md): modelling trade-offs.
+
+## Layout
+
+Folders are numbered in the order they run.
 
 | Folder | Purpose |
 |---|---|
-| `1_preprocessing/` | Raw PDFs (`raw/`), the book and screenplay parsers, the combined-dataset builder, and the results in `output/`. `legacy_hunger_games/` holds the old parsers from the previous scope. |
-| `2_sentiment_analysis/` | Sentiment models (`sentiment_analysis.py`, `training/bert_sentiment.py`, sentiment training data). |
-| `3_emotion_analysis/` | Emotion models: `training/` (GoEmotions data, fine-tuning), `validation/` (compare models with hand labels), `testing/` (held-out checks), `label_all.py`. |
-| `4_tone_analysis/` | Tone labelling (`tone.py`). |
-| `5_output_analysis_and_visuals/` | Charts and book-vs-movie compatibility (`make_charts.py`, `compatibility.py`). |
+| `1_preprocessing/` | Raw PDFs (`raw/`), book and screenplay parsers, scene splitting and matching, hand-check sheet makers, and the results in `output/`. |
+| `2_sentiment_analysis/` | `label_sentiment.py` labels the dataset. `sentiment_analysis.py` (Naive Bayes) and `training/bert_sentiment.py` are baselines trained on review data. |
+| `3_emotion_analysis/` | `training/` (fine-tune on GoEmotions), `validation/` (combine and check models), `testing/` (score against hand labels), `label_all.py` and the hand labels in `labels/`. |
+| `4_tone_analysis/` | Design notes only (`tone.py`). |
+| `5_output_analysis_and_visuals/` | Book-vs-film comparisons and charts. |
 
-Stages 2-4 have `training/`, `tuning/`, `validation/` and `testing/` sub-folders (empty ones hold a `.gitkeep`).
+`paths.py` holds the data and folder paths the scripts use.
 
-## Rebuilding the data (run from the project root)
+## Setup (run from the project root)
+
+```bash
+pip install -r requirements.txt
+python -m spacy download en_core_web_sm
+brew install tesseract          # only to re-run the screenplay OCR
 ```
+
+The first run of a model script downloads models from Hugging Face.
+
+## Data
+
+The main dataset is `1_preprocessing/output/harrypotter_all_sentences.csv`, with books and films stacked in one table (97,342 rows). Read it with `encoding="utf-8-sig"`.
+
+It is already built. To rebuild it:
+
+```bash
 python3 1_preprocessing/harrypotter_to_sentences.py            # books  -> output/harrypotter_book_sentences.csv
-python3 1_preprocessing/harrypotter_scripts_to_sentences.py    # movies -> output/harrypotter_movie_sentences.csv (OCR on 3 scanned scripts, cached)
-python3 1_preprocessing/build_combined_dataset.py              # -> output/harrypotter_all_sentences.csv
+python3 1_preprocessing/harrypotter_scripts_to_sentences.py    # films  -> output/harrypotter_movie_sentences.csv (OCR on 3 scanned scripts, cached)
+python3 1_preprocessing/build_combined_dataset.py              # -> output/harrypotter_all_sentences.csv (adds scene links and sentiment)
 ```
-Scripts in stages 2-5 still contain Hunger Games paths and names and need updating for the new data.
+
+## Emotion labelling
+
+```bash
+python3 3_emotion_analysis/training/train_emotion_model.py --trial   # quick check and time estimate
+python3 3_emotion_analysis/training/train_emotion_model.py           # saves models/emotion_distilbert/ (not in git)
+python3 3_emotion_analysis/label_all.py --trial                      # time estimate for labelling
+python3 3_emotion_analysis/label_all.py                              # resumable
+```
+
+## Preliminary comparisons
+
+```bash
+python3 5_output_analysis_and_visuals/compare_books_movies.py        # EmoLit darkness, book vs. film
+python3 5_output_analysis_and_visuals/compare_characters_scenes.py   # run after the one above
+```
+
+`compatibility.py` and `make_charts.py` need the output of `label_all.py`.
+
+## Testing with Claude
+
+`3_emotion_analysis/testing/test_claude.py` sends book and script text to the Claude API, which costs money. Run it with `--preview` first to see what would be sent.

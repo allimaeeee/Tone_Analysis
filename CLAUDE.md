@@ -47,14 +47,14 @@ Numbered folders follow pipeline order. The analysis layers (2 to 4) each have `
 
 | Folder | Purpose | State |
 |---|---|---|
-| `1_preprocessing/` | PDFs to sentence CSVs. `harrypotter_to_sentences.py` (books) and `harrypotter_scripts_to_sentences.py` (screenplays, with OCR via tesseract). Raw inputs are in `raw/`, outputs in `output/`. `legacy_hunger_games/` is the pilot's parsers, kept for reference only. | Done for HP |
+| `1_preprocessing/` | PDFs to sentence CSVs. `harrypotter_to_sentences.py` (books) and `harrypotter_scripts_to_sentences.py` (screenplays, with OCR via tesseract). Raw inputs are in `raw/`, outputs in `output/`. | Done for HP |
 | `2_sentiment_analysis/` | From-scratch Naive Bayes (`sentiment_analysis.py`), a DistilBERT baseline (`training/bert_sentiment.py`) on amazon/imdb/yelp data, and `label_sentiment.py` (SST-2 DistilBERT, run by the combined-dataset build). | Labels not validated on HP |
 | `3_emotion_analysis/` | GoEmotions fine-tuning (`training/`), hand-label scoring (`testing/`), 3-model vote (`validation/combine_models.py`), batch labeller (`label_all.py`). | Ported to HP paths. No HP gold set in the 7-class format; full labelling output not yet made |
 | `4_tone_analysis/` | `tone.py` is design notes only. | Not started |
 | `5_output_analysis_and_visuals/` | `compare_books_movies.py`, `compare_characters_scenes.py` (EmoLit darkness), `compare_sentiment.py`, `compatibility.py`, `make_charts.py`. | Ported to HP. `compatibility.py` and `make_charts.py` wait on `label_all.py` output |
-| `training-tools/`, `3_emotion_analysis/training/goemotions/` | GoEmotions TSVs and the Ekman mapping to our 7 classes. | Present |
+| `3_emotion_analysis/training/goemotions/` | GoEmotions TSVs and the Ekman mapping to our 7 classes. | Present |
 
-Scripts in stages 2 to 5 take their paths from `paths.py`. See `plan.md` for the phased plan (it and `next_steps.md` predate the pipeline statement above and much of the current code).
+Scripts in stages 2 to 5 take their paths from `paths.py`. See `plan.md` for the phased plan and `next_steps.md` for the task checklist.
 
 ## Data schema
 
@@ -86,6 +86,17 @@ The basis for our scene split algorithm is Pial et al. 2023, "Analyzing Film Ada
 - Long jobs (labelling roughly 135k sentences with three models) must save progress to disk and be resumable.
 - Sending text to the Claude API costs money and sends book and script passages out. Always preview before a paid run. Never send the user's labels or notes.
 - Treat OCR'd screenplays as noisy. Sorcerer's Stone, Goblet of Fire, and Order of the Phoenix were read with tesseract, so expect garbage rows (for example `pee Up! .`). Filter by length and word validity before scoring.
+
+## Keeping the docs current
+
+After every change to code or scope, update the docs in the same turn, without being asked. Check all four and edit those the change affects:
+
+- `README.md`: status summary, folder layout, setup and commands.
+- `next_steps.md`: state table, checklist (tick off finished items), open decisions and the "Last updated" date.
+- `CLAUDE.md`: goals, pipeline, layout table, data schema and conventions.
+- `plan.md`: "Where we are" and its date, results, risks, phases and open questions.
+
+Only record what the code or a run actually shows. Keep the four consistent with each other, and say which ones changed.
 
 ## Do not
 
