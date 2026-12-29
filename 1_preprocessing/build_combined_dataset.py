@@ -51,6 +51,8 @@ MOVIES_CSV = OUT / "harrypotter_movie_sentences.csv"
 
 sys.path.insert(0, str(HERE.parent / "2_sentiment_analysis"))
 from label_sentiment import add_sentiment  # noqa: E402
+sys.path.insert(0, str(HERE))
+from speaker_names import canonical  # noqa: E402
 from scene_split import all_scenes, scene_matches, split_and_match  # noqa: E402
 
 MAX_CHARS = 350       # longer cells are split
@@ -93,7 +95,7 @@ MISFILED = {
 COMBINED_COLUMNS = [
     "sentence_id", "uid", "source", "book_num", "book_title", "chapter_num", "chapter_title",
     "subsection", "scene_id", "scene_match_score", "sequence_num", "sentence", "type", "speaker",
-    "voice", "split_part", "flags", "sentiment", "sentiment_score", "characters_involved", "primary_emotion", "secondary_emotions",
+    "speaker_raw", "speaker_source", "voice", "split_part", "flags", "sentiment", "sentiment_score", "characters_involved", "primary_emotion", "secondary_emotions",
     "tone", "intensity", "method", "confidence_score", "cross_reference_id", "alignment",
 ]
 
@@ -252,6 +254,20 @@ def tokens(text):
     return [w for w in re.findall(r"[a-z][a-z’']{2,}", text.lower().replace("’", "'")) if w not in STOPWORDS]
 
 
+def merge_speaker_names(df, report):
+    """One name per character (speaker_names.py); speaker_raw keeps what the parser read. Run after scene matching, which
+    groups script lines by the raw name. speaker_source says how the name was found."""
+    df["speaker_raw"] = df["speaker"]
+    df["speaker"] = df["speaker_raw"].map(canonical)
+    if "speaker_source" not in df:
+        df["speaker_source"] = None
+    df.loc[(df["source"] == "movie") & df["speaker"].notna(), "speaker_source"] = "script"
+    df.loc[df["speaker"].isna(), "speaker_source"] = None
+    changed = df["speaker_raw"].notna() & (df["speaker"].fillna("") != df["speaker_raw"].fillna(""))
+    report.append(f"\nmerged name variants on {int(changed.sum())} rows (e.g. 'Professor McGonagall' -> 'McGonagall')")
+    return df
+
+
 # ---------------------------------------------------------------- build
 def main():
     for p in (BOOKS_CSV, MOVIES_CSV):
@@ -275,6 +291,7 @@ def main():
 
     df["subsection"] = df["subsection"].where(df["source"] == "book")
     df, matches = split_and_match(df, report)
+    df = merge_speaker_names(df, report)
 
     df["sentence_id"] = np.arange(1, len(df) + 1)
     prefix = np.where(df["source"] == "book", "B", "M")

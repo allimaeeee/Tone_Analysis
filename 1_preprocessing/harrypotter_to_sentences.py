@@ -47,6 +47,8 @@ except ImportError:  # older PyMuPDF installs expose it as "fitz"
     import fitz as pymupdf
 
 HERE = Path(__file__).resolve().parent
+sys.path.insert(0, str(HERE))
+from speaker_names import canonical  # noqa: E402
 SOURCE = "book"
 
 BOOK_RE = re.compile(r"^Harry Potter and the ", re.I)
@@ -76,7 +78,7 @@ TAG = re.compile(rf"(?!(?:{'|'.join(NOT_NAMES)})\b)(?:{NAME}\s+(?:\w+ly\s+)?(?:{
 
 COLUMNS = [
     "sentence_id", "source", "book_title", "book_num", "chapter", "chapter_num", "chapter_title", "subsection",
-    "paragraph", "sequence_num", "sentence", "type", "speaker", "characters_involved", "primary_emotion",
+    "paragraph", "sequence_num", "sentence", "type", "speaker", "speaker_source", "characters_involved", "primary_emotion",
     "secondary_emotions", "tone", "intensity", "method", "confidence_score", "cross_reference_id", "alignment",
 ]
 
@@ -220,7 +222,7 @@ def joins(kind, text, next_kind, next_text):
 
 
 def paragraph_rows(paragraph, spans, speakers, sentences):
-    """[(kind, speaker, text)]: one row per sentence, a quote kept whole and together with its dialogue tag.
+    """[(kind, (speaker, how found), text)]: one row per sentence, a quote kept whole and together with its dialogue tag.
 
     `sentences` holds spaCy's sentences for each narration span, in order."""
     units = []                        # (kind, start, end, speaker)
@@ -245,9 +247,10 @@ def paragraph_rows(paragraph, spans, speakers, sentences):
         # a quoted word such as the “Boy Who Lived” has no punctuation of its own and is not speech
         spoken = any(k == "dialogue" and paragraph[a:b].strip().rstrip("”").endswith(STOPS + (",", "—", "–", ";", ":", "-"))
                      for k, a, b, _ in group)
-        speaker = next((s for *_, s in group if s), None) if spoken else None
+        found = [s for *_, s in group if s] if spoken else []
+        speaker = min(found, key=lambda s: s[1] != "named", default=None)      # a named tag beats a guess
         if re.search(r"\w", text):
-            rows.append(("dialogue" if spoken else "narration", speaker, text))
+            rows.append(("dialogue" if spoken else "narration", speaker or (None, None), text))
     return rows
 
 
@@ -272,6 +275,32 @@ def attribute_speakers(pieces):
     return speakers
 
 
+def share_in_paragraph(pieces, names):
+    """[(speaker, how found) or None] per piece. Quotes in one paragraph almost always share a speaker (Cuesta-Lazaro et
+    al. 2022 found under 5% of multi-quote paragraphs do not), so an unnamed quote takes the name given to another one,
+    unless the paragraph names two different people."""
+    found = [(n, "named") if n else None for n in names]
+    if len({canonical(n) for n in names if n}) != 1:
+        return found
+    name = next(n for n in names if n)
+    return [f or ((name, "same_paragraph") if kind == "dialogue" else None) for f, (kind, _) in zip(found, pieces)]
+
+
+def take_turns(para_info):
+    """In a two-person exchange speakers alternate (the turn-taking Cuesta-Lazaro et al. 2022 model): a paragraph that is
+    only speech, with no name, takes the speaker from two paragraphs back when the paragraph between is someone else's."""
+    def one(speakers):                                  # the paragraph's speaker, if it has exactly one
+        names = {canonical(s[0]) for s in speakers if s}
+        return names.pop() if len(names) == 1 else None
+
+    for n, (subsection, pieces, speakers) in enumerate(para_info):
+        if n < 2 or any(speakers) or not pieces or any(kind != "dialogue" for kind, _ in pieces):
+            continue
+        back, between = one(para_info[n - 2][2]), one(para_info[n - 1][2])
+        if back and between and back != between:
+            para_info[n] = (subsection, pieces, [(back, "turn")] * len(pieces))
+
+
 # ---------------------------------------------------------------- build
 def build(pdf_path, only_books=None):
     import spacy
@@ -289,22 +318,15 @@ def build(pdf_path, only_books=None):
         print(f"{book['book_num']}. {book['book_title']}: {len(book['chapters'])} chapters", flush=True)
         paragraph_num = 0             # counts through the whole book
         for ch in book["chapters"]:
-            # paragraph -> pieces -> speakers (with the two-paragraphs-back rule for unattributed speeches)
+            # paragraph -> pieces -> speakers
             para_info = []  # (subsection, pieces, speakers)
             paragraphs = chapter_paragraphs(doc, ch)
             all_spans = [quote_spans(text) for text, _ in paragraphs]
             for (text, subsection), spans in zip(paragraphs, all_spans):
                 pieces = [(kind, text[a:b].strip()) for kind, a, b in spans]
-                speakers = attribute_speakers(pieces)
+                speakers = share_in_paragraph(pieces, attribute_speakers(pieces))
                 para_info.append((subsection, pieces, speakers))
-            for n, (subsection, pieces, speakers) in enumerate(para_info):
-                only_dialogue = pieces and all(k == "dialogue" for k, _ in pieces)
-                if only_dialogue and not any(speakers) and n >= 2:
-                    prev1, prev2 = para_info[n - 1], para_info[n - 2]
-                    s1, s2 = (prev1[2][0] if prev1[2] else None), (prev2[2][0] if prev2[2] else None)
-                    if s1 and s2 and s1 != s2 and all(k == "dialogue" for k, _ in prev1[1] + prev2[1]):
-                        speakers = [s2] * len(pieces)
-                        para_info[n] = (subsection, pieces, speakers)
+            take_turns(para_info)
             # sentence split the narration of the chapter in one spaCy pass, then join quotes with their tags
             narration = nlp.pipe([text for _, pcs, _ in para_info for kind, text in pcs if kind == "narration"],
                                  batch_size=256)
@@ -313,12 +335,12 @@ def build(pdf_path, only_books=None):
                 # spaCy saw the stripped narration, so move each span's start past its leading spaces
                 spans = [(k, a + len(text[a:b]) - len(text[a:b].lstrip()), b) for k, a, b in spans]
                 sentences = [next(narration) for kind, _ in pieces if kind == "narration"]
-                for kind, spk, s in paragraph_rows(text, spans, speakers, sentences):
+                for kind, (spk, how), s in paragraph_rows(text, spans, speakers, sentences):
                     rows.append({
                         "source": SOURCE, "book_title": book["book_title"],
                         "book_num": book["book_num"], "chapter": ch["label"], "chapter_num": ch["num"],
                         "chapter_title": ch["title"].title() if ch["title"] else None,
-                        "subsection": sub, "paragraph": paragraph_num, "sentence": s, "type": kind, "speaker": spk,
+                        "subsection": sub, "paragraph": paragraph_num, "sentence": s, "type": kind, "speaker": spk, "speaker_source": how,
                     })
     if not rows:
         sys.exit("No sentences were produced.")

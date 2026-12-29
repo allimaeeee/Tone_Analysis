@@ -34,6 +34,15 @@ Full definition: `1_preprocessing/goldlabel/tone_definition.md`. Not yet agreed 
 - `label_all.py` still writes one emotion, leaving `secondary_emotions` empty.
 - Agreement needs a yes/no Cohen's kappa per emotion, not one kappa over classes.
 
+## Book speakers
+
+Based on Cuesta-Lazaro et al. 2022, "What does the sea say to the shore?" ([ACL](https://aclanthology.org/2022.acl-long.400/)). Their neural model is not used (no code linked in the paper); three of its findings are applied as rules.
+
+- **Same paragraph:** an unnamed quote takes the name given to another quote in the paragraph (+1,363 rows). The paper found quotes in a paragraph rarely change speaker (under 5% of multi-span paragraphs).
+- **Turn-taking:** a paragraph that is only speech takes the speaker from two paragraphs back (+952 rows). The old version of this rule never fired.
+- **Name variants:** listed by hand in `speaker_names.py`, which avoids merging relatives. Book speaker names went from 291 to 188. Raw names stay in `speaker_raw`. "Crouch" and "Longbottom" are ambiguous and left apart.
+- **Trade-off:** more coverage, probably lower accuracy. A spot check by Claude (not gold labels) found 29 of 30 paragraph fills right and about 22 of 25 turn fills. Named speakers have not been checked. Filter on `speaker_source` if a group scores badly.
+
 ## Neutral class for sentiment
 
 **Problem:** SST-2 has only positive and negative, so every sentence gets one of them.

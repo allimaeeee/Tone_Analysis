@@ -17,6 +17,7 @@ Read these first, in order:
 | Area | State |
 |---|---|
 | Preprocessing (`1_preprocessing/`) | **Done.** 97,342 rows: 7 books and 8 films (*Deathly Hallows* is two films). |
+| Book speakers | **Guessed for 66% of dialogue rows.** Accuracy not measured. |
 | Scene matching | **Built, precision not measured.** 1,018 of 1,021 movie scenes get a link, because there is no cut-off. |
 | Sentiment (`2_sentiment_analysis/`) | **Every scorable row labelled** (SST-2 DistilBERT). Not validated on Harry Potter, and no neutral class. |
 | Emotion (`3_emotion_analysis/`) | **Code ported, not run in full.** `primary_emotion` is empty. The fine-tuned DistilBERT must be trained before `label_all.py` can run. |
@@ -70,6 +71,13 @@ Steps 1 and 2 come first. Step 3 can run alongside them.
 - [ ] Choose a cut-off or extra filter for comparisons.
 
 **Done when:** precision and the cut-off are in `considerations.md`.
+
+### Book speakers (needed before any per-character result)
+- [x] Fill speakers within a paragraph and by turn-taking, and merge name variants (`speaker_names.py`).
+- [ ] Fill in `1_preprocessing/goldlabel/speaker_check_todo.csv` (120 lines, 40 per method), save it as `speaker_check_done.csv`, and run `make_speaker_sheet.py --score`.
+- [ ] Rerun the character charts (`compare_characters_scenes.py`) with the new speakers.
+
+**Done when:** accuracy for each method is in `considerations.md`.
 
 ### Step 4: Sentiment
 - [x] Write the neutral-class comparison (`2_sentiment_analysis/validation/compare_neutral.py`).

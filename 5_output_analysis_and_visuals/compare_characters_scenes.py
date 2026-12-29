@@ -21,6 +21,9 @@ import pandas as pd
 from compare_books_movies import FEELINGS, INK, MUTED, SEED, chart, load
 from paths import CHARTS, COMPATIBILITY, PREPROCESSING, STORIES, read_sentences
 
+sys.path.insert(0, str(PREPROCESSING))
+from speaker_names import canonical  # noqa: E402
+
 MIN_LINES, DRAWS = 100, 2000
 # same rules as the hand-checked sheet (labels/scene_pairs_20_done.csv)
 MIN_SCENES = 8                          # fewer matched scenes than this is too few for a story of its own
@@ -28,21 +31,6 @@ ROWS, DIALOGUE, MIN_SAME_LINES, MIN_LIKENESS = (10, 30), 4, 2, 0.1
 SHARES = [f"has_{f}" for f in FEELINGS] + ["has_none"]
 NAMES = {f: f for f in FEELINGS} | {"surprise": "surprise /\ncuriosity", "none": "no strong\nfeeling"}
 
-# Tom Riddle is kept apart from Voldemort. "Moody" includes the impostor in Goblet of Fire, as both tellings name him Moody.
-SAME_PERSON = {
-    "McGonagall": ["Professor McGonagall", "Professor Mcgonagall"], "Lupin": ["Professor Lupin"],
-    "Umbridge": ["Professor Umbridge"], "Dumbledore": ["Professor Dumbledore", "Albus Dumbledore", "Albus"],
-    "Sirius": ["Sirius Black", "Black"], "Draco": ["Malfoy", "Draco Malfoy", "Dracoo"],
-    "Lucius": ["Lucius Malfoy", "Mr. Malfoy", "Lucious Malfoy"], "Moody": ["Mad-Eye Moody", "Mad-Eye"],
-    "Mr. Weasley": ["Mr Weasley", "Arthur Weasley", "Arthur"], "Mrs. Weasley": ["Mrs Weasley"],
-    "Vernon": ["Uncle Vernon", "Vernon Dursley", "Mr. Dursley", "Uncle . Vernon"], "Fudge": ["Cornelius Fudge"],
-    "Voldemort": ["Voldemont", "Voldehort"], "Lockhart": ["Gilderoy Lockhart"], "Bellatrix": ["Bella"],
-    "Snape": ["Young Snape", "Professor Snape", "Severus Snape"], "Hagrid": ["Young Hagrid"], "Slughorn": ["Professor Slughorn"],
-    "Harry": ["Older Harry", "Harry Potter", "Albert Runcorn/Harry"], "Hermione": ["Older Hermione", "Hermione Granger", "Mafalda Hopkirk/Hermione"],
-    "Ron": ["Row", "Sron", "Is Ron", "Reg Cattermole/Ron"], "Fred": ["Fred Weasley"], "George": ["George Weasley"],
-    "Luna": ["Luna Lovegood"], "Neville": ["Neville Longbottom"],
-}
-PERSON = {alias: name for name, aliases in SAME_PERSON.items() for alias in aliases}
 
 
 def spread(b, m, values, groups):
@@ -196,7 +184,7 @@ def paired(b, m, values):
 
 def main():
     df = load()
-    df["person"] = df["speaker"].str.replace(r"[’']s$", "", regex=True).map(lambda s: PERSON.get(s, s))
+    df["person"] = df["speaker"].map(canonical)
     df["length"] = pd.cut(df["sentence"].str.split().str.len().clip(lower=1), [0, 3, 8, 10_000], labels=False)
     book, movie = df[df["source"] == "book"], df[df["source"] == "movie"]
     CHARTS.mkdir(parents=True, exist_ok=True)

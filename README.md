@@ -45,6 +45,8 @@ python3 1_preprocessing/harrypotter_scripts_to_sentences.py    # films  -> outpu
 python3 1_preprocessing/build_combined_dataset.py              # -> output/harrypotter_all_sentences.csv (adds scene links and sentiment)
 ```
 
+**Speakers.** Film speakers come from the script. Book speakers are guessed (66% of dialogue rows have one), and `speaker_source` says how: `named`, `same_paragraph` or `turn`. Their accuracy is not yet measured: fill `goldlabel/speaker_check_todo.csv`, save it as `speaker_check_done.csv`, and run `python3 1_preprocessing/make_speaker_sheet.py --score`.
+
 ## Hand-labelling sheets
 
 ```bash

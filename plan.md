@@ -9,6 +9,7 @@ The pipeline is **sentiment → emotion → tone**. Each stage is tuned before i
 | Area | State |
 |---|---|
 | Preprocessing | **Done.** 97,342 rows (67,214 book, 30,128 film), 7 books and 8 films. |
+| Book speakers | **Guessed for 66% of dialogue rows** (22,769 of 34,542), with one name per character. Accuracy not measured; a 120-line check sheet is blank. |
 | Scene matching | **Built, precision not measured.** Book units plus SBERT and Smith-Waterman (`scene_split.py`). 1,018 of 1,021 movie scenes get a link, because there is no cut-off. A blind old-vs-new check sheet can be made with `make_link_sheet.py`; no filled sheet is in the repo. |
 | Sentiment | **Every scorable row labelled** (SST-2 DistilBERT, 96,128 rows). Not validated on Harry Potter, and no neutral class. A comparison of two ways to add one is written but not run, pending gold labels. |
 | Emotion | **Code ported, not yet run in full.** `primary_emotion` is empty. The fine-tuned DistilBERT is not in this checkout (`models/` is git-ignored), so it must be trained before `label_all.py` can run. |
@@ -47,6 +48,7 @@ The set is too small to rank the models (`disgust` has 1 example).
 | Models do not read this text well | Macro F1 is 0.40 at best so far | Compare candidates on the gold set, and fine-tune on Harry Potter labels if needed |
 | A positive/negative label loses information | It cannot separate fear, anger, sadness and disgust | Pass the sentence, its context and probabilities downstream |
 | Errors carry forward | A bad sentiment score can mislead emotion and tone | Run each stage with and without the upstream input |
+| Guessed book speakers | Per-character comparisons rest on them | Fill the check sheet, and leave out a `speaker_source` group if it scores badly |
 | Unverified scene links | Every book-vs-film number depends on them | Measure precision and set a cut-off |
 | Partial coverage | Films cut most of the book | Report matched counts, and never call a cut scene "tone lost" |
 | Medium bias and OCR noise | Length, style and scan errors can create differences by themselves | Score by `source` and `type`, filter on `flags`, and report with and without the three OCR'd films |
