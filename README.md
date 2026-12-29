@@ -2,7 +2,7 @@
 
 Does a film keep the tone of its book? This project compares the seven Harry Potter books with the eight films (*Deathly Hallows* is two films) in three layers, each feeding the next: **sentiment**, then **emotion**, then **tone**.
 
-**Status:** the data is built and has sentiment labels, which are not yet validated on Harry Potter. Emotion labelling has not been run in full, and tone is not started. Current comparison results are preliminary.
+**Status:** the data is built and has sentiment labels, which are not yet validated on Harry Potter. Emotion labelling has not been run in full, and tone has only a draft definition. Current comparison results are preliminary.
 
 - [`next_steps.md`](next_steps.md): what to do next.
 - [`plan.md`](plan.md): results so far, risks and the phased plan.
@@ -15,10 +15,10 @@ Folders are numbered in the order they run.
 
 | Folder | Purpose |
 |---|---|
-| `1_preprocessing/` | Raw PDFs (`raw/`), book and screenplay parsers, scene splitting and matching, hand-check sheet makers, and the results in `output/`. |
+| `1_preprocessing/` | Raw PDFs (`raw/`), book and screenplay parsers, scene splitting and matching, hand-check sheet makers, the hand-label sheets and draft tone definition in `goldlabel/`, and the results in `output/`. |
 | `2_sentiment_analysis/` | `label_sentiment.py` labels the dataset. `sentiment_analysis.py` (Naive Bayes) and `training/bert_sentiment.py` are baselines trained on review data. |
-| `3_emotion_analysis/` | `training/` (fine-tune on GoEmotions), `validation/` (combine and check models), `testing/` (score against hand labels), `label_all.py` and the hand labels in `labels/`. |
-| `4_tone_analysis/` | Design notes only (`tone.py`). |
+| `3_emotion_analysis/` | `training/` (fine-tune on GoEmotions), `validation/` (combine and check models), `testing/` (score against hand labels), `label_all.py`, `make_gold_sheet.py` and the hand labels in `labels/`. |
+| `4_tone_analysis/` | Design notes (`tone.py`) and the tone sheet maker (`make_tone_sheet.py`). |
 | `5_output_analysis_and_visuals/` | Book-vs-film comparisons and charts. |
 
 `paths.py` holds the data and folder paths the scripts use.
@@ -43,6 +43,27 @@ It is already built. To rebuild it:
 python3 1_preprocessing/harrypotter_to_sentences.py            # books  -> output/harrypotter_book_sentences.csv
 python3 1_preprocessing/harrypotter_scripts_to_sentences.py    # films  -> output/harrypotter_movie_sentences.csv (OCR on 3 scanned scripts, cached)
 python3 1_preprocessing/build_combined_dataset.py              # -> output/harrypotter_all_sentences.csv (adds scene links and sentiment)
+```
+
+## Hand-labelling sheets
+
+```bash
+python3 3_emotion_analysis/make_gold_sheet.py     # 600 sentences -> 1_preprocessing/goldlabel/
+python3 4_tone_analysis/make_tone_sheet.py        # 300 scene windows -> 1_preprocessing/goldlabel/
+```
+
+Already run. Neither overwrites an existing sheet.
+
+Sentence sheet: put the main emotion in `Emotion` and any others in `Other emotions`, separated by `;`.
+
+```bash
+python3 3_emotion_analysis/validation/score_emolit.py   # needs the hand labels; validation rows unless --split test
+```
+
+## Neutral sentiment
+
+```bash
+python3 2_sentiment_analysis/validation/compare_neutral.py           # needs the hand labels (next_steps.md, Step 2)
 ```
 
 ## Emotion labelling

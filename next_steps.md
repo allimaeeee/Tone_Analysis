@@ -20,7 +20,7 @@ Read these first, in order:
 | Scene matching | **Built, precision not measured.** 1,018 of 1,021 movie scenes get a link, because there is no cut-off. |
 | Sentiment (`2_sentiment_analysis/`) | **Every scorable row labelled** (SST-2 DistilBERT). Not validated on Harry Potter, and no neutral class. |
 | Emotion (`3_emotion_analysis/`) | **Code ported, not run in full.** `primary_emotion` is empty. The fine-tuned DistilBERT must be trained before `label_all.py` can run. |
-| Tone (`4_tone_analysis/`) | **Not started.** No label set, unit or metric. |
+| Tone (`4_tone_analysis/`) | **Draft definition** (`1_preprocessing/goldlabel/tone_definition.md`), not yet agreed. No labels or model. |
 | Comparison (`5_output_analysis_and_visuals/`) | **Preliminary results** from EmoLit on spoken lines. `compatibility.py` and `make_charts.py` wait on `label_all.py`. |
 
 The preliminary results come from unvalidated models. Treat them as leads to test, not findings (see `plan.md`).
@@ -50,20 +50,20 @@ It should print 97,342 rows.
 Steps 1 and 2 come first. Step 3 can run alongside them.
 
 ### Step 1: Define tone
-- [ ] Write one page: the label set (for example dark, tense, warm, whimsical, melancholic, neutral, or valence by arousal), the unit (a scene or window of sentences), how it differs from emotion, and how it is scored.
-- [ ] State what tone needs from the sentiment and emotion stages.
+- [x] Write one page: the label set (for example dark, tense, warm, whimsical, melancholic, neutral, or valence by arousal), the unit (a scene or window of sentences), how it differs from emotion, and how it is scored.
+- [x] State what tone needs from the sentiment and emotion stages.
 - [ ] Get the other collaborator's agreement.
 
 **Done when:** the definition is in `CLAUDE.md`.
 
 ### Step 2: Make Harry Potter gold labels
-- [ ] Sample about 600 sentences across all books, films and types, leaving out flagged rows. Oversample likely non-neutral ones, and keep a smaller set with the natural mix. `make_label_sheet.py` makes a sheet for EmoLit's 38 emotions, so it needs adapting.
-- [ ] Label sentiment (positive, negative, neutral) and emotion (7 classes) on the same sentences. Use the surrounding sentences as context, and choose `neutral` when unclear.
+- [x] Sample 600 sentences (400 likely non-neutral, 200 natural mix): `make_gold_sheet.py` wrote `1_preprocessing/goldlabel/emotion_labels_todo.csv`, with a 60/20/20 train/validation/test split in it. Label in `emotion_labels_todo.xlsx`, which has the dropdowns, and label all 600.
+- [ ] Label sentiment (positive, negative, neutral) and emotion (7 classes: one main in `Emotion`, any others in `Other emotions`) on the same sentences. Use the surrounding sentences as context, and choose `neutral` when unclear.
 - [ ] Have a second person label about 100, and report Cohen's kappa.
-- [ ] Split into tuning and test halves, and record the split.
+- [x] Split into train (360), validation (120) and test (120), and record the split.
 - [ ] Set a metric and stopping rule for each stage.
 
-**Done when:** `3_emotion_analysis/labels/emotion_labels_done.csv` and the split are saved. The scripts expect the columns listed in `GOLD_COLUMNS` in `emotion_common.py`.
+**Done when:** the filled `Label` tab is saved as `1_preprocessing/goldlabel/emotion_labels_done.csv` (CSV UTF-8). The scripts expect the columns listed in `GOLD_COLUMNS` in `emotion_common.py`, and the sentiment comparison also needs `Sentiment` (positive, negative, neutral) and `Split` (train, validation, test).
 
 ### Step 3: Check the scene links
 - [ ] Hand-check at least 30 links across films, including weak ones, and record precision. `make_link_sheet.py` compares the old matcher with the new one and needs `--old`.
@@ -72,23 +72,26 @@ Steps 1 and 2 come first. Step 3 can run alongside them.
 **Done when:** precision and the cut-off are in `considerations.md`.
 
 ### Step 4: Sentiment
-- [ ] Score SST-2 and the review-trained baseline on the tuning half, by `source` and `type`.
-- [ ] Fine-tune on Harry Potter or literary data, and decide how to handle neutral.
-- [ ] Score the test half once, then relabel every sentence.
+- [x] Write the neutral-class comparison (`2_sentiment_analysis/validation/compare_neutral.py`).
+- [ ] Agree what counts as doing badly (for example a minimum macro F1) before looking at the scores.
+- [ ] Run the comparison on the train and validation rows: SST-2 with a neutral cut-off against a ready-made three-class model. Needs Step 2.
+- [ ] Score the review-trained baseline on the same rows, by `source` and `type`.
+- [ ] Only if both neutral methods do badly, fine-tune on Harry Potter or literary data.
+- [ ] Score the test rows once, then relabel every sentence.
 
 **Done when:** the stopping rule is met and the scores are recorded.
 
 ### Step 5: Emotion
 - [ ] Train the DistilBERT model (`training/train_emotion_model.py --trial` first).
-- [ ] Run the three-model vote on the tuning half, with EmoLit as a fourth candidate (`emolit_evaluation.md`).
+- [ ] Run the three-model vote on the validation rows, with EmoLit as a fourth candidate (`emolit_evaluation.md`).
 - [ ] Test with and without the sentiment input. Tune the vote rule, thresholds and context window.
-- [ ] Report macro F1, per-class recall and precision, and the share left `uncertain`. Score the test half once.
+- [ ] Report macro F1, per-class recall and precision, and the share left `uncertain`. Score the test rows once.
 - [ ] Label everything (`label_all.py --trial` first).
 
 **Done when:** every eligible sentence has an emotion or `uncertain`.
 
 ### Step 6: Tone model
-- [ ] Hand-label about 100 to 150 windows, split into tuning and test.
+- [ ] Hand-label the 300 windows in `1_preprocessing/goldlabel/tone_labels_todo.csv` (blank sheet made by `make_tone_sheet.py`, 180 train, 60 validation, 60 test).
 - [ ] Build features from the text and the emotion output, including how emotion changes across the window.
 - [ ] Compare against an average-of-emotions baseline, with and without the upstream input.
 
@@ -106,14 +109,17 @@ Only after the above is validated. See Phase 7 in `plan.md`.
 
 ## 5. Decisions needed from the team
 
-- What are the tone labels? (Blocks Steps 1 and 6.)
+- With several emotions per sentence, which score sets the stopping rule: macro F1 on the main emotion, or on all labels?
+
+- Do we accept the draft tone labels, unit and scoring? (Blocks Steps 1 and 6.)
 - Is a second annotator available?
 - Is there an API budget for LLM labelling? It sends book and script text to an external service, so always preview first.
+- What score counts as doing badly on sentiment, so that fine-tuning is worth it?
 - Do we tune on all seven books, or start with a few (for example 1, 3 and 7)?
 
 ## 6. Rules that save time
 
-- Tune on the tuning split and GoEmotions dev data. Touch the test split once.
+- Tune on the validation rows and GoEmotions dev data. Touch the test rows once.
 - Never present a book-vs-film difference without the matched count and a chance baseline.
 - Filter on `flags` before scoring. Three screenplays were read by OCR.
 - Do not trust numbers from the Hunger Games pilot for Harry Potter.

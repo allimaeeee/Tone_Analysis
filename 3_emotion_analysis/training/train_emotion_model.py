@@ -5,7 +5,7 @@ then compare it with the hand-labelled Harry Potter sentences (if they exist yet
     python3 3_emotion_analysis/training/train_emotion_model.py --trial   # quick check: small sample, estimates the full time
     python3 3_emotion_analysis/training/train_emotion_model.py           # full training, saves to models/emotion_distilbert/
 
-The best epoch is chosen on GoEmotions' own dev set. The hand labels (labels/emotion_labels_done.csv) are only
+The best epoch is chosen on GoEmotions' own dev set. The hand labels (1_preprocessing/goldlabel/emotion_labels_done.csv) are only
 used once, at the very end, so that score stays honest. Without them the script trains and scores on GoEmotions only.
 """
 import argparse
@@ -23,7 +23,7 @@ from transformers import (AutoModelForSequenceClassification, AutoTokenizer,
                           get_linear_schedule_with_warmup, set_seed)
 
 from paths import EMOTION_MODEL as OUT, GOEMOTIONS as DATA, GOLD_FILE
-from emotion_common import EMOTIONS, LABELS, load_gold, score, per_class_recall
+from emotion_common import add_split_option, EMOTIONS, LABELS, load_gold, score, per_class_recall
 
 MODEL_NAME = "distilbert-base-uncased"
 SEED = 42
@@ -82,15 +82,15 @@ def show(name, truth, guesses):
     return s
 
 
-def test_on_hand_labels(model, tokenizer, device):
+def test_on_hand_labels(model, tokenizer, device, split):
     if not GOLD_FILE.exists():
         print(f"\nNo Harry Potter hand labels yet ({GOLD_FILE.name} not found), so only the GoEmotions scores above count.")
         return
-    df = load_gold()
+    df = load_gold(split)
     sentence = df["SENTENCE TO LABEL"].str.replace("’", "'")
     context = (df["Just before"].str.replace("’", "'").str.replace("\n", " ") + " " + sentence).str.strip()
     truth = df["Emotion"].tolist()
-    print(f"\nHarry Potter hand labels ({len(df)} sentences)")
+    print(f"\nHarry Potter hand labels ({len(df)} {split} sentences)")
     show("always neutral", truth, ["neutral"] * len(df))
     alone, with_context = (guess(model, t.tolist(), tokenizer, device) for t in (sentence, context))
     show("this model, sentence only", truth, alone)
@@ -107,7 +107,9 @@ def test_on_hand_labels(model, tokenizer, device):
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--trial", action="store_true", help="small, quick run; saves nothing")
-    trial = parser.parse_args().trial
+    add_split_option(parser)
+    args = parser.parse_args()
+    trial = args.trial
 
     set_seed(SEED)
     device = ("cuda" if torch.cuda.is_available()
@@ -180,7 +182,7 @@ def main():
     print(f"\nsaved to {OUT}")
     show("GoEmotions test", test_df["emotion"].tolist(),
          guess(model, test_df["text"].tolist(), tokenizer, device))
-    test_on_hand_labels(model, tokenizer, device)
+    test_on_hand_labels(model, tokenizer, device, args.split)
 
 
 if __name__ == "__main__":

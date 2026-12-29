@@ -7,13 +7,14 @@ Combine three free emotion models and compare them with the hand labels.
   large       ready-made RoBERTa-large, sees the sentences before
   distilbert  the one we trained (models/emotion_distilbert), sentence only
 
-The Harry Potter hand labels (labels/emotion_labels_done.csv) are the yardstick.
+The Harry Potter hand labels (1_preprocessing/goldlabel/emotion_labels_done.csv) are the yardstick.
 
 Two rules decide when to trust a label; everything else becomes "uncertain":
   majority    at least 2 of the 3 models agree
   unanimous   all 3 agree
 Writes labels/emotion_combined_results.csv.
 """
+import argparse
 import sys
 from pathlib import Path
 
@@ -23,7 +24,7 @@ import pandas as pd
 from transformers import AutoModelForSequenceClassification, AutoTokenizer
 
 from paths import EMOTION_MODEL as OUT
-from emotion_common import LARGE, LABELS, MODEL_NAME, load_gold, per_class_recall, predict, score, vote
+from emotion_common import add_split_option, LARGE, LABELS, MODEL_NAME, load_gold, per_class_recall, predict, score, score_sets, vote
 
 
 def run(name, texts):
@@ -43,7 +44,10 @@ def show(name, truth, guesses):
 
 
 def main():
-    df = load_gold()
+    parser = argparse.ArgumentParser()
+    add_split_option(parser)
+    split = parser.parse_args().split
+    df = load_gold(split)
     if not Path(OUT).exists():
         raise SystemExit(f"{OUT} not found. Train it first:  python3 3_emotion_analysis/training/train_emotion_model.py")
     sentence = df["SENTENCE TO LABEL"].str.replace("’", "'")
@@ -60,11 +64,15 @@ def main():
     df["small_and_distilbert"] = [vote([v[0], v[2]], 2) for v in votes]
 
     truth = df["Emotion"].tolist()
-    print(f"\nCompared with your labels ({len(df)} sentences)")
+    print(f"\nCompared with your labels ({len(df)} {split} sentences)")
     columns = ["small", "large", "large_sentence_only", "distilbert",
                "small_and_distilbert", "majority", "unanimous"]
     for column in columns:
         show(column, truth, df[column].tolist())
+    print("\nCounting other emotions (every row, \"uncertain\" counts as no emotion)")
+    for column in columns:
+        m = score_sets(df["emotions"].tolist(), [{g} - {"uncertain"} for g in df[column]])
+        print(f"  {column:<24} any match {m['any_match']:.0%} | macro F1 {m['macro_f1']:.2f}")
     kept = df[df["majority"] != "uncertain"]
     print("\nRecall per emotion, majority vote (labelled rows only):",
           {e: round(r, 2) for e, r in per_class_recall(kept["Emotion"].tolist(), kept["majority"].tolist()).items()})

@@ -21,7 +21,7 @@ import pandas as pd
 from pydantic import BaseModel, ValidationError
 
 import paths  # noqa: E402,F401  (puts 3_emotion_analysis/ on sys.path for the import below)
-from emotion_common import EMOTIONS, LABELS, load_gold, score
+from emotion_common import add_split_option, EMOTIONS, LABELS, load_gold, score
 
 MODEL = "claude-opus-5-6"
 PRICES = {  # dollars per million tokens: (input, output), December 2026
@@ -121,9 +121,10 @@ def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--preview", action="store_true", help="show what would be sent; sends nothing")
     parser.add_argument("--model", default=MODEL, choices=PRICES)
+    add_split_option(parser)
     args = parser.parse_args()
 
-    df = load_gold()
+    df = load_gold(args.split)
     questions = [build_question(row) for _, row in df.iterrows()]
     price_in, price_out = PRICES[args.model]
     # Rough guess: 3 characters per token, 300 extra tokens for the format, 400 tokens per answer.

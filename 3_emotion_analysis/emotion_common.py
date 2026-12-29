@@ -5,6 +5,7 @@ ready-made model names, scoring, voting, and loading the hand-labelled gold set.
 It sits in 3_emotion_analysis/ (not in a sub-folder) so every script of the stage can import it; paths.py puts this
 folder on sys.path.
 """
+import re
 import sys
 from collections import Counter
 from pathlib import Path
@@ -17,12 +18,40 @@ MODEL_NAME = "j-hartmann/emotion-english-distilroberta-base"   # "small"
 LARGE = "j-hartmann/emotion-english-roberta-large"            # "large"
 LABELS = GOLD_LABELS
 
-# columns the gold file must have (the layout the hand-labelling sheet used in the pilot)
+# columns the gold file must have (the pilot's layout). "Other emotions" is optional and read if present.
 GOLD_COLUMNS = ["#", "From", "Type", "Speaker", "Just before", "SENTENCE TO LABEL", "Just after", "Emotion"]
 
 
-def load_gold(path=GOLD_FILE):
-    """The hand-labelled Harry Potter sentences (rows with a valid emotion only)."""
+# 60% train, 20% validation, 20% test. Dealt out in this order, so small groups get a mix too.
+SPLIT_CYCLE = ["train", "validation", "train", "test", "train"]
+
+
+def split_rows(rows, keys):
+    """The split of each row: rows are lined up by `keys` and dealt out along SPLIT_CYCLE, so each group is divided
+    about 60/20/20 and the totals are exact when the number of rows is a multiple of 5."""
+    import pandas as pd
+    order = rows.sort_values(keys, kind="stable").index
+    return pd.Series([SPLIT_CYCLE[i % len(SPLIT_CYCLE)] for i in range(len(order))], index=order)
+
+
+def parse_others(text, primary):
+    """The extra emotions in an "Other emotions" cell ("fear; surprise"). Stops on anything that would be lost."""
+    others = {part.strip().lower() for part in re.split(r"[;,]", text) if part.strip()}
+    bad = others - (set(EMOTIONS) - {"neutral"})
+    if bad or (others and primary == "neutral"):
+        sys.exit(f"Bad \"Other emotions\" value {text!r} beside Emotion {primary!r}: "
+                 f"use any of {EMOTIONS[:-1]}, separated by \";\", and leave it empty for neutral.")
+    return others - {primary}
+
+
+def add_split_option(parser):
+    """--split for scripts that score models: validation unless the final test score is asked for."""
+    parser.add_argument("--split", choices=["validation", "test"], default="validation",
+                        help="rows to score (default: validation). Use test once, for the final score.")
+
+
+def load_gold(split, path=GOLD_FILE):
+    """The hand-labelled Harry Potter sentences of one split (rows with a valid emotion only)."""
     import pandas as pd
     path = Path(path)
     if not path.exists():
@@ -34,7 +63,14 @@ def load_gold(path=GOLD_FILE):
     if missing:
         sys.exit(f"{path} is missing the columns {missing}.")
     df["#"] = pd.to_numeric(df["#"], errors="coerce")
-    return df[df["Emotion"].isin(EMOTIONS)].reset_index(drop=True)
+    if "Split" not in df:
+        sys.exit(f"{path} is missing the column Split.")
+    df = df[df["Emotion"].isin(EMOTIONS) & (df["Split"].str.strip().str.lower() == split)].reset_index(drop=True)
+    if df.empty:
+        sys.exit(f"No labelled {split} rows in {path} yet.")
+    others = df["Other emotions"] if "Other emotions" in df else [""] * len(df)
+    df["emotions"] = [{e} | parse_others(o, e) for e, o in zip(df["Emotion"], others)]   # every label on the row
+    return df
 
 
 def predict(texts, tokenizer, model):
@@ -62,6 +98,23 @@ def score(truth, guess):
     return {"accuracy": sum(t == g for t, g in pairs) / len(pairs),
             "macro_f1": sum(f1s) / len(f1s),
             "neutral_or_not": sum((t == "neutral") == (g == "neutral") for t, g in pairs) / len(pairs)}
+
+
+def score_sets(truth, guess):
+    """Scores when a row may carry several emotions. truth and guess are lists of sets; a single-label model gives
+    one-item sets. macro_f1 and recall treat each emotion as its own yes/no question, any_match is the share of rows
+    with at least one emotion in common, and exact is the share where the two sets are the same."""
+    pairs = list(zip(truth, guess))
+    f1, recall = [], {}
+    for e in EMOTIONS:
+        real = sum(e in t for t, _ in pairs)
+        if real:
+            hit = sum(e in t and e in g for t, g in pairs)
+            f1.append(2 * hit / (real + sum(e in g for _, g in pairs)))
+            recall[e] = hit / real
+    return {"macro_f1": sum(f1) / len(f1), "recall": recall,
+            "any_match": sum(bool(t & g) for t, g in pairs) / len(pairs),
+            "exact": sum(t == g for t, g in pairs) / len(pairs)}
 
 
 def per_class_recall(truth, guess):

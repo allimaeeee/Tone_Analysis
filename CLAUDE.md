@@ -28,7 +28,7 @@ Sentences from the Harry Potter books and films go through three models in order
 
 - **Lost information.** A positive/negative label cannot separate fear, anger, sadness and disgust, and has no neutral. The emotion and tone models should also get the sentence text and its context, and upstream probabilities rather than only labels.
 - **Errors carry forward.** A later model cannot be assumed to correct an earlier one. Test each handoff by running the next stage with and without the upstream output.
-- **No target for "optimal" yet.** Each stage needs Harry Potter gold labels (separate tuning and test splits), a metric, and a stopping rule before tuning starts. The best model for one stage alone may not be the best input for the next.
+- **No target for "optimal" yet.** Each stage needs Harry Potter gold labels (separate train, validation and test splits: 60/20/20 for the sentence and tone sheets), a metric, and a stopping rule before tuning starts. The best model for one stage alone may not be the best input for the next.
 - **Tone is defined last but drives everything.** Write the tone label set and unit of analysis before spending effort on tuning stages 1 and 2.
 - **Alignment is not one of the three models.** Every book-vs-film result also depends on the scene and line matching, which needs its own precision check.
 - **Medium bias.** Prose and OCR'd screenplays differ in style and length, so a model can produce a book-vs-film difference by itself. Score each stage separately by `source` and `type`.
@@ -38,6 +38,7 @@ Sentences from the Harry Potter books and films go through three models in order
 - **Emotion is not tone.** Emotion is what a character feels in a sentence. Tone is the authorial or directorial stance across a passage. Do not collapse the two layers or treat tone as a mean of emotion labels.
 - **Book narration has no film counterpart.** Films have dialogue and stage directions, and books have narration and dialogue. Compare like with like (dialogue to dialogue first), and treat narration vs. stage direction as a separate, flagged comparison.
 - **Films are heavily abridged.** The books have about 67k rows and the films about 30k, so most book content is absent. Alignment is partial by design. Always report how much was matched, and never present an unmatched chapter as "tone lost."
+- **A sentence can carry several emotions.** Gold labels have one main emotion (`Emotion`) and optional others (`Other emotions`), all from the seven classes. These match `primary_emotion` and `secondary_emotions`.
 - **Accuracy is the wrong target for emotion.** Most sentences are neutral. Optimize **macro F1** and watch **per-class recall** on the non-neutral emotions. Store `confidence_score` so precision can be recovered later by thresholding.
 - **Pilot results do not transfer automatically.** The Hunger Games pilot is where the emotion pipeline was built and tuned. Its numbers say nothing about Harry Potter until we re-validate on Harry Potter gold labels.
 
@@ -47,10 +48,10 @@ Numbered folders follow pipeline order. The analysis layers (2 to 4) each have `
 
 | Folder | Purpose | State |
 |---|---|---|
-| `1_preprocessing/` | PDFs to sentence CSVs. `harrypotter_to_sentences.py` (books) and `harrypotter_scripts_to_sentences.py` (screenplays, with OCR via tesseract). Raw inputs are in `raw/`, outputs in `output/`. | Done for HP |
-| `2_sentiment_analysis/` | From-scratch Naive Bayes (`sentiment_analysis.py`), a DistilBERT baseline (`training/bert_sentiment.py`) on amazon/imdb/yelp data, and `label_sentiment.py` (SST-2 DistilBERT, run by the combined-dataset build). | Labels not validated on HP |
-| `3_emotion_analysis/` | GoEmotions fine-tuning (`training/`), hand-label scoring (`testing/`), 3-model vote (`validation/combine_models.py`), batch labeller (`label_all.py`). | Ported to HP paths. No HP gold set in the 7-class format; full labelling output not yet made |
-| `4_tone_analysis/` | `tone.py` is design notes only. | Not started |
+| `1_preprocessing/` | PDFs to sentence CSVs. `harrypotter_to_sentences.py` (books) and `harrypotter_scripts_to_sentences.py` (screenplays, with OCR via tesseract). Raw inputs are in `raw/`, outputs in `output/`, hand-label sheets and the draft tone definition in `goldlabel/`. | Done for HP |
+| `2_sentiment_analysis/` | From-scratch Naive Bayes (`sentiment_analysis.py`), a DistilBERT baseline (`training/bert_sentiment.py`) on amazon/imdb/yelp data, and `label_sentiment.py` (SST-2 DistilBERT, run by the combined-dataset build). `validation/compare_neutral.py` compares two ways of getting a neutral class. | Labels not validated on HP; neutral comparison waits on gold labels |
+| `3_emotion_analysis/` | GoEmotions fine-tuning (`training/`), hand-label scoring (`testing/`), 3-model vote (`validation/combine_models.py`), batch labeller (`label_all.py`), blank gold sheet maker (`make_gold_sheet.py`), several-label EmoLit scorer (`validation/score_emolit.py`). | Ported to HP paths. No HP gold set in the 7-class format; full labelling output not yet made |
+| `4_tone_analysis/` | `tone.py` is design notes only. `1_preprocessing/goldlabel/tone_definition.md` is a draft label set, unit and scoring; `make_tone_sheet.py` makes the blank labelling sheet. | Draft definition, not agreed; nothing built |
 | `5_output_analysis_and_visuals/` | `compare_books_movies.py`, `compare_characters_scenes.py` (EmoLit darkness), `compare_sentiment.py`, `compatibility.py`, `make_charts.py`. | Ported to HP. `compatibility.py` and `make_charts.py` wait on `label_all.py` output |
 | `3_emotion_analysis/training/goemotions/` | GoEmotions TSVs and the Ekman mapping to our 7 classes. | Present |
 
@@ -89,14 +90,17 @@ The basis for our scene split algorithm is Pial et al. 2023, "Analyzing Film Ada
 
 ## Keeping the docs current
 
-After every change to code or scope, update the docs in the same turn, without being asked. Check all four and edit those the change affects:
+After every change to code or scope, update the docs in the same turn, without being asked. Check all five and edit those the change affects:
 
 - `README.md`: status summary, folder layout, setup and commands.
 - `next_steps.md`: state table, checklist (tick off finished items), open decisions and the "Last updated" date.
 - `CLAUDE.md`: goals, pipeline, layout table, data schema and conventions.
 - `plan.md`: "Where we are" and its date, results, risks, phases and open questions.
+- `considerations.md`: Running notes on modelling choices and their trade-offs. Details live in the linked files.
+- `requirements.txt`: Required modules and libraries for this project
 
-Only record what the code or a run actually shows. Keep the four consistent with each other, and say which ones changed.
+
+Only record what the code or a run actually shows. Keep the five consistent with each other, and say which ones changed.
 
 ## Do not
 

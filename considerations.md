@@ -2,6 +2,49 @@
 
 Running notes on modelling choices and their trade-offs. Details live in the linked files.
 
+## Tone labels (draft)
+
+Full definition: `1_preprocessing/goldlabel/tone_definition.md`. Not yet agreed or tested.
+
+- Darkness and intensity scales answer "which direction and by how much", which categories alone cannot.
+- Seven modes may leave some too rare to score with 60 test windows.
+- Scenes are already the matching unit, but film scenes vary widely in length.
+- Film tone is judged from screenplay text only, so it misses music, acting and images.
+
+## Gold label sampling
+
+- 400 sentences are picked for an emotion word or "!" so rare classes show up; 200 are random. Scores on all 600 do not reflect the natural mix, and the picked rows favour feelings stated outright. Report the random 200 separately (`sample` in `1_preprocessing/goldlabel/emotion_labels_key.csv`).
+- No model picks rows, so no candidate model is favoured.
+
+## Train, validation and test split
+
+- Both gold sets are split 60/20/20 by `split_rows` in `emotion_common.py`: sentences 360, 120, 120 within each kind of row; tone windows 180, 60, 60 over books, films and story position.
+- Train is only needed if something is fine-tuned on Harry Potter. Validation chooses settings, and test is scored once.
+- The cost: 120 test and 120 validation sentences are still small, so rare emotions will have few examples and close scores cannot be ranked.
+- Scoring scripts read the validation rows unless run with `--split test`. `compare_neutral.py` reads train and validation.
+- The tone sheet was doubled from 150 to 300 windows so that test has 60. With seven modes, the rarer ones may still have fewer than 10 test examples, the point at which the tone definition says to merge them.
+
+## Several emotions per sentence
+
+- Gold rows have one main emotion and optional others, from the same seven classes. Keeping the main one means single-label models and earlier scoring still apply.
+- EmoLit's 38 labels are grouped to seven, so two fine labels in one class count once.
+- Single-label models cannot match a second emotion, so their scores on all labels are capped.
+- `label_all.py` still writes one emotion, leaving `secondary_emotions` empty.
+- Agreement needs a yes/no Cohen's kappa per emotion, not one kappa over classes.
+
+## Neutral class for sentiment
+
+**Problem:** SST-2 has only positive and negative, so every sentence gets one of them.
+
+**Decision:** on the train and validation rows (neither method is trained on them), compare (a) SST-2 with `|sentiment_score|` below a cut-off counted as neutral, and (b) `cardiffnlp/twitter-roberta-base-sentiment-latest`, which has a neutral class. Fine-tune only if both do badly. Script: `2_sentiment_analysis/validation/compare_neutral.py`.
+
+- The cut-off is chosen by 5-fold cross-validation, so it is not scored on the rows that set it.
+- Watch per-class recall and the scores by `source` and `type`, not only overall macro F1.
+- The three-class model is trained on tweets, so it is also out of domain.
+- It is pinned to a commit that adds safetensors weights (from Hugging Face's conversion bot), because the main branch will not load with torch older than 2.6.
+
+**Open:** not run yet (no sentiment gold labels), and "badly" has no number.
+
 ## EmoLit (`lrei/roberta-base-emolit`) for the emotion layer
 
 Full write-up: `3_emotion_analysis/emolit_evaluation.md`. Not yet run on our data.

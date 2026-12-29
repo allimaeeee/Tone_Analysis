@@ -5,6 +5,8 @@ Make a sheet for hand-labelling Harry Potter sentences with EmoLit's 38 emotions
 
 Half of each book's sentences are narration and half dialogue; half of each movie's are dialogue and half stage
 directions. They are picked at random, leaving out flagged rows (bad scans, fragments) and very short lines.
+Each row also has a Sentiment cell to fill in (positive, negative, neutral) and a Split already filled in: 60% train,
+20% validation, 20% test, spread over each type of each source, so it is fixed before anything is labelled.
 No model's answers are in the sheet. An existing sheet is never overwritten, so your labels are safe.
 """
 import argparse
@@ -19,6 +21,7 @@ from openpyxl.styles import Alignment, Border, Font, PatternFill, Side
 from openpyxl.worksheet.datavalidation import DataValidation
 
 from paths import GOLD_LABELS, read_sentences
+from emotion_common import split_rows
 
 SEED = 42
 MIN_WORDS = 4
@@ -59,6 +62,7 @@ GROUPS = {
 }
 EMOTIONS = sorted(e for g, d in GROUPS.items() if g != "Not an emotion" for e in d)
 CHOICES = ["neutral", "unsure"] + EMOTIONS
+SENTIMENTS = ["positive", "negative", "neutral"]
 
 RULES = [
     "How to label",
@@ -69,8 +73,10 @@ RULES = [
     "5. Choose unsure if you can't decide. Don't look at a model's answer to help you.",
     "6. Type a few letters in a cell to narrow the dropdown. The meanings are on the Emotions tab.",
     "7. Speaker names were filled in by a program. If one is missing or wrong, say so in Notes.",
+    "8. Sentiment: is the sentence positive, negative or neutral? Choose neutral if it is neither.",
+    "9. Split (train, validation or test) is already filled in. Don't change it.",
 ]
-EXAMPLE = ["Example (made up)", "\"Who's there?\" he whispered, backing against the wall.", "fear", "nervousness", "",
+EXAMPLE = ["Example (made up)", "\"Who's there?\" he whispered, backing against the wall.", "negative", "fear", "nervousness", "",
            "He is scared of a possible threat, and tense."]
 
 
@@ -120,24 +126,25 @@ def main():
     ws = book.active
     ws.title = "Label"
     header = ["#", "From", "Type", "Speaker", "Just before", "SENTENCE TO LABEL", "Just after",
-              "Emotion", "Also 1", "Also 2", "Notes", "uid"]
+              "Sentiment", "Emotion", "Also 1", "Also 2", "Notes", "Split", "uid"]
     ws.append(header)
+    splits = split_rows(chosen, ["source", "type"])
     for k, (i, r) in enumerate(chosen.iterrows(), 1):
         title = r["book_title"].replace("Harry Potter and the ", "")
         ws.append([k, f"{r['source'].title()}: {title}, {'Chapter' if r['source'] == 'book' else 'Scene'} {r['chapter_num']}", r["type"].replace("_", " "), r["speaker"],
-                   context(df, i, (-3, -2, -1)), r["sentence"], context(df, i, (1, 2)), None, None, None, None, r["uid"]])
+                   context(df, i, (-3, -2, -1)), r["sentence"], context(df, i, (1, 2)), None, None, None, None, None, splits[i], r["uid"]])
     for row in ws.iter_rows():
         for c in row:
             c.font, c.alignment, c.border = font, top, Border(edge, edge, edge, edge)
             if c.row == 1:
                 c.font, c.fill = bold, grey
-            elif c.column in (8, 9, 10, 11):
+            elif c.column in (8, 9, 10, 11, 12):
                 c.fill = yellow
             elif c.column == 6:
                 c.font = bold
             if isinstance(c.value, str):
                 c.data_type = "s"               # a line starting with "=" is text, not a formula
-    for col, width in zip("ABCDEFGHIJKL", (5, 24, 12, 13, 46, 46, 36, 16, 16, 16, 26, 12)):
+    for col, width in zip("ABCDEFGHIJKLMN", (5, 24, 12, 13, 46, 46, 36, 14, 16, 16, 16, 26, 8, 12)):
         ws.column_dimensions[col].width = width
     ws.freeze_panes = "A2"
 
@@ -145,13 +152,13 @@ def main():
     for text in RULES:
         info.append([text])
     info.append([])
-    info.append(["", "Sentence", "Emotion", "Also 1", "Also 2", "Why"])
+    info.append(["", "Sentence", "Sentiment", "Emotion", "Also 1", "Also 2", "Why"])
     info.append(EXAMPLE)
     for row in info.iter_rows():
         for c in row:
             c.font = bold if c.row in (1, len(RULES) + 2) else font
             c.alignment = top
-    for col, width in zip("ABCDEF", (95, 40, 14, 14, 14, 36)):
+    for col, width in zip("ABCDEFG", (95, 40, 14, 14, 14, 14, 36)):
         info.column_dimensions[col].width = width
 
     names = book.create_sheet("Emotions")
@@ -171,7 +178,11 @@ def main():
     menu = DataValidation(type="list", formula1=f"Emotions!$D$2:$D${len(CHOICES) + 1}", allow_blank=True,
                           showErrorMessage=True, errorTitle="Not in the list", error="Pick one from the dropdown.")
     ws.add_data_validation(menu)
-    menu.add(f"H2:J{len(chosen) + 1}")
+    menu.add(f"I2:K{len(chosen) + 1}")
+    feeling = DataValidation(type="list", formula1=f'"{",".join(SENTIMENTS)}"', allow_blank=True,
+                             showErrorMessage=True, errorTitle="Not in the list", error="Pick one from the dropdown.")
+    ws.add_data_validation(feeling)
+    feeling.add(f"H2:H{len(chosen) + 1}")
 
     out.parent.mkdir(parents=True, exist_ok=True)
     book.save(out)
