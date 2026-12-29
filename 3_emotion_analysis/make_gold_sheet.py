@@ -6,7 +6,7 @@ Makes the blank sentence sheet for the Harry Potter gold labels (sentiment and e
 Writes to 1_preprocessing/goldlabel/:
     emotion_labels_todo.csv     600 sentences, blank
     emotion_labels_second.csv   100 of them, blank, for the second labeller
-    emotion_labels_*.xlsx       the same two sheets with dropdowns for Sentiment and Emotion: label in these, then
+    emotion_labels_*.xlsx       the same two sheets with dropdowns for Sentiment, Emotion, Also 1 and Also 2: label in these, then
                                 save the Label tab as emotion_labels_done.csv (CSV UTF-8)
     emotion_labels_key.csv      which sentence each row is, and how it was picked (not for labellers)
 
@@ -24,7 +24,8 @@ sys.path.insert(0, str(next(p for p in Path(__file__).resolve().parents if (p / 
 import pandas as pd
 
 from paths import GOLD_SHEETS, read_sentences
-from emotion_common import EMOTIONS, GOLD_COLUMNS, split_rows
+from emotion_common import GOLD_COLUMNS, split_rows
+from make_label_sheet import CHOICES, GROUPS, SENTIMENTS
 
 SEED, NATURAL, ENRICHED_PER_TYPE, SECOND = 42, 200, 100, 100
 TYPES = [("book", "narration"), ("book", "dialogue"), ("movie", "dialogue"), ("movie", "stage_direction")]
@@ -55,9 +56,9 @@ def write_xlsx(sheet, path):
     grey, yellow = PatternFill("solid", fgColor="E7E6E6"), PatternFill("solid", fgColor="FFF9DB")
     edge = Side(style="thin", color="D0D0D0")
     top = Alignment(wrap_text=True, vertical="top")
-    fill_in = ["Emotion", "Other emotions", "Sentiment"]
+    fill_in = ["Emotion", "Also 1", "Also 2", "Sentiment"]
     widths = {"#": 5, "From": 24, "Type": 14, "Speaker": 13, "Just before": 46, "SENTENCE TO LABEL": 46,
-              "Just after": 36, "Emotion": 14, "Other emotions": 22, "Sentiment": 14, "Split": 11}
+              "Just after": 36, "Emotion": 16, "Also 1": 16, "Also 2": 16, "Sentiment": 14, "Split": 11}
 
     book = Workbook()
     ws = book.active
@@ -80,9 +81,25 @@ def write_xlsx(sheet, path):
     for k, name in enumerate(sheet.columns, 1):
         ws.column_dimensions[get_column_letter(k)].width = widths[name]
     ws.freeze_panes = "A2"
-    for name, choices in (("Sentiment", ["positive", "negative", "neutral"]), ("Emotion", EMOTIONS)):
-        menu = DataValidation(type="list", formula1=f'"{",".join(choices)}"', allow_blank=True,
-                              showErrorMessage=True, errorTitle="Not in the list", error="Pick one from the dropdown.")
+    names = book.create_sheet("Emotions")
+    names.append(["Group", "Emotion", "Meaning", "Dropdown list"])
+    for group, items in GROUPS.items():
+        for emotion, meaning in items.items():
+            names.append([group, emotion, meaning])
+    for k, choice in enumerate(CHOICES, 2):
+        names.cell(k, 4, choice)
+    for row in names.iter_rows():
+        for c in row:
+            c.font, c.alignment = (bold if c.row == 1 or c.column == 2 else font), top
+    for col, width in zip("ABCD", (36, 18, 56, 16)):
+        names.column_dimensions[col].width = width
+
+    # the 40 emotion choices are too long to write inside the rule, so they are read from the Emotions tab
+    emotions = f"Emotions!$D$2:$D${len(CHOICES) + 1}"
+    for name, source in (("Sentiment", f'"{",".join(SENTIMENTS)}"'), ("Emotion", emotions), ("Also 1", emotions),
+                         ("Also 2", emotions)):
+        menu = DataValidation(type="list", formula1=source, allow_blank=True, showErrorMessage=True,
+                              errorTitle="Not in the list", error="Pick one from the dropdown.")
         ws.add_data_validation(menu)
         col = get_column_letter(list(sheet.columns).index(name) + 1)
         menu.add(f"{col}2:{col}{len(sheet) + 1}")
@@ -91,9 +108,9 @@ def write_xlsx(sheet, path):
     for text in [
         "Fill in the yellow cells. Read \"Just before\" and \"Just after\", but label only the SENTENCE TO LABEL.",
         "Sentiment: positive, negative or neutral (neutral if it is neither).",
-        "Emotion: the main feeling of the speaker or the character. Choose neutral if there is no clear feeling.",
-        f"Other emotions: any others clearly there, typed with \";\" between them, from: {', '.join(EMOTIONS[:-1])}. "
-        "Leave empty if there are none, and always when Emotion is neutral.",
+        "Emotion: the main feeling of the speaker or the character. The meanings are on the Emotions tab.",
+        "Also 1 and Also 2: other feelings that are clearly there. Leave them empty if there are none.",
+        "Choose neutral if there is no clear feeling, and leave Also 1 and Also 2 empty. Choose unsure if you can't decide.",
         "Split is already filled in. Don't change it.",
     ]:
         info.append([text])
@@ -138,9 +155,9 @@ def main():
     sheet["Type"], sheet["Speaker"] = sheet["type"], sheet["speaker"]
     sheet["Just before"], sheet["SENTENCE TO LABEL"], sheet["Just after"] = (
         sheet["before"], sheet["sentence"], sheet["after"])
-    sheet["Emotion"] = sheet["Other emotions"] = sheet["Sentiment"] = ""
+    sheet["Emotion"] = sheet["Also 1"] = sheet["Also 2"] = sheet["Sentiment"] = ""
 
-    columns = GOLD_COLUMNS + ["Other emotions", "Sentiment", "Split"]
+    columns = GOLD_COLUMNS + ["Also 1", "Also 2", "Sentiment", "Split"]
     GOLD_SHEETS.mkdir(parents=True, exist_ok=True)
     sheet[columns].to_csv(out["todo"], index=False, encoding="utf-8-sig")
     second = sheet[columns].sample(SECOND, random_state=SEED).sort_values("#")

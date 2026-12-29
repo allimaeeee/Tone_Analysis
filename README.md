@@ -54,7 +54,7 @@ python3 4_tone_analysis/make_tone_sheet.py        # 300 scene windows -> 1_prepr
 
 Already run. Neither overwrites an existing sheet.
 
-Sentence sheet: put the main emotion in `Emotion` and any others in `Other emotions`, separated by `;`.
+Sentence sheet: label with the 38 emotions (plus neutral and unsure): the main one in `Emotion`, any others in `Also 1` and `Also 2`. Scripts group them into the seven classes when loading ([mapping](1_preprocessing/goldlabel/emotion_mapping.md)).
 
 ```bash
 python3 3_emotion_analysis/validation/score_emolit.py   # needs the hand labels; validation rows unless --split test

@@ -26,7 +26,9 @@ Full definition: `1_preprocessing/goldlabel/tone_definition.md`. Not yet agreed 
 
 ## Several emotions per sentence
 
-- Gold rows have one main emotion and optional others, from the same seven classes. Keeping the main one means single-label models and earlier scoring still apply.
+- Gold rows have one main emotion and up to two others, chosen from the 38 and grouped into seven on loading. The fine labels are kept, so they can be regrouped or used for tone later. Keeping one main emotion means single-label models and earlier scoring still apply.
+- The grouping is a modelling choice: for example doubt and curiosity count as surprise, desire and approval as joy, embarrassment as sadness. Calmness, boredom and indifference count as neutral, and one of them as the main label gives way to the first other feeling.
+- More choices will probably lower labeller agreement on the exact label. Report kappa on the seven classes, and on the 38 if wanted.
 - EmoLit's 38 labels are grouped to seven, so two fine labels in one class count once.
 - Single-label models cannot match a second emotion, so their scores on all labels are capped.
 - `label_all.py` still writes one emotion, leaving `secondary_emotions` empty.

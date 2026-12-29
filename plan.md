@@ -64,7 +64,7 @@ Phases 0 and 1 come first. Phase 2 can run alongside them.
 
 ### Phase 1: Harry Potter gold labels
 1. Sample about 600 sentences across all books, films and types, leaving out flagged rows. Oversample likely non-neutral ones, and keep a smaller set with the natural mix.
-2. Label sentiment (positive, negative, neutral) and emotion (7 classes, one main and any others) on the same sentences.
+2. Label sentiment (positive, negative, neutral) and emotion (38 labels plus neutral and unsure, one main and up to two others, grouped into 7 classes on loading) on the same sentences.
 3. Have a second person label about 100, and report Cohen's kappa.
 4. Split 60% train, 20% validation, 20% test (360, 120, 120), and record the split.
 5. Set a metric and stopping rule for each stage.

@@ -12,15 +12,13 @@ from pathlib import Path
 
 sys.path.insert(0, str(next(p for p in Path(__file__).resolve().parents if (p / "paths.py").exists())))
 
-import json
-
 import numpy as np
 import pandas as pd
 import torch
 from transformers import AutoModelForSequenceClassification, AutoTokenizer
 
-from paths import EMOTION_MODEL, GOEMOTIONS, GOLD_LABELS
-from emotion_common import EMOTIONS, score
+from paths import EMOTION_MODEL, GOLD_LABELS
+from emotion_common import EMOTIONS, TO7, score
 
 EMOLIT = "lrei/roberta-base-emolit"
 FEELINGS = [e for e in EMOTIONS if e != "neutral"]
@@ -28,15 +26,6 @@ NEUTRAL_SHARE = 0.3                      # EmoLit's human-checked set has almost
 WEIGHTS = [0, 0.25, 0.5, 0.75, 1]        # EmoLit's share of the combined score
 GRID = np.arange(0.05, 0.96, 0.05)
 SEED = 42
-
-# 38 emotions -> 7: GoEmotions' own grouping, plus the EmoLit names it does not have
-TO7 = {fine: big for big, fines in json.loads((GOEMOTIONS / "ekman_mapping.json").read_text()).items() for fine in fines}
-TO7 |= dict.fromkeys(["despair", "pain", "guilt", "nostalgia"], "sadness")
-TO7 |= dict.fromkeys(["frustration", "envy", "greed"], "anger")
-TO7 |= dict.fromkeys(["trust", "faith", "courage"], "joy")
-TO7 |= dict.fromkeys(["neutral", "calmness", "boredom", "indifference"], "neutral")
-TO7["doubt"] = "surprise"
-
 
 @torch.no_grad()
 def scores(name, texts):

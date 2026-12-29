@@ -5,20 +5,28 @@ ready-made model names, scoring, voting, and loading the hand-labelled gold set.
 It sits in 3_emotion_analysis/ (not in a sub-folder) so every script of the stage can import it; paths.py puts this
 folder on sys.path.
 """
-import re
+import json
 import sys
 from collections import Counter
 from pathlib import Path
 
 sys.path.insert(0, str(next(p for p in Path(__file__).resolve().parents if (p / "paths.py").exists())))
-from paths import GOLD_FILE, GOLD_LABELS  # noqa: E402
+from paths import GOEMOTIONS, GOLD_FILE, GOLD_LABELS  # noqa: E402
 
 EMOTIONS = ["joy", "sadness", "anger", "fear", "disgust", "surprise", "neutral"]
 MODEL_NAME = "j-hartmann/emotion-english-distilroberta-base"   # "small"
 LARGE = "j-hartmann/emotion-english-roberta-large"            # "large"
 LABELS = GOLD_LABELS
 
-# columns the gold file must have (the pilot's layout). "Other emotions" is optional and read if present.
+# 38 emotions -> 7: GoEmotions' own grouping, plus the EmoLit names it does not have
+TO7 = {fine: big for big, fines in json.loads((GOEMOTIONS / "ekman_mapping.json").read_text()).items() for fine in fines}
+TO7 |= dict.fromkeys(["despair", "pain", "guilt", "nostalgia"], "sadness")
+TO7 |= dict.fromkeys(["frustration", "envy", "greed"], "anger")
+TO7 |= dict.fromkeys(["trust", "faith", "courage"], "joy")
+TO7 |= dict.fromkeys(["neutral", "calmness", "boredom", "indifference"], "neutral")
+TO7["doubt"] = "surprise"
+
+# columns the gold file must have (the pilot's layout). "Also 1" and "Also 2" are optional and read if present.
 GOLD_COLUMNS = ["#", "From", "Type", "Speaker", "Just before", "SENTENCE TO LABEL", "Just after", "Emotion"]
 
 
@@ -34,14 +42,19 @@ def split_rows(rows, keys):
     return pd.Series([SPLIT_CYCLE[i % len(SPLIT_CYCLE)] for i in range(len(order))], index=order)
 
 
-def parse_others(text, primary):
-    """The extra emotions in an "Other emotions" cell ("fear; surprise"). Stops on anything that would be lost."""
-    others = {part.strip().lower() for part in re.split(r"[;,]", text) if part.strip()}
-    bad = others - (set(EMOTIONS) - {"neutral"})
-    if bad or (others and primary == "neutral"):
-        sys.exit(f"Bad \"Other emotions\" value {text!r} beside Emotion {primary!r}: "
-                 f"use any of {EMOTIONS[:-1]}, separated by \";\", and leave it empty for neutral.")
-    return others - {primary}
+def seven_classes(main, also):
+    """A row's labels, grouped into the seven: (main class, set of all classes). `main` and `also` hold any of the 38
+    emotions, "neutral" or "unsure". A main label that groups to neutral (calmness, boredom, indifference) gives way to
+    the first other feeling, if there is one. Stops on a value that would be lost."""
+    bad = [x for x in [main, *also] if x not in TO7 and x not in ("", "unsure")]
+    others = [TO7[x] for x in also if TO7.get(x, "neutral") != "neutral"]
+    if bad or (main == "neutral" and others):
+        sys.exit(f"Bad labels: Emotion {main!r} with {also}. Pick from the dropdowns, and leave \"Also\" empty when "
+                 "Emotion is neutral.")
+    first = TO7[main]
+    if first == "neutral" and others:
+        first = others[0]
+    return first, {first, *others}
 
 
 def add_split_option(parser):
@@ -51,13 +64,16 @@ def add_split_option(parser):
 
 
 def load_gold(split, path=GOLD_FILE):
-    """The hand-labelled Harry Potter sentences of one split (rows with a valid emotion only)."""
+    """The hand-labelled Harry Potter sentences of one split. Rows left empty or "unsure" are skipped.
+
+    Labels are made with the 38 emotions and grouped here: Emotion and emotions hold the seven classes, and
+    fine_emotion and fine_emotions keep what the labeller chose."""
     import pandas as pd
     path = Path(path)
     if not path.exists():
         sys.exit(f"No Harry Potter hand labels yet: {path} not found.\n"
                  f"Create it with the columns {GOLD_COLUMNS} (see plan.md, Phase 1). "
-                 f"Emotion must be one of {EMOTIONS}; rows with another value or none are ignored.")
+                 f"Emotion is one of the 38 emotions, neutral or unsure.")
     df = pd.read_csv(path, keep_default_na=False, encoding="utf-8-sig")
     missing = [c for c in GOLD_COLUMNS if c not in df]
     if missing:
@@ -65,11 +81,17 @@ def load_gold(split, path=GOLD_FILE):
     df["#"] = pd.to_numeric(df["#"], errors="coerce")
     if "Split" not in df:
         sys.exit(f"{path} is missing the column Split.")
-    df = df[df["Emotion"].isin(EMOTIONS) & (df["Split"].str.strip().str.lower() == split)].reset_index(drop=True)
+    clean = lambda column: column.str.strip().str.lower()
+    df = df[~clean(df["Emotion"]).isin(["", "unsure"]) & (clean(df["Split"]) == split)].reset_index(drop=True)
     if df.empty:
         sys.exit(f"No labelled {split} rows in {path} yet.")
-    others = df["Other emotions"] if "Other emotions" in df else [""] * len(df)
-    df["emotions"] = [{e} | parse_others(o, e) for e, o in zip(df["Emotion"], others)]   # every label on the row
+    columns = [clean(df[c]) if c in df else [""] * len(df) for c in ("Emotion", "Also 1", "Also 2")]
+    rows = [(main, [x for x in also if x]) for main, *also in zip(*columns)]
+    grouped = [seven_classes(main, also) for main, also in rows]
+    df["fine_emotion"] = [main for main, _ in rows]
+    df["fine_emotions"] = [{main, *also} for main, also in rows]
+    df["Emotion"] = [first for first, _ in grouped]
+    df["emotions"] = [every for _, every in grouped]                    # every class on the row
     return df
 
 

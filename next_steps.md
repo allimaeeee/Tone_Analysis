@@ -58,7 +58,7 @@ Steps 1 and 2 come first. Step 3 can run alongside them.
 
 ### Step 2: Make Harry Potter gold labels
 - [x] Sample 600 sentences (400 likely non-neutral, 200 natural mix): `make_gold_sheet.py` wrote `1_preprocessing/goldlabel/emotion_labels_todo.csv`, with a 60/20/20 train/validation/test split in it. Label in `emotion_labels_todo.xlsx`, which has the dropdowns, and label all 600.
-- [ ] Label sentiment (positive, negative, neutral) and emotion (7 classes: one main in `Emotion`, any others in `Other emotions`) on the same sentences. Use the surrounding sentences as context, and choose `neutral` when unclear.
+- [ ] Label sentiment (positive, negative, neutral) and emotion (38 emotions plus neutral and unsure: one main in `Emotion`, any others in `Also 1` and `Also 2`; scripts group them into the 7 classes, as listed in `1_preprocessing/goldlabel/emotion_mapping.md`) on the same sentences. Use the surrounding sentences as context, and choose `neutral` when unclear.
 - [ ] Have a second person label about 100, and report Cohen's kappa.
 - [x] Split into train (360), validation (120) and test (120), and record the split.
 - [ ] Set a metric and stopping rule for each stage.
