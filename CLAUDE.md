@@ -87,6 +87,7 @@ The basis for our scene split algorithm is Pial et al. 2023, "Analyzing Film Ada
 - Long jobs (labelling roughly 135k sentences with three models) must save progress to disk and be resumable.
 - Sending text to the Claude API costs money and sends book and script passages out. Always preview before a paid run. Never send the user's labels or notes.
 - Treat OCR'd screenplays as noisy. Sorcerer's Stone, Goblet of Fire, and Order of the Phoenix were read with tesseract, so expect garbage rows (for example `pee Up! .`). Filter by length and word validity before scoring.
+- Do not open a new branch unless specifically requested. If prompted "commit and push" commit and push to main.
 
 ## Keeping the docs current
 
